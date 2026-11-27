@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Man Who Did Not Speak - Midnight &amp; Co. - Diganta Bhattacharya</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../src/styles/main.css">
+    
+    <style>
+        .fiction-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .fiction-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .fiction-title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .fiction-subtitle {
+            color: #888;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fiction-content {
+            background: rgba(0, 255, 136, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .chapter {
+            margin-bottom: 3rem;
+        }
+        
+        .chapter-title {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 0.5rem;
+        }
+        
+        .chapter-content {
+            color: #ddd;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+        
+        .chapter-content p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .dialogue {
+            font-style: italic;
+            color: #00ff88;
+            margin: 1rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid #00ff88;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 255, 136, 0.9);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 255, 136, 1);
+            transform: translateY(-2px);
+        }
+        
+        .work-in-progress {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .work-in-progress i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-intro {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #00ff88;
+        }
+        
+        .narrator-note {
+            font-style: italic;
+            color: #aaa;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .fiction-header { padding-top: 3.5rem; }
+        .story-meta { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; color:#00ff88; margin-bottom:2rem; font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+        .toc { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:2.5rem; }
+        .toc h3 { color:#00ff88; font-size:1rem; margin-bottom:.75rem; font-family:'Orbitron',sans-serif; letter-spacing:.1em; }
+        .toc ol { margin:0; padding-left:1.4rem; color:#ccc; }
+        .toc li { margin:.3rem 0; }
+        .toc a { color:#ddd; text-decoration:none; } .toc a:hover { color:#00ff88; }
+        .part-title { color:#00cc6a; font-size:1rem; font-family:'Orbitron',sans-serif; letter-spacing:.15em; text-transform:uppercase; margin:2.2rem 0 1rem; opacity:.85; }
+        .chapter-content .sign { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.25em; color:#00ff88; margin:1.8rem 0; font-size:1.05rem; }
+        .chapter { scroll-margin-top: 80px; }
+        .chapter-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; font-size:.95rem; }
+        .chapter-nav a { color:#00ff88; text-decoration:none; } .chapter-nav a:hover { text-decoration:underline; }
+        .the-end { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.4em; color:#00ff88; margin-top:3rem; }
+        @media (max-width:600px){ .fiction-container{padding:1rem} .fiction-content{padding:1.1rem} .chapter-content{text-align:left} .back-btn{top:10px;left:10px;padding:8px 14px} .fiction-header{padding-top:3rem} .fiction-title{font-size:1.8rem} }
+    
+        .series-nav { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1rem 1.5rem; margin:0 0 2rem; display:flex; flex-direction:column; gap:.35rem; }
+        .series-nav h3 { color:#00ff88; font-size:.85rem; margin:0 0 .4rem; font-family:'Orbitron',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+        .series-nav a { color:#ccc; text-decoration:none; font-size:.95rem; } .series-nav a:hover { color:#00ff88; }
+        .book-card { display:block; text-decoration:none; background: rgba(0,255,136,.05); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1rem; transition:transform .15s, border-color .15s; }
+        .book-card:hover { transform:translateY(-2px); border-color:#00ff88; }
+        .book-card .bk-n { color:#00cc6a; font-family:'Orbitron',sans-serif; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+        .book-card h2 { color:#00ff88; margin:.3rem 0 .4rem; font-size:1.35rem; }
+        .book-card p { color:#ccc; margin:0; line-height:1.5; }
+        .book-card .bk-meta { color:#888; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body id="top">
+    <a href="midnightAndCo.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>All Books</span></a>
+
+<section class="fiction-container">
+        <div class="fiction-header">
+            <h1 class="fiction-title">The Man Who Did Not Speak</h1>
+            <p class="fiction-subtitle">Midnight &amp; Co. · Book Four</p>
+            <div class="story-meta"><span><i class="fas fa-book"></i> 10 chapters</span><span><i class="fas fa-clock"></i> ~125 min read</span></div>
+        </div>
+<nav class="series-nav" aria-label="Midnight &amp; Co. series"><h3>The Midnight &amp; Co. series</h3><a href="aBadAttAtMurder.html">Book 1: A Bad Attempt at A Murder?</a><a href="midnightCo-2-sen-bari.html">Book 2: The Locked Room at Sen Bari</a><a href="midnightCo-3-a-ghost.html">Book 3: A Ghost</a><a href="midnightCo-4-the-man-who-did-not-speak.html" style="color:#00ff88;font-weight:600">Book 4: The Man Who Did Not Speak</a><a href="midnightCo-5-goregaon.html">Book 5: The Goregaon Serial Killings</a></nav>
+        <nav class="toc" aria-label="Chapters"><h3>Contents</h3><ol><li><a href="#chapter-1">The Man Who Did Not Speak</a></li><li><a href="#chapter-2">Seventy-Two Hours of Vikram</a></li><li><a href="#chapter-3">Bougainvillea House</a></li><li><a href="#chapter-4">The Lookout Notice</a></li><li><a href="#chapter-5">The Cook Who Had Left</a></li><li><a href="#chapter-6">Left-Handed</a></li><li><a href="#chapter-7">Three In, Two Out</a></li><li><a href="#chapter-8">The Gate Pass</a></li><li><a href="#chapter-9">Forty Feet of Water</a></li><li><a href="#chapter-10">The Voice</a></li></ol></nav>
+        <div class="fiction-content">
+            <div class="chapter" id="chapter-1">
+                <h2 class="chapter-title">Chapter 1: The Man Who Did Not Speak</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Inspector Basu telephoned on a Wednesday afternoon in the third week of January, and the first thing she said was:</p>
+                    <div class="dialogue">"Two hundred and six people saw this man on Monday and not one of them heard his voice."</div>
+                    <div class="dialogue">"Good afternoon, Inspector."</div>
+                    <div class="dialogue">"Good afternoon. Two hundred and six people, Mr Ashani. I have counted them off the attendance system myself. He came into an office in Sector Five at a quarter past ten on Monday morning, he sat in his own room behind frosted glass, he attended two meetings, he answered eleven messages, he walked out at a quarter to seven in the evening, he drove to the river, and he has not been seen since. And in nine hours not one living person heard him say one word."</div>
+                    <p>"He had laryngitis," said Ashani. "You told me that in your second sentence, which means somebody has told it to you eleven times."</p>
+                    <p>There was a short pause on the line.</p>
+                    <p>"Be at Bidhannagar at six," said Meghna Basu.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>This was our third case with her and the first one in which she telephoned us before her own team had finished disagreeing about whether there was a case at all, and I think that is worth recording, because by January she had stopped treating us as a curiosity and had started treating us as a resource, which is both a compliment and a trap.</p>
+                    <p>Some practical things had changed since July, and this is as good a place as any to put them down.</p>
+                    <p>Ashani and Kriti were both in the first year of their doctorates at the institute, which meant that they still lived on the same campus, still ate in the same mess, still argued in the same club room under the same wooden sign, and were both now paid slightly more to do considerably more work, which Kriti said was the whole of adult life in one sentence. Ashani had a desk in the research wing with four hundred sheets of paper on it. Kriti had a desk with eleven books and a photograph of a dog she had never owned.</p>
+                    <p>And I had a job.</p>
+                    <p>I had taken it in October, writing code for a firm whose business I will not describe because I have signed a paper about it, and the office was on the fourteenth floor of a glass tower in Sector Five, Salt Lake — two buildings and about four hundred metres from the eleventh floor of the glass tower in which, on the nineteenth of January, Vikram Chandra was killed in his own room.</p>
+                    <p>I had walked past that building twice a day, five days a week, for three months. I had eaten in its ground-floor canteen because ours was worse. On the morning of the twenty-second of January, at about a quarter past ten, I came out of the Karunamoyee crossing on foot in a January fog and turned left, and a man in a black mask and a dead man's blazer got out of a car in that basement and went up to sit in his chair for nine hours, and the two of us were, for a few minutes, about as close together as two people in that city can be without meeting.</p>
+                    <p>I have thought about that more than is useful.</p>
+                    <p>The facts, as she gave them to us at six o'clock that evening in a room in the Bidhannagar commissionerate with a whiteboard and a dying heater:</p>
+                    <p>Vikram Chandra, forty-four. Partner and co-director of Chandra &amp; Mehta, consulting engineers, eleventh floor of a glass tower in Sector Five, forty-one employees, structural work for highway and metro contractors.</p>
+                    <p>Since nobody has ever once explained to me what a consulting engineer does, and since I spent a fortnight among them and came away with an answer, I am going to put it here and get it over with.</p>
+                    <p>A builder builds the thing. A consulting engineer is the man who tells him how thick it has to be, and is then blamed by everybody for the thickness. He produces drawings, which are instructions, and calculations, which are the arguments for the instructions, and he signs both; and if the thing stands up for fifty years, nobody will ever say his name, and if it does not, his name will be the only one anybody says. It is a profession for people who would rather be right than liked, which is also, as it happens, a fair description of everybody in this account.</p>
+                    <p>Kriti's summary of it, after four days in that office, was shorter than mine.</p>
+                    <p>"They are statisticians who are not allowed to be wrong," she said. "No wonder they are all so tense." Married sixteen years to Ananya Chandra, forty, who is the other director. No children. A flat in Hiland Park.</p>
+                    <p>On Monday the twenty-second of January he came to the office at a quarter past ten, which was late for him, wearing a black mask, his own suit, his own tortoiseshell spectacles, and a dressing on the pad of his right thumb.</p>
+                    <p>He did not clear the biometric turnstile, because of the thumb, and the security supervisor overrode it manually against his card, which is logged, with a note, at 10.19.</p>
+                    <p>He worked in his room until eleven. He attended a project review at half past eleven and a client call at three, in a dimmed conference room with a projector running, and at both of them he sat at the far end of the table and did not speak once. He coughed twice in the morning meeting. He nodded. He typed.</p>
+                    <p>He answered eleven messages on the office system between half past ten and four, including a technical reply at 2.14 in the afternoon that four people in his firm have since described, independently and with some feeling, as the most Vikram Chandra thing they have ever read.</p>
+                    <p>At a quarter to seven he walked out of the lobby, got into his own car, and drove.</p>
+                    <p>At half past seven his phone went off the network and has never come back.</p>
+                    <p>At half past nine on Tuesday morning he did not appear for a meeting in his own office with an external auditor from a firm on Camac Street and with a partner from a firm of solicitors who, it later emerged, practise entirely in matrimonial matters.</p>
+                    <p>On Tuesday evening his wife reported him missing.</p>
+                    <p>On Wednesday morning his car was found on the embankment road above Bagbazar ghat, unlocked, with his wallet in the door pocket, four thousand rupees in it, his driving licence, his cards, and the keys in the cup holder.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"Suicide," said Basu. "That is what I am being told, and I want to be fair about it: it is not a stupid thing to be told. A man with a hole in his company and an auditor coming on Tuesday and a divorce lawyer sitting in on the same meeting. He comes in on Monday, masked and silent and not able to look at anybody, puts his affairs in order, answers his messages, and then drives to the river at seven o'clock on a January evening and leaves his wallet in the car."</p>
+                    <p>"And the hole in the company is established?" said Ashani.</p>
+                    <p>"There is a hole. About one crore sixty lakhs over eleven months, moved out of the firm's account in nineteen transfers to two vendor accounts that do not appear to have supplied anything." She turned a page. "The auditor was engaged by Vikram Chandra himself on the ninth of January. He made the appointment, he chose the firm, he paid the retainer from his personal account."</p>
+                    <div class="dialogue">"Then he was exposing somebody."</div>
+                    <p>"Or getting ahead of his own exposure, which is what nine out of ten men in that position do," said Basu. "Mr Ashani, I have run four of these. A man who knows the auditors are coming hires the auditors himself. It buys him three weeks and it makes him look like the complainant instead of the accused."</p>
+                    <div class="dialogue">"And the solicitors?"</div>
+                    <p>"Engaged by him on the eleventh of January. His wife says she did not know." Basu closed the file. "So I have a man who in the second week of January hired an auditor and a divorce lawyer, and in the fourth week walked to the river. On paper this is finished. The Hooghly will give him back in nine days or it will not, and we will write <em>circumstances pointing to suicide</em> and close it."</p>
+                    <div class="dialogue">"Then why am I in Sector Five on a Wednesday?"</div>
+                    <p>"Because of the voice," said Meghna Basu.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>She had made a list. It was on the whiteboard in her handwriting and I copied it down, and I have it, and it was the whole case for three days.</p>
+                    <p><em>Mon 22 Jan — V.D. in office 10.15 to 18.45.</em></p>
+                    <p><em>No speech. None. 206 persons.</em></p>
+                    <p><em>Mask. Spectacles. Thumb dressing.</em></p>
+                    <p><em>Biometric overridden manually — 10.19.</em></p>
+                    <p><em>2 meetings — sat at far end, dimmed room.</em></p>
+                    <p><em>11 messages sent from his account.</em></p>
+                    <p><em>Walked out alone.</em></p>
+                    <p>"He had laryngitis," she said. "There is an e-mail sent from his account on Sunday night at a quarter past ten to his HR manager and his executive assistant. I have it in front of me." She read it out. "<em>Bad viral laryngitis from the trip plus I have sliced my right thumb on a suitcase latch — doctor has ordered strict forty-eight hours of voice rest. Coming in Monday only for the Q3 reviews, wearing a mask. Please stick to messages and e-mail.</em>"</p>
+                    <p>"That is an extremely complete e-mail," said Ashani.</p>
+                    <p>"It is a very convenient e-mail," said Basu. "It explains the silence, it explains the mask, it explains the thumb, it explains the manual override on the turnstile, and it explains why nobody should talk to him. Four things explained in one paragraph, on a Sunday night, by a man who was going to walk into the river on Monday evening."</p>
+                    <div class="dialogue">"And the trip?"</div>
+                    <p>"The weekend. He and his wife drove up to Kalimpong on Friday night and spent Saturday and Sunday at a hotel there, and she flew back from Bagdogra on Sunday evening because her mother was unwell, and he drove down on Monday morning." She looked up. "Which is the other thing I do not like, Mr Ashani, and I cannot tell you why I do not like it."</p>
+                    <p>"You do not like it," said Ashani, "because a man who drives six hundred kilometres down from the hills on Monday morning does not reach a desk in Sector Five at a quarter past ten."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Nobody in that room said anything for a moment.</p>
+                    <p>Then Basu got up and went to the window and looked out at the car park, and said, in a slightly different voice:</p>
+                    <div class="dialogue">"He left Kalimpong at four o'clock in the morning. His wife says so. The hotel's night watchman says so — he opened the gate for the car. There are two toll crossings on the Siliguri road at 05.12 and 05.40, there is a fuel card transaction at Dalkhola at 07.33, and he came into the office basement at 10.09 and up to the lobby at 10.14."</div>
+                    <p>"Then he averaged over a hundred kilometres an hour on NH-12 for six hours," said Kriti.</p>
+                    <p>"He did," said Basu.</p>
+                    <div class="dialogue">"On the Farakka road."</div>
+                    <p>"He did," said Basu, "and I have spent two days being told by my own people that rich men in big cars do this, which is true, and that it is not evidence of anything, which is also true."</p>
+                    <p>"Inspector," said Ashani, "how many lanes are there on that road at Raiganj?"</p>
+                    <p>"Two," said Basu.</p>
+                    <p>"Then he did not do it," said Ashani, "and either your tolls are wrong or your man is."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>We went to the office on Thursday morning, all four of us, because Basu had arranged it and because the firm's HR manager had been told to give us a room.</p>
+                    <p>The eleventh floor of that tower is one open floor with eleven glass-walled rooms round the edge of it, a reception with the firm's name in brushed steel, two conference rooms, a pantry, and four hundred square feet of carpet with nothing on it that anybody has chosen.</p>
+                    <p>I had better admit here that I work in a building exactly like it, four hundred metres away, on a floor with the same carpet and the same brushed steel and the same one plant. Mine is on the fourteenth. The only architectural difference between the two is that ours has a table-football table that nobody has ever been seen playing, which was bought in 2022 to indicate that we are a young and energetic organisation and which is now used as a shelf.</p>
+                    <p>Midnight hated it immediately and comprehensively. She came out of the basket, walked eleven feet, sat down on the carpet in the middle of all that glass, and refused to go any further, and in the end I carried her, which is the only time in four cases that she has ever asked to be carried.</p>
+                    <p>They gave us the small conference room. Ashani put three sheets of paper down the middle of the table.</p>
+                    <p>The first said VOICE.</p>
+                    <p>The second said THUMB.</p>
+                    <p>The third said 2.14 P.M.</p>
+                    <p>"Those are the only three things in this case that cannot be explained by a man wanting to disappear," he said. "Everything else can. A man who intends to vanish may wear a mask, may send a convenient e-mail, may put his affairs in order, may answer his messages, may drive to a river."</p>
+                    <p>"Then why those three?" said Kriti.</p>
+                    <p>"Because all three of them are about his body," said Ashani, "and a man who is running away takes his body with him."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Neha Sarkar came in at eleven o'clock and sat down and put a tissue in her sleeve and did not use it once in forty minutes, which I noticed because I had been watching people cry in rooms for two years by then.</p>
+                    <p>She was twenty-nine. She had been Vikram Chandra's executive assistant for four years. She managed his calendar, his travel, his meetings, his client files, and — I wrote this down because she said it with a kind of pride that had nowhere to go — she had been the one who typed the first draft of every report that left that office with his name on it.</p>
+                    <p>"Miss Sarkar," said Ashani, "I am going to ask you four questions and none of them is about Monday."</p>
+                    <div class="dialogue">"Everybody asks about Monday."</div>
+                    <div class="dialogue">"I know. On Thursday the eighteenth of January you had an argument with him."</div>
+                    <p>She stopped.</p>
+                    <div class="dialogue">"Who told you that?"</div>
+                    <div class="dialogue">"Three people, and all three of them used the word <em>private</em>, which is how an open-plan office describes a conversation held in a glass room."</div>
+                    <p>Neha Sarkar looked at the table for a while.</p>
+                    <p>"I told him about the vouchers," she said.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <div class="dialogue">"In November I was asked to reconcile the travel vouchers for the quarter, because the accounts man had left. There were two vendor accounts in the ledger — consultancy, both of them, Howrah addresses — and there was nothing in the file. No agreement, no scope, no deliverable, nothing. In four years I have filed every single paper that firm has produced."</div>
+                    <div class="dialogue">"Who authorised the payments?"</div>
+                    <p>"Both directors' approvals are required over fifteen lakhs," said Neha Sarkar. "The system has both approvals on all nineteen."</p>
+                    <div class="dialogue">"Then that is not an irregularity, that is a company paying a bill."</div>
+                    <p>"The system has both approvals," she said, "because Ma'am has his login."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>There was a silence in that glass room, and then Kriti said, gently, the question that mattered:</p>
+                    <div class="dialogue">"How do you know that?"</div>
+                    <p>"Because he could not remember it," said Neha Sarkar. "He has — he had — three passwords in his life and he could not keep them apart and it made him furious. He used to put his head out of that door and shout at me across the floor, <em>Neha, what is my password</em>, in front of everybody, and I used to tell him not to and he used to laugh." She put her hand up to her mouth for a moment and then took it down again. "Sir, he does not — he did not — know his own passwords. His wife set them. His wife changed them. His wife logged in as him when he was travelling, for four years, with everybody in that office knowing, because it was <em>convenient</em>."</p>
+                    <div class="dialogue">"Did you tell him that on the eighteenth?"</div>
+                    <p>"I told him about the vouchers on the eighteenth. He went very quiet and he said, <em>leave it with me, Neha, and do not put it in an e-mail</em>." She looked up. "And on the twenty-second, when he came in with that mask on, he walked past my desk four times and he did not look at me once, and I spent all of Monday thinking that he was angry with me."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>She went out at twenty to twelve, and Ashani sat looking at his three sheets of paper for about two minutes, and then he took out a pen and wrote a fourth line at the bottom of the third sheet, under 2.14 P.M.</p>
+                    <p><em>Whose hands?</em></p>
+                    <p>"Inspector Basu's auditor has one crore sixty lakhs going out of that company," he said, "and the whole of Calcutta has decided that the man who hired the auditor is the man who took it, because that is the clever and worldly thing to decide. And a girl who has worked for him for four years has just told us that every approval in that system went through a login that his wife used as her own."</p>
+                    <p>"Which proves nothing," said Kriti.</p>
+                    <p>"Which proves nothing at all," said Ashani. "It only changes the question."</p>
+                    <p>He turned the sheet round.</p>
+                    <p>"On Monday afternoon at fourteen minutes past two, somebody sent a message from Vikram Chandra's account to a structural engineer in his own firm, about a shear wall, that four of his colleagues say could not have been written by anybody else alive.</p>
+                    <div class="dialogue">"I would like to know where that man's hands were when it was sent."</div>
+                </div>
+                <div class="chapter-nav"><span></span><a href="#top">Back to top &uarr;</a><a href="#chapter-2">Chapter 2 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-2">
+                <h2 class="chapter-title">Chapter 2: Seventy-Two Hours of Vikram</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>We spent Thursday afternoon and all of Friday building what Ashani called the body's itinerary, which is a phrase I did not like at the time and like even less now.</p>
+                    <p>The principle was his and he explained it once, in the small conference room, with Midnight on the table refusing to look at any of us:</p>
+                    <div class="dialogue">"Every statement anybody has made in this case is about <em>Vikram Chandra</em>, which is a name. I want to stop using the name. I want a list of every moment in the last seventy-two hours of this man's life at which a human body was observed by somebody, and I want to know, for each one, what was actually seen: a face, a voice, a signature, a thumb, a card, or a name on a screen."</div>
+                    <p>"That is a horrible way to think about a person," said Kriti.</p>
+                    <p>"Yes," said Ashani. "It is also the only way to catch somebody who has been counting on us not to."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Here is the itinerary. I have left it in the form we had it in on Friday evening, with Ashani's column at the right-hand end, because the column is the case.</p>
+                    <p><strong>Friday 19 January</strong></p>
+                    <p>16.30 — Conference room. Vikram Chandra and Kabir Mehta have a loud argument about a tender. Eleven witnesses, through glass. <em>Face and voice.</em></p>
+                    <p>17.45 — Reception. Ananya Chandra arrives with two weekend bags. Four witnesses see them together in his room. <em>Face and voice.</em></p>
+                    <p>18.50 to 19.00 — The floor empties. Last employee out, a draughtsman, at 19.04. <em>Nothing.</em></p>
+                    <p>19.00 — Basement service gate. Three men sign in for the evening facility shift: Ramesh Pal, supervisor; Suresh Pal, cleaner; and a third name entered in Ramesh's hand as <em>temp helper</em>. <em>Signatures.</em></p>
+                    <p>20.45 — Main lobby, ground floor. CCTV shows Ananya Chandra and a man in Vikram Chandra's blazer, cap and spectacles crossing the lobby to the car park lift, carrying two bags. <em>Face — at nine metres, in a cap, from above and behind.</em></p>
+                    <p>20.52 — Car park barrier. Vikram Chandra's car exits. <em>Number plate.</em></p>
+                    <p>22.30 — Basement service gate. Two men sign out. <em>Signatures.</em></p>
+                    <p><strong>Saturday 20 January</strong></p>
+                    <p>02.11, 03.40, 05.26 — Three toll crossings on NH-12 northbound. <em>Number plate.</em></p>
+                    <p>07.10 — Fuel card transaction, Islampur. <em>Card.</em></p>
+                    <p>11.20 — Bougainvillea House, Kalimpong. Check-in. Ananya Chandra signs the register for two. <em>One signature, one face.</em></p>
+                    <p>Afternoon and evening — Resort staff, four of them, and the staff of a restaurant called Lepcha's in the town, see "the couple". He is in a cap, dark glasses and a muffler and has a throat infection and does not talk. <em>A shape.</em></p>
+                    <p><strong>Sunday 21 January</strong></p>
+                    <p>Morning — Breakfast on the terrace. Same. <em>A shape.</em></p>
+                    <p>17.30 — Ananya Chandra tells the front desk that her mother is unwell and that she must fly back, and that her husband will rest and drive down on Monday. <em>Face and voice.</em></p>
+                    <p>20.15 — Bagdogra. IndiGo 6E flight to Calcutta. Boarding pass, security, airline manifest, photograph on the DigiYatra gate. <em>Identity, properly established, for the first time in this entire list.</em></p>
+                    <p>22.15 — E-mail from Vikram Chandra's account to HR and to Neha Sarkar. Laryngitis, thumb, mask, voice rest. <em>A login.</em></p>
+                    <p><strong>Monday 22 January</strong></p>
+                    <p>04.00 — Bougainvillea House gate. Night watchman opens the gate for the car. <em>A car.</em></p>
+                    <p>05.12, 05.40 — Tolls, southbound. <em>Number plate.</em></p>
+                    <p>07.33 — Fuel card, Dalkhola. <em>Card.</em></p>
+                    <p>10.09 — Office basement. Car in. <em>Number plate.</em></p>
+                    <p>10.19 — Lobby turnstile. Manual biometric override against Vikram Chandra's card by the security supervisor, who records <em>right thumb bandaged</em>. <em>A card and a dressing.</em></p>
+                    <p>10.15 to 18.45 — Two hundred and six people. <em>A masked face at a distance; no voice; eleven messages from a login.</em></p>
+                    <p>18.45 — Lobby. Walks out. <em>A masked face.</em></p>
+                    <p>19.30 — Phone leaves the network near Chitpur. <em>A phone.</em></p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Ashani's column, when we had finished it on Friday evening, looked like this, and he read it out loud twice:</p>
+                    <div class="dialogue">"Between a quarter to seven on Friday evening and Wednesday morning, there is not one single moment at which a human being established the identity of Vikram Chandra by his face at close quarters, by his voice, by his fingerprint, or by any document that requires a photograph — except at twenty past eight on Sunday evening, at Bagdogra airport, where the person who established her identity with a boarding pass, a security check and a camera was his wife."</div>
+                    <p>"That is a trick of your own list," said Kriti. "You could do that to anybody. Nobody checks anybody's fingerprint in ordinary life."</p>
+                    <p>"That is entirely true and it is the whole reason this works," said Ashani. "Kriti, I am not saying the list is suspicious. I am saying that this is what a week of a man's existence actually consists of, and that it is made almost entirely of cards, number plates, logins and shapes in caps, and that if you wanted to replace a man with something else, you would not have to replace very much."</p>
+                    <p>I did it to myself that night, in bed, as an experiment, and I do not recommend it.</p>
+                    <p>Monday: a card at a turnstile. A login. Forty-one messages, of which nine were the word <em>ok</em>. A canteen bill paid by scanning a picture of a square. A bus pass. Not one human being between eight in the morning and seven in the evening said my name except the boy at the tea cart, who said <em>dada</em>, and who would have said <em>dada</em> to a chair.</p>
+                    <p>Tuesday: the same, plus a dentist, who asked me to open my mouth and therefore did not need me to speak either.</p>
+                    <p>Three days of a documented life and the only moment in it that could not have been performed by a reasonably determined stranger in a cap was a telephone call to my mother on Monday evening, in which she asked me whether I was eating properly and I said yes, which was a lie, and which therefore does not count as identification either.</p>
+                    <p>I told Ashani this at breakfast and he said, with real interest, "Yes, exactly," and went on eating, and Kriti said that the two of us needed hobbies.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>The firm's own account of Monday came from eleven people and it never varied in anything that mattered, and the variations were all in the same direction, which is the direction that tells you something.</p>
+                    <p>He was <em>quieter than usual</em>, which is to say silent.</p>
+                    <p>He was <em>not himself</em>, which eleven people said in eleven ways and all of them meant the mask.</p>
+                    <p>He sat at the far end of both meetings, with a laptop open in front of him and the projector on and the blinds down.</p>
+                    <p>And three people, independently, said a version of the same sentence: <em>he seemed cold with me</em>. Neha Sarkar thought he was angry about the vouchers. A project engineer named Prasun thought he was angry about a drawing revision. The office manager thought he was angry about the pantry contract.</p>
+                    <p>"Three people were given a grievance each," said Kriti, "by a man who said nothing to any of them."</p>
+                    <p>"A man who says nothing is a mirror," said Ashani. "Write that down, Ritwik. Everybody who walks past a silent man sees his own worst week."</p>
+                    <p>And because this account has so far been about a shape in a cap, I am going to stop here and put down what Vikram Chandra was actually like, which took me two days to collect and which nobody had written down anywhere, because the dead in a case like this one get described entirely in terms of what was done to them.</p>
+                    <p>He was forty-four. He was from a family that had come to Calcutta from Pune in the sixties and had stopped being from Pune somewhere in the seventies. He had done his civil engineering at Shibpur and his master's in structures at Kanpur, and he had started that firm with Ananya in the year they married and had put his own name second on the board because, Neha Sarkar said, he thought Chandra and Mehta sounded better than Mehta and Chandra and had spent sixteen years letting people assume it was modesty.</p>
+                    <p>He was left-handed, and the whole office knew it, because he could not use the pantry's tin-opener and said so about once a week.</p>
+                    <p>He could not remember a password to save his life.</p>
+                    <p>He remembered, apparently permanently and in detail, every structure he had ever had anything to do with. Four engineers in that firm told me versions of the same thing: that if you took him a drawing he would look at it for about nine seconds and then ask you one question, and the question would be about the one thing in it you had not checked. Prasun Das, who received the message at 2.14 on the Monday, said: "Sir, he was not clever like a professor. He was clever like a man who had seen a slab fall down."</p>
+                    <p>He had a temper about exactly one subject, which was pours. Twice in six years he had stopped concrete on a site himself, standing in front of a mixer, in one case at eleven o'clock at night.</p>
+                    <p>He kept a white hard hat with a Mohun Bagan sticker on the back of it in the boot of his car.</p>
+                    <p>He had no children. His wife ran the money and he ran the work and in sixteen years neither of them had ever crossed into the other's half, which eleven people told us as if it were a virtue, and which was in fact the hole that the whole of this went through.</p>
+                    <p>And on the eighteenth of January he put his signature on a scrap clearance pass for a condemned carpet in the middle of a Thursday afternoon signing pile, between a leave sanction and a courier bill, because a director has to sign it or the gate will not pass a loaded vehicle, and because in sixteen years nobody had ever handed him a piece of paper that was going to be used for anything.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Kabir Mehta came in on Friday at four o'clock in a very good jacket and lied to us for an hour.</p>
+                    <p>He was thirty-nine and he had been the junior partner for six years and he was the man who had shouted at Vikram Chandra in a glass room at half past four on Friday the nineteenth, in front of eleven people, about a highway tender worth twelve crores.</p>
+                    <p>He said the argument had been <em>a difference of professional opinion</em>. Eleven people had heard it through glass.</p>
+                    <p>He said he had left the office at ten to seven on Friday, which the access log puts at 18.52, and that he had gone home, which his wife confirmed. He said he had spent Monday evening at home alone after seven, which nobody confirmed.</p>
+                    <p>And he said, four times, in four different ways, that he had always had the greatest personal regard for Vikram.</p>
+                    <p>"Mr Mehta," said Ashani, eventually. "What did you do with the number?"</p>
+                    <p>Kabir Mehta stopped.</p>
+                    <div class="dialogue">"What number?"</div>
+                    <p>"The tender number," said Ashani. "You shouted at a senior partner in a glass room in front of eleven of your own employees four days before he disappeared, about a bid. In eleven accounts of that argument, the sentence that everybody remembers him saying is: <em>I will not sign it and I will not cover it.</em> Men do not say <em>cover</em> about a difference of professional opinion."</p>
+                    <p>The silence went on for a while.</p>
+                    <p>"I gave a figure to somebody," said Kabir Mehta. "A rate. Not the whole bid."</p>
+                    <div class="dialogue">"To a competitor."</div>
+                    <p>"To a friend at a competitor." He had gone the colour of the carpet. "It is not — look, everybody does this, it is a rate, it is—"</p>
+                    <p>"It is a reason to lie to a police officer about where you were on Monday evening," said Ashani, "which is what you have been doing for three days, and which has had four officers of the Bidhannagar police following you about instead of doing something useful. Mr Mehta, you did not kill your partner. You sold a number. Go and tell Inspector Basu the whole of it this evening, and then go home."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Then we came to the eleven messages, and the eleven messages are the case.</p>
+                    <p>The firm uses an ordinary corporate messaging system. Every message sits on a server with a timestamp, a sender account and a session record, and every session record has an IP address, and the IT administrator was a twenty-six-year-old named Sudip who had been waiting all week for somebody to ask him a question.</p>
+                    <p>Eleven messages went out from Vikram Chandra's account on Monday between 10.31 and 16.12.</p>
+                    <p>Nine of them are nothing: <em>ok</em>, <em>send it</em>, <em>tomorrow</em>, <em>who is doing the Howrah pour</em>.</p>
+                    <p>One is a two-line instruction about a drawing revision.</p>
+                    <p>And one, at 14.14, is forty-five words long and concerns the shear wall of a basement at a site in Rajarhat, and it says that the designer has assumed fixity at a slab level where the slab has an opening in it for a ramp, and that he should check the drift at the ramp edge before anybody pours anything, and that it was the same mistake as the Behala job in 2019.</p>
+                    <p>Prasun the project engineer, who received it, said: "Nobody else in this country would have remembered Behala."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"Sudip," said Ashani. "I want the session records for that account for Monday."</p>
+                    <p>He had them in four minutes, because he had pulled them on Tuesday evening of his own accord and had told two policemen about them and had been thanked and ignored.</p>
+                    <p>Vikram Chandra's account had two active sessions on Monday the twenty-second of January.</p>
+                    <p>The first was on the office network, from the laptop in his room, logged in at 10.26.</p>
+                    <p>The second was from a mobile network, from a handset, logged in at 09.58 in the morning — before the car reached the basement — and it stayed logged in until twenty-two minutes past six in the evening.</p>
+                    <p>Nine of the eleven messages went from the office session.</p>
+                    <p>The drawing revision went from the office session.</p>
+                    <p>The message at 14.14 about the shear wall and the ramp and Behala went from the mobile session.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>"Where was the handset?" said Kriti.</p>
+                    <p>"I cannot tell you where," said Sudip. "I can tell you the carrier and the IP, and I can tell you it was not in this building, because our Wi-Fi gives a different range and the session never once came through it." He turned the laptop round. "And I can tell you one more thing, which is that the same mobile session answered all three of my own helpdesk pings from that account in the last four months, every time he was travelling. It is not new. That session has been logging in from a mobile network since at least September."</p>
+                    <p>"Thank you," said Ashani. "Mr Sudip, one question. On Monday afternoon at a quarter past two, is there a record of the laptop in his room doing anything at all?"</p>
+                    <p>Sudip scrolled.</p>
+                    <p>"Screen locked at 13.41," he said. "Unlocked at 15.20."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>At half past two on Monday afternoon, Vikram Chandra was sitting at the far end of a dimmed conference room in front of nine of his own employees with a locked laptop in front of him.</p>
+                    <p>And at fourteen minutes past two, somebody who knew about the ramp opening at Rajarhat and the Behala job of 2019 sent forty-five words from his account, over a mobile network, from somewhere that was not that building.</p>
+                    <p>"Inspector Basu will say that he had his phone in his lap," said Kriti.</p>
+                    <p>"He will have had his phone in his lap. Everybody has their phone in their lap." Ashani was looking at the third sheet of paper on the table. "Which is why I asked Sudip for the carrier."</p>
+                    <div class="dialogue">"And?"</div>
+                    <p>"And the handset on that session is not the handset that went off the network at Chitpur on Monday night," said Ashani. "It is a different device, Kriti. It has been a different device since September, and it has been logging into that man's account from a mobile network every time he travelled, and everybody in that office knew that his wife kept his passwords because he could not remember them, and nobody has ever thought it worth mentioning to a policeman, because it is <em>convenient</em>."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>We went down in the lift at eight o'clock on Friday evening and Ashani did not say anything in it, and in the car park he stopped beside the empty bay with V. DESHMUKH stencilled on the wall.</p>
+                    <p>"Three things," he said. "The voice, the thumb, and 2.14. On Monday that man did not speak, could not use his right thumb, and was answered for, by somebody else, on a mobile network, in the one message that only he could have written."</p>
+                    <div class="dialogue">"You are saying the man in the office was not him."</div>
+                    <p>"I am saying something much narrower," said Ashani, "which is that in the whole of Monday the twenty-second of January, nothing that happened in that building required Vikram Chandra to be alive."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-1">&larr; Chapter 1</a><a href="#top">Back to top &uarr;</a><a href="#chapter-3">Chapter 3 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-3">
+                <h2 class="chapter-title">Chapter 3: Bougainvillea House</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>On Saturday morning Inspector Basu came to the hostel, which she had never done before, and sat in the club room under Kriti's framed four questions with a cup of our terrible tea, and told us that we were wrong.</p>
+                    <p>"I want to put the weekend in front of you," she said, "because you have spent two days inside one building and you have forgotten that this man had a weekend. Mr Ashani, your Monday is very interesting and I agree that there is something wrong with it. But your Monday does not matter, because on Sunday evening Vikram Chandra was alive in Kalimpong, and I can prove it eleven different ways."</p>
+                    <p>"Prove it one way," said Ashani.</p>
+                    <p>"I will prove it six," said Meghna Basu, and opened her folder.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>She did prove it six ways, and I am going to set them all down, because this is the part of the case where everybody including me became completely certain of something that was not true.</p>
+                    <p><strong>One. The drive up.</strong> Vikram Chandra's car left the office car park at 20.52 on Friday the nineteenth and crossed three toll plazas on NH-12 northbound at 02.11, 03.40 and 05.26, and the FASTag account is his and the plate photographs show his car. A fuel card in his name was used at a pump at Islampur at 07.10 on Saturday morning for three thousand one hundred rupees of diesel.</p>
+                    <p><strong>Two. The check-in.</strong> Bougainvillea House, Kalimpong, is a nine-room place in an old planter's bungalow with a view down the Teesta valley. The couple checked in at 11.20 on Saturday. The register is signed by Ananya Chandra, for two persons, and the card used to pay the advance is Vikram Chandra's.</p>
+                    <p><strong>Three. The owner.</strong> Shantanu Rao, fifty-one, who runs that hotel himself and lives on the premises, remembers both of them perfectly well, because they had been there before, three weeks earlier, and because the husband was the sort of guest an hotelier remembers.</p>
+                    <p><strong>Four. The restaurant.</strong> At Lepcha's, in the town, the man who runs the counter and one of the two waiters both remember the couple, and the waiter remembers the husband praising the pork curry at length and wanting to know how it was done.</p>
+                    <p><strong>Five. The departure.</strong> Ananya Chandra told the front desk at half past five on Sunday that her mother's blood pressure had gone up and that she had to fly, and the hotel's own driver took her to Bagdogra, and she flew at 20.15, and her mother — who is seventy-one and lives in a flat in Behala with a companion — confirms that her daughter arrived at her flat at a quarter to twelve on Sunday night and stayed until Monday morning.</p>
+                    <p><strong>Six. The husband on Monday.</strong> The night watchman at Bougainvillea House opened the gate at four o'clock on Monday morning for Vikram Chandra's car and saw it go down the drive, and the tolls agree, and the fuel card at Dalkhola agrees.</p>
+                    <p>"That is a man," said Basu, "who was alive on Sunday night in Kalimpong, three hundred and fifty kilometres from Sector Five, while his wife was sitting beside her mother's bed in Behala."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"And therefore," she said, "whatever happened in that office on Monday was arranged by Vikram Chandra."</p>
+                    <p>She let that sit for a moment, and then she gave us the version of this case that the Bidhannagar police had adopted on Friday night, and it is a good version, and for two days I believed it completely.</p>
+                    <p>"He has taken one crore sixty lakhs out of his own firm in nineteen transfers. He knows it cannot survive an audit, so in the second week of January he does the clever thing: he engages the auditor himself, and a divorce lawyer, and puts them both in the same meeting on the twenty-third, which is a meeting designed to make him look like a wronged man who has discovered a theft and a marriage both going bad at once.</p>
+                    <p>"Then he spends eleven days arranging his own disappearance.</p>
+                    <p>"He takes his wife on a weekend to the hills so that there are witnesses to a normal married couple. He sends himself an e-mail about laryngitis on Sunday night. On Monday he puts a man in a mask into his own chair for one day — or he wears the mask himself, Mr Ashani, and keeps his mouth shut, which is simpler and needs nobody — to establish that he came to work like an ordinary man on an ordinary Monday. He answers eleven messages. He sets up a second session on a second handset in September so that he can be in two places on paper.</p>
+                    <div class="dialogue">"And at a quarter to seven he walks out, drives to Bagbazar ghat, leaves the car unlocked with his wallet in it, switches off his phone, and walks away into a country of one and a half billion people with one crore sixty lakhs somewhere that we have not found yet."</div>
+                    <p>"And the solicitors?" said Kriti.</p>
+                    <p>"To make the wife the suspect," said Basu. "Which, if I may say so, has very nearly worked, because your Miss Sarkar has told you a story about passwords, and you have both been looking at Ananya Chandra since Thursday afternoon."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>We met her that afternoon, in the flat at Hiland Park, with a lady constable in the room and her mother's companion making tea, and I am going to be careful here, because I got her wrong for six days and I would like to explain how.</p>
+                    <p>Ananya Chandra is forty. She is a civil engineer by training and she had run the commercial side of that firm for eleven years, which in a consulting practice means that she ran the firm. She was composed in the way that competent people are composed in emergencies, which is the thing that makes everybody in India suspect a wife, and I remember thinking that it was unfair.</p>
+                    <p>She said four things that afternoon and all four of them were true.</p>
+                    <p>She said that she had known the money was going out of the company since November, that she had assumed Vikram was moving it for a land purchase he had not told her about, and that she had not asked him, because by November they had stopped asking each other things.</p>
+                    <p>She said that she had not known about the solicitors until the police told her on Wednesday, and that it had taken something out of her that she could not describe to a police officer, and then she described it very precisely, which I have noticed is what people do.</p>
+                    <p>She said that she had used his login for four years, in front of the whole office, because he could not remember passwords and because somebody had to approve things when he was at a site, and that if anybody wanted to make something of it she could not stop them.</p>
+                    <p>And she said, about Monday: "He was in that office all day and nobody spoke to him. Forty-one people. In my firm. I have thought about that every hour since Wednesday."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>She also told us about the weekend, and she told us about it at length, unprompted, warmly, and in detail — the drive, the fog at Islampur, the room with the valley view, the pork curry at Lepcha's that her husband would not stop talking about, the walk to the monastery on Sunday morning, the way he had been with the hotel's dog.</p>
+                    <p>And then she told us about her mother's telephone call on Sunday at half past five, and about the drive down to Bagdogra in the dark, and about saying goodbye to him in the hotel porch.</p>
+                    <p>"He said, go, go, I will bring the car down on Monday, you cannot drive six hundred kilometres in a day and sit in a review meeting," she said. "That is the last thing my husband said to me."</p>
+                    <p>I wrote that down.</p>
+                    <p>It is the only sentence in my entire notebook for that case that I later had to go back and put a line through.</p>
+                    <h3 class="part-title">Part 5a</h3>
+                    <p>I want to be accurate about that afternoon, because I got her completely wrong in it and I would rather say so myself.</p>
+                    <p>I came out of that flat in Hiland Park at about half past four believing three things. That she had not done it. That the police were going to do to her what police in this country do to a wife, and that it would happen in the newspapers and not in a court. And that the most likely explanation of the whole business was the one Basu had given us that morning in a hostel club room, which was that a man who had robbed his own company had arranged his own disappearance and left his wife standing in the middle of it.</p>
+                    <p>I believed all three of those things for eleven days, and I believed them because of the texture of that hour: the companion bringing tea twice; the mother's blood-pressure machine on the sideboard with the cuff still rolled; the lady constable who had plainly been there for three days and had been fed; a half-done crossword on the arm of a chair.</p>
+                    <p>And because of one thing she said, which I did not write down at the time and which Kriti wrote down.</p>
+                    <p>The constable had asked her, as a formality, whether anything was missing from the flat, and she had gone round it with him, and when she came back she stood in the doorway and said: "His hard hat is not in the car. He kept it in the boot. He had it on Friday morning, I saw it on the back seat."</p>
+                    <p>That is the only thing Ananya Chandra ever volunteered about her husband's belongings, and it is true, and it is in the file, and it put four officers of the Bidhannagar police onto the question of where a white hard hat with a Mohun Bagan sticker on it had gone — which is a question with no answer, because a man who is wrapped in a carpet is not wearing a hat, and because by the time anybody asked it the boot of that car had been photographed eleven times with nothing in it.</p>
+                    <p>Kriti said one thing about it, in the lift, and then did not mention it again for a fortnight.</p>
+                    <p>"Watch what she gives us," she said. "She has given us a hat."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>On Sunday evening Ashani did a thing that I had not seen him do before, which was to concede.</p>
+                    <p>We were in the club room. He had the three sheets of paper and the itinerary and Sudip's session logs, and he sat with them for about an hour, and then he said:</p>
+                    <div class="dialogue">"Kriti, I think the Inspector is right and I am wrong, and I want to say so out loud in this room so that I remember what it felt like."</div>
+                    <div class="dialogue">"Which part is she right about?"</div>
+                    <p>"The whole architecture. Look at it as a design problem." He put his finger on the itinerary. "If you are going to replace a man, when do you do it? The answer is: as late as possible and for as short a time as possible. Every hour of impersonation is an hour of risk. A mask lasts one day; it does not last a weekend in a nine-room hotel where the owner lives on the premises.</p>
+                    <div class="dialogue">"So if a double appears on Monday, the simple reading — and the simple reading is almost always the true one, which is a thing I dislike about the world — is that the double was hired by the man he is doubling, for exactly one day, because one day was all that was needed. Vikram Chandra wanted the world to see him walk into his office like a man with nothing to hide and then walk out of it into the dark. He is in Nepal by now, or in Dubai, and the wife is the thing he left behind to be looked at."</div>
+                    <p>"And the thumb?" I said.</p>
+                    <div class="dialogue">"Covers the biometric, so that the double's print is never taken."</div>
+                    <div class="dialogue">"And the voice?"</div>
+                    <div class="dialogue">"Covers the double's voice."</div>
+                    <div class="dialogue">"And 2.14?"</div>
+                    <p>Ashani put the paper down.</p>
+                    <p>"2.14 is the only thing left," he said. "And I can explain even that, Ritwik, if I allow him a second handset of his own, which he has had since September, and which is the kind of thing a man sets up when he has decided to steal from his own company. He sat in his own meeting and sent a message from his own second phone about his own shear wall, because he could not bear to let a bad drawing go to site on his last afternoon in the profession. That is not even out of character. It is the most in-character act in this entire file."</p>
+                    <p>He sat back.</p>
+                    <p>"Everything fits," he said. "That is the trouble. Everything fits so well that I have been reduced to arguing about an average speed on National Highway Twelve."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Kriti, who had been quiet for most of that hour, said: "Say the speed thing again."</p>
+                    <p>"It is nothing. He left the hotel gate at four in the morning and he was through the turnstile in Sector Five at 10.19. Six hundred and twenty kilometres in six hours and nineteen minutes, less the time at the fuel pump at Dalkhola, on a road which is two lanes for a hundred and eighty of those kilometres." Ashani shrugged. "It is not impossible. It is improbable, and when I say so I am told, correctly, that rich men in large cars drive like madmen. It is worth nothing in a court and nearly nothing to me."</p>
+                    <div class="dialogue">"But the tolls are real."</div>
+                    <div class="dialogue">"The tolls are real, the plate is real, the fuel card is real."</div>
+                    <p>"Then the car did it," said Kriti.</p>
+                    <div class="dialogue">"Yes."</div>
+                    <p>"So either the car was driven by a madman," she said, "or the car did not start at the hotel gate at four o'clock."</p>
+                    <p>There was a silence of perhaps five seconds.</p>
+                    <p>"The watchman," said Ashani.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Basu had the Kalimpong police speak to the night watchman at Bougainvillea House on Monday morning, and the answer came back on Monday afternoon by telephone, and Ashani asked one question about it that nobody else had thought to ask.</p>
+                    <div class="dialogue">"Inspector. Did the watchman see the car go out, or did he write it in his book?"</div>
+                    <p>There was a pause on the line.</p>
+                    <p>"He has a register," said Basu. "He does a round at ten, at midnight, at two, at four and at six, and he writes the round in the register, and against the four o'clock round he has written <em>room four car out, gate closed</em>."</p>
+                    <div class="dialogue">"So he wrote at four o'clock that the car was gone."</div>
+                    <div class="dialogue">"Yes."</div>
+                    <div class="dialogue">"He did not open the gate for it."</div>
+                    <p>Another pause, longer, and I could hear her turning paper.</p>
+                    <p>"The gate is a pipe barrier on a counterweight," said Meghna Basu. "It is not locked at night. A guest going out early lifts it himself and the man writes it at his next round." She stopped. "He never saw the car leave, Mr Ashani. He saw an empty space at four o'clock in the morning and wrote down the time he was writing at."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>I did not understand, that night, why Ashani had got up and walked to the window with the receiver still in his hand.</p>
+                    <p>"Then we do not know when it left," he said. "We know when a man with a torch noticed that it had gone."</p>
+                    <p>"It makes very little difference," said Basu. "An hour either way."</p>
+                    <p>"It makes no difference at all to your case," said Ashani, "and I agree with that, and I am not going to argue with you about it tonight. But Inspector — of the six things you proved to me this morning, five of them are a number plate, a card, a signature and a shape in a cap. The sixth was a man who saw him go." He put the receiver back against his ear. "And now the sixth one is a tick in a register."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-2">&larr; Chapter 2</a><a href="#top">Back to top &uarr;</a><a href="#chapter-4">Chapter 4 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-4">
+                <h2 class="chapter-title">Chapter 4: The Lookout Notice</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>On Tuesday the thirtieth of January, eight days after Vikram Chandra walked out of a lobby in Sector Five, the Bidhannagar police applied for and obtained a lookout circular against him.</p>
+                    <p>I was not in the room when that decision was taken and Inspector Basu has never told me whether she argued against it. I suspect she did not, because by that Tuesday there was nothing to argue with. The auditor's interim note had come in on Monday: one crore sixty-two lakhs, nineteen transfers, two vendor accounts in Howrah, both opened in 2023, both with a single signatory who could not be found, and both — this is the sentence that finished it — with their account-opening forms carrying a mobile number that belonged to nobody and an e-mail address created on the firm's own office network.</p>
+                    <p>Both directors' approvals on all nineteen transfers.</p>
+                    <p>And the man who had hired the auditor had vanished the day before the auditor's first meeting.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The newspapers had it by Wednesday. ENGINEER MISSING: RS 1.6 CRORE HOLE IN FIRM. A business daily ran a thoughtful piece about related-party transactions in mid-sized consultancies. A Bengali paper ran a photograph of the car on the embankment road at Bagbazar with the door open, which it had got from somewhere, and a headline that translates as THE RIVER OR DUBAI?</p>
+                    <p>And the firm did the thing that firms do, which I had not seen from the inside before and which I am setting down because I cannot decide, even now, whether it is grotesque or whether it is simply the only machinery anybody has.</p>
+                    <p>On Wednesday morning an email went out to all forty-one employees from the HR manager, with both directors' names in the signature block, one of whom was in a brickfield pit at the time and the other of whom was under a lookout circular. It said that the management was cooperating fully with the authorities, that employees should refrain from speaking to the media, and that counselling support was available on request.</p>
+                    <p>On Wednesday afternoon somebody put a calendar invitation in all forty-one diaries for a two-minute silence at four o'clock in the eleventh-floor conference room, with a location, and an agenda, and a reminder set for fifteen minutes before.</p>
+                    <p>Thirty-one people attended. Kabir Mehta spoke for ninety seconds and said that Vikram had been a hard taskmaster but a fair one, which is the sentence that gets said about every man who has ever died in an office in this country, and which in this case was being said by a man who had shouted at him through glass four days earlier about a tender.</p>
+                    <p>And at six minutes past four, while thirty-one people stood with their heads down in a conference room with the blinds up, Mr Dutta the office manager quietly went round the floor and switched off the lights in the glass rooms, because the electricity bill in that building is apportioned by floor, and because somebody has to think about these things, and because he had been doing it at six minutes past four every day for nine years.</p>
+                    <p>Neha Sarkar told me afterwards that she had spent the whole two minutes thinking about the fact that the invitation had a <em>reminder</em> on it.</p>
+                    <p>"Fifteen minutes before," she said. "In case we forgot."</p>
+                    <p>By Thursday there were two kinds of people in that office, and I watched them separate over three days, which was the most unpleasant thing about that case.</p>
+                    <p>There were the ones who had decided that Vikram Chandra was a thief who had run, and who were angry about it in the particular way people are angry when their provident fund is in a firm with a hole in it.</p>
+                    <p>And there were the ones who had decided that Ananya Chandra had done something, and who could not have told you what, and who stopped going into the pantry when she was in it.</p>
+                    <p>What almost nobody outside that floor understood — and what I understood only because I had a job four hundred metres away and was being paid on the twenty-eighth of every month by a firm of my own — is that the thing those forty-one people were actually frightened of was none of this.</p>
+                    <p>Chandra &amp; Mehta had, at the end of January, eleven running projects, a payroll of forty-one and about nineteen lakhs in its current account. Both directors' signatures were required over fifteen lakhs; one director was missing and the other was being looked at by the police; the bankers had read the newspapers; and the auditor's interim note was going to land on the eleventh of February.</p>
+                    <p>Twenty-two of those forty-one people were under thirty. Fourteen of them had loans. Four of them had been hired in November.</p>
+                    <p>On the thirty-first of January, Mr Dutta the office manager — the mild man who had told us about the new carpet, and who had been with that firm for nine years — came and asked Inspector Basu, in a corridor, with his hands together, whether the police could tell him in confidence whether there would be salaries in February, because people were asking him and he did not know what to say to them.</p>
+                    <p>She told him the truth, which was that she had no idea at all.</p>
+                    <p>I have put that in because for eleven days the newspapers in that city printed the words <em>Rs 1.6 crore hole</em> and nobody printed the words <em>forty-one people</em>, and because on the twenty-second of January, while a man in a mask sat in a chair for nine hours, almost every single person on that floor walked past him carrying something they were worried about that was smaller than a murder and much nearer.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>We lost three days.</p>
+                    <p>I want to put that in, because every account of this kind that I have ever read moves from clue to clue like a man crossing a stream on stones, and that is not what it is like. Between the twenty-eighth of January and the first of February we did the following things, all of them sensible, none of which produced anything:</p>
+                    <p>We went through four hundred photographs on Vikram Chandra's firm-issued laptop. We established that he was left-handed, which everybody already knew, and filed it. We went to Bagbazar ghat and walked the embankment for two hours with a constable who had done it four times already. We sat with the auditor for an afternoon and learned how one crore sixty lakhs leaves a company.</p>
+                    <p>His name was Mr Ganguly and he was about fifty and he had been engaged by the dead man on the ninth of January, and he explained it to the three of us on a Tuesday afternoon with a pencil and a sheet of his own firm's paper, in the manner of a man who has done this nine times and has stopped being surprised and has not stopped being angry.</p>
+                    <p>It leaves slowly. It leaves in amounts just over the approval threshold and never under it, because an amount under the threshold needs one signature and looks like a thing one person decided, and an amount over it needs two and looks like a thing the company decided.</p>
+                    <p>It leaves described as consultancy, because consultancy has no inventory. A firm that buys steel can be asked where the steel is. A firm that buys advice cannot be asked anything at all.</p>
+                    <p>It leaves to vendors with real bank accounts, real PAN numbers, real addresses and no premises, opened eleven months earlier by a single signatory who exists on paper.</p>
+                    <p>And it leaves on a schedule that looks, if you plot it, exactly like a project: nineteen transfers in eleven months, clustered at the end of each quarter, when the firm's own real payments cluster, so that the shape of the theft is hidden inside the shape of the business.</p>
+                    <p>"That is the only interesting thing about it," said Mr Ganguly. "Anybody can steal from a company. To steal from it at the same rhythm as the company breathes, you must know the breathing."</p>
+                    <p>Ashani asked him one question at the end of that afternoon, and it is the question that ought to have ended the case three weeks earlier.</p>
+                    <div class="dialogue">"Mr Ganguly. Of the two directors, which one knew the breathing?"</div>
+                    <p>"Both of them signed everything," said Mr Ganguly. "Only one of them could have told me, without looking it up, in which week of March this firm pays its subcontractors."</p>
+                    <p>Kriti telephoned eleven hotels in Kalimpong. Ashani read the firm's Monday meeting minutes nine times. I interviewed, at Basu's request, every one of the eleven people who had been in the half-past-eleven project review, and asked each of them the same four questions, and got the same four answers, and the fourth question was <em>did he write anything down</em>, and the answer was always no, and it took me two days to understand what I had been told.</p>
+                    <p>And on Thursday morning Midnight found the only thing that any of us found in that week, in a glass room on the eleventh floor of a tower in Sector Five, and nobody thought anything of it for another four days.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>She had been coming to the office with us because the alternative was the hostel, where Aabesh had started feeding her in a way that Kriti described as corrupt.</p>
+                    <p>On Thursday she got out of the basket in the small conference room, crossed the floor — she had stopped minding the carpet by then — and went into Vikram Chandra's own glass room, which had been sealed on Wednesday the twenty-fourth and unsealed on the Friday and had been standing empty with the blinds half down ever since.</p>
+                    <p>She walked to the middle of that room, and sat down on the carpet in front of the desk, and would not move.</p>
+                    <p>I picked her up twice and put her outside and she went back in twice, which she does perhaps once a year.</p>
+                    <p>"She is sitting on the new carpet," said the office manager, from the doorway. He was a mild man named Dutta who had been with the firm nine years and had spent the week being asked for things by policemen. "It still has the smell. They always smell for a month."</p>
+                    <p>"The new carpet," said Ashani.</p>
+                    <p>"Last weekend's work," said Mr Dutta. "There was a spill in his room — coffee or ink, the facility people said ink — so they changed the whole piece on Saturday, his room and the small conference room both, because the roll is the same and you cannot patch it. It is in the maintenance register." He paused. "It was the nineteenth, sir, or the twentieth. The Saturday."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Ashani asked four questions, standing in the doorway of a dead man's room with a cat sitting on the carpet in front of him, and I wrote down all four, and I did not understand why he was asking any of them.</p>
+                    <div class="dialogue">"Mr Dutta. Who reported the spill?"</div>
+                    <div class="dialogue">"It is in the register, sir. Facility supervisor's entry. Ramesh."</div>
+                    <div class="dialogue">"When?"</div>
+                    <div class="dialogue">"Saturday morning."</div>
+                    <div class="dialogue">"And who authorised the replacement?"</div>
+                    <p>"The gate pass was signed on Thursday the eighteenth, sir, in the afternoon signing. Scrap and maintenance clearance for the weekend." Mr Dutta was apologetic. "Sir, it is routine. Every quarter there is a clearance. Broken chairs, dead batteries, old carpet. It must be signed by a director because of the gate."</p>
+                    <div class="dialogue">"Signed by which director?"</div>
+                    <p>"Mr Chandra, sir," said Mr Dutta. "He did the Thursday signings. Ma'am does the Monday ones."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"Ritwik," said Ashani, in the lift, going down. "Write this on the top of a clean page and leave the rest of the page empty.</p>
+                    <p><em>On Thursday the 18th of January, Vikram Chandra signed a pass authorising the removal of the carpet from his own room.</em>"</p>
+                    <p>"Because of a spill that happened on Saturday the twentieth," said Kriti.</p>
+                    <p>"Because of a spill," said Ashani, "that was reported on Saturday the twentieth by the facility supervisor, on a pass that had been signed two days earlier."</p>
+                    <p>We came out into the basement, where a man was washing a car.</p>
+                    <p>"That is the first thing in this case that is in the wrong order," said Ashani.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>And then nothing happened for three more days, because on Friday the second of February the Bidhannagar police found Vikram Chandra's second handset.</p>
+                    <p>Or rather: they found where it had been. The IMEI off Sudip's session logs had last attached to a tower in Sealdah at 18.22 on Monday the twenty-second, twenty-three minutes before the masked man walked out of the lobby in Sector Five, and had then gone dark for ever.</p>
+                    <p>Sealdah is four kilometres from that office and eleven kilometres from Bagbazar ghat.</p>
+                    <p>"Which means," said the Inspector who briefed us on Friday evening, "that at the time of the 2.14 message, the second phone was in the city, not in the building. Which is consistent with an accomplice. Which is consistent with the wife." He was a careful officer named Ghosh who had been pulled in to help and who was, I think, slightly enjoying having a theory. "Or it is consistent with Chandra himself having left the second phone with somebody while he sat in his own meeting with a mask on. That is what I would do."</p>
+                    <p>"At 2.14 that afternoon," said Ashani, "where was Mrs Chandra?"</p>
+                    <p>Inspector Ghosh turned a page.</p>
+                    <p>"At her firm's own office," he said. "On the eleventh floor. Eleven witnesses. She was in the same project review as her husband, sitting four chairs away from him, from 11.30 to 12.40, and she was at her own desk from two o'clock until half past four."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>That is the point at which the case died, and I want to describe how a case dies, because nobody writes it down.</p>
+                    <p>It does not die with a decision. It dies when four separate people in four separate rooms independently stop expecting anything, and begin to use the past tense about the work rather than about the victim.</p>
+                    <p>On Saturday the third of February, the auditor's second note went to the firm's bankers. On Monday the fifth, the bank froze the firm's accounts, and forty-one people did not know whether they would be paid on the twenty-eighth. On Tuesday the sixth, the solicitors' file was taken into evidence and it emerged that the matrimonial instructions Vikram Chandra had given on the eleventh of January included a note, in the solicitor's hand, of his client's belief that his wife had been moving money out of the company and that he intended to confront her with the auditor present.</p>
+                    <p>"Which is either the truth," said Basu, "or the last and best thing a thief ever did for himself."</p>
+                    <p>And on Wednesday the seventh of February, Inspector Basu told us, in a room with a dying heater, that she was being given a dacoity in Rajarhat and that the Chandra file was going to be kept open in the way that files are kept open.</p>
+                    <p>"I am sorry," she said. "I brought you in on a Wednesday because of a voice. I have had two weeks and the only thing I can prove is that a man in a mask sat in a chair."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>We came out of that building at eight o'clock in the evening into a January fog that smelled of coal smoke, and we walked to the Karunamoyee crossing to find a bus, and Ashani did not say anything for about ten minutes.</p>
+                    <p>Then he said: "Kriti. The pork curry."</p>
+                    <div class="dialogue">"What?"</div>
+                    <div class="dialogue">"Mrs Chandra told us about the pork curry at Lepcha's on the Saturday afternoon. She told us for two or three minutes. She told us how he would not stop asking how it was made."</div>
+                    <div class="dialogue">"She did."</div>
+                    <p>"The waiter at Lepcha's told the Kalimpong police the same thing. The husband praising the pork curry at length and wanting to know how it was done." Ashani had stopped walking. "Kriti, I have been sitting in rooms for two weeks listening to eleven people tell me that this man said nothing to anybody on Monday because of his throat, and on Sunday night an e-mail went out from his account saying that he had a bad viral laryngitis <em>from the trip</em>."</p>
+                    <p>Kriti stopped too.</p>
+                    <p>"From the trip," she said.</p>
+                    <p>"From the trip. Which is a thing you write on Sunday night if you want nobody to ask you to speak on Monday morning." Ashani turned round. "So on Saturday afternoon in a restaurant in the hills, a man with a throat infection so bad that he could not say one word to anybody for the whole of Monday sat in a courtyard and talked at length to a waiter about how a pork curry is made."</p>
+                    <div class="dialogue">"He could have fallen ill on Sunday."</div>
+                    <p>"He could have," said Ashani. "I would like to know what the hotel saw on Saturday afternoon while that was happening in the town, and I would like somebody to go and stand in both of those places, and Inspector Basu has a dacoity in Rajarhat."</p>
+                    <p>He started walking again, faster.</p>
+                    <div class="dialogue">"Ritwik. How much money have you got?"</div>
+                    <div class="dialogue">"About nine hundred."</div>
+                    <div class="dialogue">"Kriti?"</div>
+                    <div class="dialogue">"Four thousand, and I am not spending it on a hotel in Kalimpong on the word of a cat and a pork curry."</div>
+                    <p>"You are not spending it on a hotel," said Ashani. "We cannot afford the hotel. We are spending it on the bus."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-3">&larr; Chapter 3</a><a href="#top">Back to top &uarr;</a><a href="#chapter-5">Chapter 5 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-5">
+                <h2 class="chapter-title">Chapter 5: The Cook Who Had Left</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>We went up on the night of Thursday the eighth of February, by the train to New Jalpaiguri and then a shared jeep from Siliguri, four of us on a bench seat built for three and a cane basket on Kriti's knees, up through Sevoke and along the Teesta in the dark with a driver who took the corners the way men take corners on a road they have driven eleven thousand times.</p>
+                    <p>It was four degrees in Kalimpong when we got out. Midnight went inside Ashani's jacket and stayed there for two days, and it is the only period in her career during which she contributed nothing at all.</p>
+                    <p>We had three thousand eight hundred rupees between us. We slept two nights in a lodge behind the motor stand with a bucket of hot water for twenty rupees extra, and Kriti has never once let any of us forget it, and Ashani has never once apologised.</p>
+                    <p>I am going to put down one thing about that lodge and then leave it alone.</p>
+                    <p>It was four degrees. The room had two cots and a chair and a window that did not shut, and the man downstairs gave us three blankets, of which one was a blanket and two were opinions. Midnight went inside Ashani's jacket at eight o'clock and did not come out. We sat on the two cots with the good blanket over the three of us and a plate of momos between us and no electricity from nine until eleven, and for about two hours we did not talk about Vikram Chandra at all.</p>
+                    <p>Kriti talked about her mother, who died when she was fourteen, and about what her father had been like in the year after, which was a thing she had never said to either of us in four and a half years. Ashani talked about his sister in Jamshedpur, and then — and I did not know this, and I had shared a bathroom wall with him for four years — about the fact that he had very nearly not come back to the institute after that July, and had written an email withdrawing from the doctorate, and had kept it in his drafts for eleven days.</p>
+                    <p>"Who talked you out of it?" I asked.</p>
+                    <p>"Nobody," he said. "Kriti sat down at the chess table and said she was joining."</p>
+                    <p>Nothing happened. I want that in the record, because I am the one keeping it and because somebody reading this in twenty years should not be allowed to be sentimental about a night that was mostly about being cold. We went to sleep at about half past eleven, three people and a cat and one and a half blankets, and in the morning there was frost on the inside of the window and a dog barking at the motor stand and we went down to the bazaar and found the restaurant and the whole thing came apart in forty minutes.</p>
+                    <p>But I have been writing these accounts for eighteen months now, and I can tell you the exact hour at which the three of us stopped being three people who had solved something together.</p>
+                    <p>It was four degrees, and the lights were out, and Ashani was talking about an email in his drafts folder.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Lepcha's is in a lane off the main bazaar: eight tables, a counter, a framed photograph of a football team, a gas heater that works, and the best food I have eaten in that part of the country.</p>
+                    <p>The man at the counter is called Tempa and he owns it. The waiter is his nephew and he is nineteen and his name is Karma. They had both already told their story once to a Sub-Inspector from the local thana who had been asked by Bidhannagar to confirm a sighting, and they told it to us again with the pleasure of people whose evidence has been found interesting.</p>
+                    <p>The couple from Calcutta. Saturday. Lunch, late, about two o'clock, at the corner table. The lady in a red shawl. The gentleman tall, grey at the temples, friendly, who had the pork curry and then wanted to know how it was made, and had asked about the fermented bamboo and about where the chilli came from, and had said that he would come back in the summer and learn it properly.</p>
+                    <p>"He was laughing all the time," said Karma. "He was a happy man."</p>
+                    <p>Ashani let him finish and then asked him one question.</p>
+                    <div class="dialogue">"Who cooked it?"</div>
+                    <p>"Phurba dai," said Karma.</p>
+                    <div class="dialogue">"Can I speak to him?"</div>
+                    <p>"He has gone, sir," said Karma. "He has gone to Gangtok, his brother has opened a place near MG Marg. He went on the sixth of January."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Nobody said anything for about four seconds, and then Tempa, behind the counter, said: "Why?"</p>
+                    <p>"Mr Tempa," said Ashani, "I would like you to be very careful now, and I would like you to be careful about a date and not about a person. On what date did the couple from Calcutta eat here?"</p>
+                    <div class="dialogue">"Saturday."</div>
+                    <div class="dialogue">"Which Saturday?"</div>
+                    <p>Tempa took out a cash book. It is a hardbound book with the day's total at the bottom of each page, because he does not keep bills, and that is the whole reason this case ended the way it did.</p>
+                    <p>He turned to the twentieth of January, which was a Saturday. There is a page, and a total, and twenty-nine covers.</p>
+                    <p>"That one," he said.</p>
+                    <div class="dialogue">"And on that Saturday, who was cooking?"</div>
+                    <p>Tempa looked at the page, and then at his nephew, and then at the page again, and he was not a stupid man and it took him about eight seconds.</p>
+                    <p>"Mahesh," he said. "Phurba had gone. Mahesh does not make the pork that way. Mahesh is good with the momo and the thukpa, but he does not do the pork with the bamboo, because it is Phurba's. It is Phurba's dish from his mother."</p>
+                    <p>"So on the twentieth of January," said Ashani, "the dish that the gentleman from Calcutta praised, and asked about, and wanted to learn, was not on your stove."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>It took the rest of the morning, and it is the only piece of detective work I have ever seen that consisted entirely of being kind to people while they discovered that they had made a mistake.</p>
+                    <p>Ashani did not tell them they were wrong. He asked them to tell him about the <em>other</em> time, and Karma said what other time, and Ashani said: "The time before. The lady said you remembered them from an earlier visit."</p>
+                    <p>And Karma said, "Oh — yes, sir. The last week of December. New Year time. They came twice that weekend, lunch and then dinner on the next day, and the gentleman sat in the courtyard both times because the sun was there, and he was talking to Phurba dai for half an hour, and Phurba wrote the recipe for him on a page."</p>
+                    <div class="dialogue">"And in January?"</div>
+                    <div class="dialogue">"In January also they came."</div>
+                    <div class="dialogue">"Tell me about January only. Not December. Only the twentieth of January."</div>
+                    <p>Karma stood in the middle of that restaurant with a tray in his hand and tried, and it took him a long time, and what he produced at the end of it was this: the lady in the red shawl, at the corner table and not in the courtyard, because it was cold; and the gentleman with a cap and dark glasses and a muffler up over his chin, sitting with his back to the room; and the lady saying that her husband had a bad throat and could not taste anything; and soup.</p>
+                    <p>"He had soup," said Karma. He looked almost frightened. "Sir, he had soup, and he did not take the glasses off, and he did not say anything, and we had already decided who he was."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Bougainvillea House is a planter's bungalow on the ridge with nine rooms and a garden full of the thing it is named after, and Shantanu Rao gave us coffee in a glass sun room, and lied to us for forty minutes without knowing that he was doing it.</p>
+                    <p>He was certain. That is the thing about him that I remember. He was a decent, cheerful, entirely honest man who had sat with a guest on a Saturday evening in his own bar for an hour and a half and talked about Calcutta and about the Maidan and about a club cricket match in 1998, and he described that conversation to us in detail, with jokes in it, and he dated it to the twentieth of January, and he was wrong.</p>
+                    <p>"Mr Rao," said Ashani at the end of the forty minutes, "may I see the register for both stays?"</p>
+                    <p>He brought it. It is a hardbound guest register with ruled columns, because the police require it of hotels in that district and because Shantanu Rao is the kind of man who fills in columns.</p>
+                    <p><strong>29 December to 31 December.</strong> Two persons. Signed: <em>V. Chandra</em>, in a large sloping hand, in the signature column, with his own mobile number written beside it. Paid: cash.</p>
+                    <p><strong>20 January to 22 January.</strong> Two persons. Signed: <em>A. Chandra</em>. Paid: card, V. Chandra.</p>
+                    <p>"Both stays," said Ashani. "Same room?"</p>
+                    <div class="dialogue">"Room four, both times. He asked for it. He liked the valley side."</div>
+                    <div class="dialogue">"Mr Rao, on the January stay, did your staff see the gentleman in the dining room?"</div>
+                    <p>Shantanu Rao opened his mouth, and then he closed it, and then he called for the girl who runs the dining room, whose name was Pemba, and asked her, and Pemba said what she had plainly been wanting to say to somebody for three weeks.</p>
+                    <p>"Trays," she said. "Madam took the trays into the room. Both days. Soup and toast and tea at night, and in the morning she came down alone for the breakfast and took a tray up. He had the throat."</p>
+                    <div class="dialogue">"Did you see him at all?"</div>
+                    <div class="dialogue">"On the drive. In the morning, walking, with the cap."</div>
+                    <div class="dialogue">"How near?"</div>
+                    <p>Pemba thought about it, and made a gesture at the window, at a point perhaps forty feet down the gravel.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"Then here is the weekend," said Ashani, in the sun room, with Shantanu Rao sitting very still in a cane chair.</p>
+                    <p>"Three weeks before his death, Vikram Chandra came to this hotel with his wife for New Year and had a wonderful time. He sat in your bar for an hour and a half and talked to you about a cricket match. He sat in the sun in a courtyard in the town and talked to a cook about pork and bamboo and was given a recipe on a page. He charmed everybody in two establishments, and he paid cash, which produced no record anywhere except two lines in two hardbound books.</p>
+                    <p>"And on the twentieth of January somebody came back to the same hotel, into the same room, and ate in the room, and walked on the drive in a cap at forty feet, and sat in the corner of the same restaurant with dark glasses and a muffler and a throat infection, and said nothing to anybody at all, and paid with a card.</p>
+                    <div class="dialogue">"Mr Rao, when the police telephoned you on the twenty-fourth of January and asked whether Vikram Chandra had stayed here on the weekend of the twentieth, what did you do?"</div>
+                    <p>"I looked in the register," said Shantanu Rao slowly, "and I said yes, of course, room four, he was here, we had a long chat in the bar."</p>
+                    <p>"Yes," said Ashani. "And every word of that was true, and none of it was about the twentieth of January."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Before we left that sun room I photographed both pages of the guest register, flat, with the window light coming across them, four frames each, and Shantanu Rao held the book open for me and asked whether he should sign them, which people always ask and which nobody ever needs to do. Those eight photographs went into a sessions court in Calcutta thirteen months later, which is the second time in my life that eleven thousand pictures of a sleeping cat have been retrospectively justified.</p>
+                    <p>And on the gravel outside, before anybody said anything about pork curry, Kriti did the thing she is actually for.</p>
+                    <p>"He is not in it," she said.</p>
+                    <div class="dialogue">"You are sure of that in four minutes?"</div>
+                    <p>"I am sure of it because of the second time." She had her hands in her coat pockets. "Ashani made him tell the cricket story twice. Ritwik, a man who is lying to you gives you <em>less</em> the second time — he keeps to the bits he is sure he has already said, because he is frightened of contradicting himself. A man who is remembering gives you <em>more</em>, and the new bits arrive in the same order as the old ones, and he enjoys himself. That man enjoyed himself. He has one evening in his head and he is certain of the date because the register tells him the date, and the register is right and the evening is wrong, and nobody has ever told him that those are two different things."</p>
+                    <div class="dialogue">"Then whose fault is it?"</div>
+                    <p>"Nobody's," said Kriti. "That is what frightens me about this one. There is no liar in that hotel at all."</p>
+                    <p>Then she said the thing that made it a case, on the ridge road, with the whole Teesta valley full of cloud below us.</p>
+                    <div class="dialogue">"Ashani. That is not a mistake he made. That is a mistake somebody <em>built</em>."</div>
+                    <div class="dialogue">"Yes."</div>
+                    <p>"Nobody goes to the same nine-room hotel in the same room three weeks apart by accident. Nobody goes to the same eight-table restaurant twice in a weekend and gets the cook's own dish out of him and then comes back three weeks later and sits in the corner in dark glasses." She had her hands in her pockets and she was walking fast. "The first trip was not a holiday. The first trip was the <em>recording</em>. She took him up here in December and made four strangers memorise his face and his voice and his laugh, and paid in cash so that there would be no clean record of when it happened. And then she came back in January with something in a cap and let those four people play the recording back to the police."</p>
+                    <p>"Yes," said Ashani.</p>
+                    <div class="dialogue">"That is the most frightening thing I have ever heard."</div>
+                    <p>"It is the second most frightening thing," said Ashani. "The most frightening thing is that it worked on us. Kriti, I have been in this case for seventeen days. On Sunday evening I sat in the club room and told you that the Inspector was right, and the reason I told you that was that a hotel owner in Kalimpong remembered a conversation about cricket."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>We came down on Sunday and Ashani telephoned Basu from the booth at Siliguri bus stand, standing up, with a line of people behind him, and he put it to her in six sentences and then listened for two minutes.</p>
+                    <p>Then he said: "Inspector, I am not going to ask you to believe that the man in Kalimpong was not Vikram Chandra. I am going to ask you for one thing only, and it is a thing you already have in a drawer in Bidhannagar.</p>
+                    <p>"On Friday the nineteenth of January at a quarter to nine at night, a camera in the lobby of that building photographed a man in Vikram Chandra's blazer and cap walking out of it with Mrs Chandra and two bags.</p>
+                    <div class="dialogue">"Everybody in this case has looked at that film to see whether the face is his. I would like to look at it to see what the hands are doing."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>I asked him, on the train, why the hands.</p>
+                    <p>He was sitting with Midnight inside his jacket and the window open four inches because Kriti was asleep and could not object, and he answered as though he had been waiting two hundred kilometres for somebody to ask.</p>
+                    <p>"Ritwik, on Monday the twenty-second a man came into that office with a dressing on his right thumb, and because of it the security supervisor overrode a fingerprint reader. There is an e-mail from Sunday night explaining the thumb: a suitcase latch, in the hills.</p>
+                    <p>"Now. Suppose that is all true, and he cut his thumb on Sunday. Then on Friday night, three days earlier, the man walking out of that lobby has two sound hands, and he will use them the way Vikram Chandra has used them for forty-four years.</p>
+                    <div class="dialogue">"And suppose it is not true. Suppose the dressing on that thumb is there because the thumb underneath it is the wrong thumb, and the e-mail was written to explain in advance why nobody would be putting it on a reader. Then the man in that lobby on Friday night is already somebody else, and he has no reason to pretend about his hands, because on Friday night nobody is looking at hands."</div>
+                    <div class="dialogue">"And what do you expect to see?"</div>
+                    <p>"I expect to see nothing," said Ashani. "I have expected to see nothing for seventeen days. But Ritwik — in four hundred photographs on that man's own laptop, in eleven photographs of his own car, in a signature in a register in Kalimpong in December, and in every single account anybody in that firm has given us of him for two weeks, there is one fact about Vikram Chandra's body that nobody has thought worth a sentence, because it is not a secret and it is not interesting and he never made anything of it.</p>
+                    <div class="dialogue">"He was left-handed."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-4">&larr; Chapter 4</a><a href="#top">Back to top &uarr;</a><a href="#chapter-6">Chapter 6 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-6">
+                <h2 class="chapter-title">Chapter 6: Left-Handed</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The video room at Bidhannagar is not a room. It is the end of a corridor with a partition across it, two monitors, a table, four chairs and a window that does not open, and on Monday the twelfth of February there were seven of us in it, which was three too many.</p>
+                    <p>Inspector Basu had the Rajarhat dacoity and had come anyway. Inspector Ghosh came because he had a theory and had been told on Sunday evening on the telephone that it was wrong. Sudip the IT administrator came because Ashani had asked the firm to send him and because he had brought something that nobody had asked him for. And a constable ran the players, because the Bidhannagar police do not let mathematicians touch evidence.</p>
+                    <p>"Friday the nineteenth," said Basu. "Ground-floor lobby, camera two, twenty forty-three to twenty forty-six. Three minutes. I have watched it eleven times and so has every officer in this building."</p>
+                    <p>"I know," said Ashani. "Watch the hands."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>It is forty-one seconds of useful film and I have seen it perhaps two hundred times since.</p>
+                    <p>A woman and a man come out of the lift lobby at the back of the frame and walk diagonally across eleven metres of granite towards the car-park door at the front left. She is in a dark coat. He is in a blazer and a flat cap and spectacles, with a scarf, and his face is never once clear, because the camera is nine metres away and four metres up and his cap has a brim and the lobby lighting at night comes from behind him.</p>
+                    <p>She carries a soft overnight bag on her left shoulder.</p>
+                    <p>He carries a heavy leather duffel in his right hand.</p>
+                    <p>Fourteen seconds in, he changes it over to his left hand — and reaches out with his right to press the brass plate that opens the car-park door.</p>
+                    <p>Thirty-one seconds in, he takes a phone out of his inside pocket with his right hand, looks at it, and puts it back.</p>
+                    <p>"Yes," said Inspector Ghosh, after a moment. "And?"</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"And now Thursday the eleventh of January," said Ashani. "Same camera. Same door. 19.11 in the evening."</p>
+                    <p>The constable put it on.</p>
+                    <p>Vikram Chandra comes out of the same lift lobby and crosses the same eleven metres of granite, alone, with a briefcase. He carries it in his left hand. He reaches out with his left hand and presses the brass plate. Four steps before the door he takes his phone out of his inside pocket with his left hand, holds it in his left hand, looks at it, and puts it away.</p>
+                    <p>"Tuesday the ninth of January," said Ashani. "Camera one, reception, 10.02 in the morning."</p>
+                    <p>Vikram Chandra comes in through the main door, taps his card on the turnstile reader with his left hand, and takes the coffee cup he is carrying out of his right hand and into his left in order to do it.</p>
+                    <p>"The firm's annual dinner, November," said Ashani. "A photograph from Mr Dutta's telephone. He is holding a plate in his right hand and a fork in his left, and he is using the fork."</p>
+                    <p>"The site photographs from Rajarhat in December," said Kriti, who had spent two days on the four hundred photographs with a pencil and a tally. "Thirty-one photographs in which his hands are visible and doing something. He is using the left hand in thirty-one of them. He writes left-handed, he holds a drawing left-handed, he carries a hard hat left-handed, he points with his left hand, and in two of them he is holding a pen in his left hand and a mobile phone in his left hand at the same time and nothing at all in his right."</p>
+                    <p>I should say how she did that, because it is the least glamorous piece of work anybody did in this case and because when I complained about it on the Saturday she made me do forty of them myself.</p>
+                    <p>Four hundred and six photographs off a dead man's firm-issued laptop, in eleven folders, mostly of reinforcement and formwork, going back three years. She put them up one at a time, and for each one she wrote in a column: <em>hands visible — yes or no</em>; and if yes, <em>doing what</em>; and if yes, <em>which hand</em>.</p>
+                    <p>Three hundred and seventy-five of them were no, because people photograph slabs and not people.</p>
+                    <p>It took her two days and it produced one line of arithmetic — thirty-one out of thirty-one — and the reason it mattered is that a defence counsel cannot do anything with it. A witness who says <em>he was left-handed, everybody knew</em> can be made to look foolish in nine minutes. Thirty-one dated photographs out of a tally of four hundred and six, counted by somebody who wrote down the ones that did not count as well, cannot be made to look like anything except what it is.</p>
+                    <p>"That is the whole trick, Ritwik," she said, when it went into the file. "Count the ones that do not help you. Then nobody can ask you what you left out."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Inspector Ghosh said: "He had a cut on his right thumb."</p>
+                    <p>"On Sunday the twenty-first," said Ashani. "In the hills, on a suitcase latch, according to an e-mail sent at a quarter past ten on Sunday night from an account that his wife has had the password to for four years.</p>
+                    <p>"The film we have just watched is from Friday the nineteenth, at a quarter to nine at night. Two days before the thumb.</p>
+                    <div class="dialogue">"Inspector, the man who walked out of that lobby on Friday night carried a heavy bag in his right hand, changed it to his left in order to free his right, opened a door with his right and took his telephone out of his pocket with his right hand. And in four hundred photographs and nine recordings and four years of an executive assistant's memory, Vikram Chandra did not do one single thing with his right hand in his life."</div>
+                    <p>Nobody in that corridor said anything at all.</p>
+                    <p>"Forty-four years of a man's body," said Ashani. "It is the only thing about any of us that cannot be borrowed with a blazer."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>And then Sudip put down on the table the thing that nobody had asked him for, which he had printed out on Saturday in his own time because a mathematician had told him on Friday that he was the only person in that building who had been paying attention, which is the cheapest and most effective thing Ashani has ever done to anybody.</p>
+                    <p>It was the enrolment record for the office biometric system.</p>
+                    <p>Forty-one employees. Two fingers each, which is the firm's policy, because readers fail and people cut themselves.</p>
+                    <p><em>CHANDRA, VIKRAM — left index; left thumb.</em></p>
+                    <p>"I enrolled him myself," said Sudip. "In the second week of July, when we changed the reader. Sir, I enrolled all forty-one of them, two fingers each, it took me a whole day and I missed the match."</p>
+                    <div class="dialogue">"And you chose his left hand."</div>
+                    <p>"I did not choose anything." He looked faintly insulted. "You put your hand on the glass and I press the button. He put his left index down and I said sir, the other one also, and he put his left thumb down. He is — he was — left-handed, so that is the hand he put on the glass. Nobody thinks about it. Nobody has ever once thought about it."</p>
+                    <p>"Mr Sudip," said Ashani, "how many people in that building have the right thumb enrolled?"</p>
+                    <p>Sudip ran his finger down the column.</p>
+                    <p>"Thirty-six," he said. "Of forty-one. Four have the right index and the left index. And one has left index and left thumb."</p>
+                    <div class="dialogue">"One."</div>
+                    <p>"One, sir." And then, because he had been working on this for ten days in a building where nobody had asked him anything, he said the rest of it himself, which is the part I have put in because it is his and not ours. "Sir, the supervisor downstairs wrote in his book <em>right thumb bandaged</em>. If a man comes to my turnstile with a cut on the one finger that is not in my system, he does not come to the supervisor at all. He puts his good hand on the glass and goes through and I never know he was hurt. The only reason anybody ever stands at that turnstile and asks for an override is that the machine does not know him."</p>
+                    <p>Basu looked at him for a moment and then asked him to write that down and sign it, which he did, in a very careful hand, over four lines, and it is paragraph eleven of the charge sheet.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>I did not understand it for about four seconds, and then Kriti said "oh" out loud, and then Inspector Basu put her hand flat on the table.</p>
+                    <p>"Say it," she said. "Say it in one sentence, for the file."</p>
+                    <p>"On Monday the twenty-second of January," said Ashani, "a man came to that turnstile and could not use his right thumb, and the security supervisor overrode the reader and wrote <em>right thumb bandaged</em> in his log.</p>
+                    <p>"Vikram Chandra's right thumb was not enrolled on that system. It was never enrolled. Nothing on that reader has ever been expecting his right thumb, because he was left-handed and the system had his left index and his left thumb, which is exactly what a sensible administrator would take from a left-handed man.</p>
+                    <p>"A man with a cut right thumb walks up to that turnstile, puts his left index finger on the glass, and walks through. It takes a second and a half. There is no override, no supervisor, no log entry, and nobody remembers it ever happened.</p>
+                    <div class="dialogue">"The only person on earth who needs that reader overridden is a person whose fingers are not in it."</div>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"And the e-mail on Sunday night," said Basu.</p>
+                    <p>"The e-mail on Sunday night is the most incriminating document in this case," said Ashani, "and it has been read as a sick note by everybody including me. Inspector, look at what it does. It is four excuses in one paragraph, sent twelve hours before they are needed, to the two people in that firm who would otherwise have spoken to him first: the HR manager and his own assistant.</p>
+                    <p>"<em>Laryngitis</em> — so that nobody expects a voice.</p>
+                    <p>"<em>Forty-eight hours' voice rest, doctor's orders</em> — so that nobody is offended by the silence.</p>
+                    <p>"<em>A mask</em> — so that nobody sees a face.</p>
+                    <p>"<em>A sliced right thumb</em> — so that nobody wonders why a fingerprint reader was overridden.</p>
+                    <p>"<em>Please stick to messages and e-mail</em> — so that every word that man appears to say for the whole of that Monday can be typed from somewhere else.</p>
+                    <div class="dialogue">"It is not a sick note. It is a stage direction."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>The last thing that happened in that corridor on the twelfth of February was the toll log, and it was Kriti who had asked for it, on Saturday, by writing a letter to the highway authority's regional office on paper, over Basu's signature, which is the only method that has ever worked in this country.</p>
+                    <p>She wrote it in longhand, in a particular form, with the statutory provision in the first line and the words <em>lane-wise transaction log, not account statement</em> underlined twice, and she told me where the form came from while she was addressing the envelope.</p>
+                    <p>"My father taught me this at the dining table when I was eleven," she said. "He used to make me write his letters for practice. Four a week. He said a telephone call gets you a man's opinion and a letter gets you his file."</p>
+                    <p>It is the first time in three cases that I had heard her say the words <em>my father</em> without the sentence being about not being him.</p>
+                    <p>The police printout of the FASTag account shows two southbound crossings on Monday the twenty-second of January at 05.12 and 05.40 and a fuel card transaction at 07.33, and every officer in that case had read those as the times at which the car went past.</p>
+                    <p>They are not. They are the times at which the transactions posted to the account.</p>
+                    <p>The plaza's own lane log, which had to be asked for separately and in writing, has the car southbound through Sevoke at 23.48 on Sunday the twenty-first of January, and past Dalkhola at 01.52 on Monday, and through Farakka at 04.11.</p>
+                    <p>"At four o'clock in the morning," said Ashani, "while a night watchman in Kalimpong was writing in his register that the car from room four had gone, that car was three hundred and sixty kilometres away, on the wrong side of the Ganga, going south."</p>
+                    <p>"It left on Sunday night," said Basu.</p>
+                    <p>"It left about five hours after Mrs Chandra's taxi to Bagdogra," said Ashani. "Which means that there was nobody in that hotel on Monday morning at all, and that the four o'clock departure — which was the sixth of the six things you proved to me a fortnight ago, Inspector, and the only one of the six that was a human being — never happened."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Meghna Basu stood up, and went to the window that does not open, and stood with her back to all of us for perhaps twenty seconds.</p>
+                    <p>Then she said, without turning round: "I have had a lookout circular out against a dead man for a fortnight."</p>
+                    <p>"You have had it out against a man who has not left that building," said Ashani.</p>
+                    <p>She turned round.</p>
+                    <div class="dialogue">"Say the rest of it."</div>
+                    <p>"At a quarter to seven on Friday the nineteenth of January, forty-one people went home out of that office and left three people in it: Vikram Chandra, his wife, and whoever came up in the service lift.</p>
+                    <p>"At seven o'clock three men signed into the service gate downstairs for the evening facility shift, and I have not seen that register and I would like to see it this afternoon.</p>
+                    <p>"At a quarter to nine a man who was not Vikram Chandra walked out of that lobby in his blazer and his cap, carrying a heavy bag in his right hand, with Mrs Chandra beside him.</p>
+                    <p>"At ten to nine that man drove Vikram Chandra's car out of the basement and up to the hills, where four strangers in two establishments who had been introduced to the real man three weeks earlier played their memories of him back to the Bidhannagar police on the telephone.</p>
+                    <p>"On Monday he sat in a chair in a mask for nine hours while somebody else answered for him in writing from a handset on a mobile network, and at a quarter to seven he walked out, drove to the river, left the wallet in the car and switched off a telephone that had been bought to be switched off.</p>
+                    <div class="dialogue">"And Vikram Chandra, Inspector, has been in that building, or has gone out of it as something that is not a man, since about eight o'clock on Friday the nineteenth of January."</div>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>Basu was already at the door.</p>
+                    <p>"Ghosh. The service gate register, the maintenance register, the basement cameras for Friday night and the whole of Saturday, and the names and addresses of every facility staff member on that shift." She stopped with her hand on the partition. "And the pass. Mr Ashani, you told me on the telephone eleven days ago that there was one thing in this case that was in the wrong order and I did not write it down. Say it again."</p>
+                    <p>"On Thursday the eighteenth of January," said Ashani, "Vikram Chandra signed a gate pass authorising the removal of the carpet from his own room, two days before anybody spilled anything on it."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-5">&larr; Chapter 5</a><a href="#top">Back to top &uarr;</a><a href="#chapter-7">Chapter 7 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-7">
+                <h2 class="chapter-title">Chapter 7: Three In, Two Out</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The service gate of that tower is at the far end of the second basement, past the generator room and the wet-waste bay, and it has a hinged counter, a tube light, a plastic chair, a wall clock, a fire extinguisher that expired in 2019, and a hardbound register.</p>
+                    <p>Every building in that sector has one. Nobody who works on the eleventh floor of any of them has ever seen it.</p>
+                    <p>The register for January is written in three hands: the day guard's, the night guard's, and — on the lines for the evening facility shift — the facility supervisor's, because the facility supervisor signs his own people in, which is against the building's own rules and is what happens in every building in India.</p>
+                    <p>Line 311, Friday the nineteenth of January, 19.00 hours:</p>
+                    <p><em>R. Pal — Facility Supervisor.</em></p>
+                    <p><em>S. Pal — Housekeeping.</em></p>
+                    <p><em>Temp helper (M) — housekeeping asst.</em></p>
+                    <p>Three names in. Three signatures, two of them the same hand.</p>
+                    <p>Line 316, Friday the nineteenth of January, 22.30 hours:</p>
+                    <p><em>R. Pal. S. Pal. Out.</em></p>
+                    <p>Two names out.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>"It is a clerical error," said the building's facility manager, who was called in at four o'clock that afternoon and who said <em>it is a clerical error</em> nine times in twenty minutes, in the manner of a man who has understood immediately what it is not.</p>
+                    <p>"It may be," said Basu.</p>
+                    <div class="dialogue">"Madam, these registers—"</div>
+                    <p>"I know what these registers are," said Meghna Basu. "I have been a police officer for fourteen years and I have read nine hundred of them and I am aware that if I take the gate register of any building in this city for any month I will find eleven errors in it. That is why nobody has looked at this one for three weeks, and that is why I am going to spend tonight looking at it."</p>
+                    <p>And she did, and I sat with her for four hours of it, and I am going to set down what she found in that book besides line 311, because it is the reason the line matters.</p>
+                    <p>The register runs from the first of April. It has, by the twenty-second of January, two thousand one hundred and nine entries in it.</p>
+                    <p>There are eleven places in those nine months where the number of people signing in does not match the number signing out. Basu found all eleven and ran all eleven down over the following week, personally, with Ghosh, and here is what they were.</p>
+                    <p>Four of them are a man going out for his dinner and signing out and in again and the guard writing one of the two.</p>
+                    <p>Three are a lift mechanic from a contractor, whose own company's docket shows two men on all three visits and whose name the guard wrote once.</p>
+                    <p>Two are the building's water pump operator, who comes in at eleven at night, does not sign at all because he has worked there for nine years and everybody knows him, and gets written in by the guard in the morning when the guard remembers.</p>
+                    <p>One is the second of September, when the night guard's wife was taken to hospital and the register simply stops at nine o'clock in the evening and starts again at six.</p>
+                    <p>And one is line 311, Friday the nineteenth of January: three names in at seven in the evening, in the facility supervisor's own hand, and two out at half past ten.</p>
+                    <p>"Ten out of eleven," said Basu, at about one o'clock in the morning, with her finger on the page. "In nine months, every single discrepancy in this book is a guard being slack about a man he knows. Not one of them is a third name written in by somebody else's hand, for a shift, with a signature against it, on the only night in nine months that a man died upstairs."</p>
+                    <p>She shut the book.</p>
+                    <div class="dialogue">"That is still not evidence, Mr Mitra. Write it down the way I said it. It is one line in a ledger that nobody can be convicted on. But I have now read two thousand one hundred and nine entries and I can tell a court what the other eleven were, and that is a different thing from having read one."</div>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The basement cameras for Friday night gave us three things in forty minutes.</p>
+                    <p><strong>20.04.</strong> The service lift doors on basement two. Two men come out of it pushing a four-wheeled flat trolley of the kind every office in the world has, with something long and rolled on it, bound at three points with brown packing tape. It is about seven feet long and perhaps twenty inches through, and it is grey-green, and it is a carpet.</p>
+                    <p>They are not hurrying. One of them is talking. The thing rolls off the trolley into a corner of the utility room beside the generator and they stand it up against the wall on its end, and then one of them goes away and comes back with a second roll, shorter, and puts that beside it.</p>
+                    <p><strong>20.26.</strong> Both men go up again in the service lift.</p>
+                    <p><strong>21.40.</strong> The two of them come down and leave by the service gate, on foot, and they are on camera for nine seconds at the gate and the register says 22.30 and the camera says 21.42, which is the sort of thing a register does.</p>
+                    <p>Of the third man there is nothing. No camera on that floor of the basement sees a third man at any point in the evening.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>"Then he never went down," said Kriti.</p>
+                    <p>"He went up," said Ashani. "At some point between seven o'clock and a quarter to nine, a man in a housekeeping uniform with a cap and a mask on went up in the service lift, and at a quarter to nine a man in Vikram Chandra's blazer and cap walked out of the main lobby on the ground floor with Mrs Chandra, past camera two, in front of a security guard, and got into Vikram Chandra's car.</p>
+                    <div class="dialogue">"The third man did not leave by the service gate, Inspector. He left by the front door as somebody else. That is what he was brought in for."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Ramesh Pal was fifty-two and he had been the facility supervisor in that building for nine years, and when the police came to his room in Baisnabghata at half past nine that night he was awake, dressed, sitting on the edge of a bed with his hands on his knees in a room with a pressure cooker and a tube light and a wall calendar with hospital appointment dates written on it in pencil.</p>
+                    <p>His daughter is twenty-three. Her name is Jhuma. In September she was diagnosed with something that I am not going to put in this account, and in October she had the first of three operations at a private hospital on the Bypass, and the family's share of it, after everything that could be begged or borrowed, was fourteen lakhs and eleven thousand rupees.</p>
+                    <p>Ramesh Pal did not say one word for two hours.</p>
+                    <p>Suresh Pal, who is his wife's brother and who is thirty-six and who had been on that night cleaning crew for four years, was picked up at the same time at a different address, and he lasted until about twenty to one in the morning, and then he asked whether he could telephone his mother, and was allowed to, and came back into the room and said:</p>
+                    <div class="dialogue">"We did not kill him, sir. He was already dead. Ramesh-dada was crying."</div>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>I was not in that room either. I have the statement.</p>
+                    <p>They were called up to the eleventh floor at about ten past eight on Friday evening by Mrs Chandra, on the internal line, to the pantry extension.</p>
+                    <p>They went up in the service lift and the floor was dark except for the corner room, and she was standing in the doorway of it, and she said — this is in Suresh Pal's statement and it has never changed — <em>"There has been an accident and I need two men who can lift."</em></p>
+                    <p>Vikram Chandra was on the floor of his own room on his back beside his chair. There was a smear of blood from his nose on the edge of the carpet beside his head and nothing else at all.</p>
+                    <p>"Did you believe it was an accident?" Basu asked him.</p>
+                    <div class="dialogue">"No, madam."</div>
+                    <div class="dialogue">"Then why did you lift him?"</div>
+                    <p>And Suresh Pal said: "Because Ramesh-dada had already taken the money in December."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Twenty-two lakhs, in three instalments, in cash, between the eighteenth of December and the eighteenth of January. Fourteen for the hospital and the rest divided.</p>
+                    <p>And what Ramesh Pal had been told, in December, by a director of a firm on the eleventh floor, was that there would be one night's work of a kind he would not like, that it would be in January, that it would not involve hurting anybody, and that he could decide on the night whether to do it, and that the money was his either way.</p>
+                    <p>"She gave him the money a month before," said Ashani, afterwards. "A month. So that on the night, when she telephoned the pantry extension, the thing he had to decide was not whether to help a woman move a body. It was whether to give back fourteen lakhs that had already been spent on his daughter."</p>
+                    <p>Kriti said: "That is the worst thing in this case."</p>
+                    <p>"It is the most carefully designed thing in this case," said Ashani.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>What they did on Friday night, in their own words, in about ninety minutes:</p>
+                    <p>They rolled Vikram Chandra into the condemned conference-room carpet, which had been standing rolled and taped against the wall of the floor pantry since Thursday afternoon, when they had themselves taken it up and replaced it, under a gate pass signed by the dead man two days earlier.</p>
+                    <p>They taped it at three points.</p>
+                    <p>They brought it down in the service lift at four minutes past eight, which is on camera, and stood it against the wall of the basement utility room, which is on camera, and put the second roll — the real piece out of the corner room, with a nosebleed smear on it — beside it, which is also on camera, and which eleven officers had watched twice and seen as two cleaners tidying up a Friday.</p>
+                    <p>They went back up and they laid the new carpet in the corner room, which took them an hour and ten minutes, because it is a seven-by-four-metre room with furniture in it and the roll was in the pantry ready and waiting.</p>
+                    <p>Then they signed themselves out and went home, and Ramesh Pal did not go to work on Saturday morning until a quarter past seven, which was forty-five minutes earlier than he had ever gone to work on a Saturday in nine years.</p>
+                    <h3 class="part-title">Part 8a</h3>
+                    <p>I want to put down the hour and ten minutes of the carpet, because when Suresh Pal described it he described it in about nine sentences and I have thought about it more than anything else in this case.</p>
+                    <p>A carpet of that kind comes in a roll four metres wide. You cannot lay it in a furnished room without emptying the room, so what two facility men do is work it in halves: carry everything to one side, lay and trim, then carry everything back and do the other.</p>
+                    <p>So between about ten past nine and twenty past ten at night, on Friday the nineteenth of January, two men lifted a desk, a chair, two visitors' chairs, a low cupboard and a bookcase from one half of that room to the other, and back again, in a room on the eleventh floor of a glass tower with the lights on and the blinds down.</p>
+                    <p>They cut the new piece to fit round the skirting with a hook knife. They tucked it in along the window wall. They put the furniture back in the positions it had been in, which they knew, because they had been cleaning that room twice a week for years, and they got all of it right except the waste-paper basket, which on Monday morning was on the wrong side of the desk and which nobody noticed for three weeks.</p>
+                    <p>Suresh Pal cried twice during that hour. Ramesh Pal did not speak at all after the service lift, except once.</p>
+                    <p>"What did he say?" Bhowmick asked him — no; it was Ghosh. Inspector Ghosh asked him, at about one in the morning, in a room at Bidhannagar, and it is in the statement in Suresh Pal's words and in Bengali, and I am going to translate it as carefully as I can.</p>
+                    <div class="dialogue">"He said: <em>finish it properly. If it is not properly done they will come and look at this room.</em>"</div>
+                    <h3 class="part-title">Part 8b</h3>
+                    <p>Jhuma Pal was twenty-three in January and she had her third operation in November of that year.</p>
+                    <p>I met her once, in a corridor of a hospital on the Bypass, in the week her father was sentenced, and she asked me — because I was the one with the notebook, and because people always ask the one with the notebook — whether it was true that her father had been paid in December.</p>
+                    <p>I said that it was true.</p>
+                    <p>"Before," she said. "Not after. Before."</p>
+                    <div class="dialogue">"Yes."</div>
+                    <p>She thought about that for a while, sitting on a steel bench in a corridor, and then she said: "Then he did not know what he was going to be asked to do."</p>
+                    <p>I said that this was what the police believed.</p>
+                    <p>"And if he had given it back, I would have been in the general ward in October," said Jhuma Pal. "And he knows that, so he will not say it. So I am saying it to you, and you can write it down if you want, and I do not care who reads it."</p>
+                    <p>I have written it down. I have thought for two years about whether to put it in and I have decided that leaving it out would be the dishonest thing, because a woman designed a crime in which the only way for Ramesh Pal to refuse was to take fourteen lakhs out of a hospital in October, and because the one person in this entire account who understood the design most clearly from the inside was his daughter, on a bench, in about nine seconds.</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>And the third man went up at about twenty to nine in a housekeeping uniform, and came out of the service restroom on the eleventh floor in a blazer and a cap and a pair of tortoiseshell spectacles, and neither Ramesh Pal nor Suresh Pal has ever been able to describe his face.</p>
+                    <p>"He had the cap," said Suresh Pal. "And the madam was with him all the time. We did not look at him, sir. We were carrying."</p>
+                    <div class="dialogue">"Did he speak?"</div>
+                    <p>"He said one thing." Suresh Pal thought about it. "At the lift, when we were going down with the carpet. He said—"</p>
+                    <p>And here Suresh Pal, a cleaner of thirty-six who had not slept and who had been in a police station for four hours, said a sentence in the clear carrying voice of a man who has been trained to stand on a stage and be heard at the back of a hall.</p>
+                    <div class="dialogue">"<em>Don't take the stairs, you'll be seen.</em>"</div>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>The State Forensic Science Laboratory went into that corner room on the eleventh floor on Wednesday the fourteenth of February, twenty-six days after Vikram Chandra died in it, and they did the one thing that nobody in Ramesh Pal's position ever thinks of.</p>
+                    <p>They took up the new carpet.</p>
+                    <p>A carpet of that kind is laid on an underfelt, and the underfelt is laid on the screed, and when you change a carpet because of a spill you change the carpet, because the felt costs money and nobody can see it.</p>
+                    <p>They found the felt. They found the screed. They found, nine inches from the skirting board on the window side, an area of the felt the size of a saucer that had been soaked through and dried, and in the joint between the screed and the skirting a thin line of the same, which no amount of wiping a carpet can ever reach, because by the time you are wiping the carpet it has already gone through.</p>
+                    <p>It was his.</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-6">&larr; Chapter 6</a><a href="#top">Back to top &uarr;</a><a href="#chapter-8">Chapter 8 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-8">
+                <h2 class="chapter-title">Chapter 8: The Gate Pass</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Suresh Pal's statement stops at Friday night.</p>
+                    <p>He told them everything about Friday, in order, twice, and signed it. And then, when he was asked about Saturday morning, he said eleven words that I think were the only self-interested thing he did in the whole of that month.</p>
+                    <div class="dialogue">"Dada told me to go with the chairs, sir. I went."</div>
+                    <p>Ramesh Pal said nothing. He said nothing for four days. He was produced before a magistrate and remanded and he sat in a corner of a room with his hands on his knees, and the only thing he ever asked anybody was whether his daughter's dressing had been changed on the Tuesday.</p>
+                    <p>So on Wednesday the fourteenth of February, with a confession to the moving of a body and no idea on earth where that body was, Inspector Basu put a single sheet of paper on the table in the small conference room and said: "Then we do this the other way round."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>It is a printed form, one of a book of fifty, carbon copy in the book and the top copy at the gate. It is called SCRAP AND MAINTENANCE CLEARANCE and it must be signed by a director because the building's security will not pass a loaded vehicle out of the loading bay without one.</p>
+                    <p>Dated Thursday the eighteenth of January.</p>
+                    <p>Signed, in the bottom right-hand corner, in a large sloping left-handed hand, <em>V. Chandra</em>, in the middle of the Thursday afternoon signing pile, between a leave sanction and a courier bill.</p>
+                    <p><em>For clearance, Saturday 20.01, basement loading bay:</em></p>
+                    <p><em>1 (one) condemned conference carpet — approx 7m x 4m, rolled</em></p>
+                    <p><em>6 (six) chairs, broken, beyond repair</em></p>
+                    <p><em>4 (four) UPS batteries, dead, from server room</em></p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"Right," said Ashani. "Now Mr Sudip."</p>
+                    <p>Sudip had been coming in every day by then. He had stopped being an IT administrator who had been ignored by two policemen and had become, in his own mind, something considerably better, and he had brought the server-room register and the asset list without being asked, which is the fourth time in this account that somebody has done that and it has mattered.</p>
+                    <p>"Four batteries were condemned in December," he said. "The UPS bank is twelve units. We replaced four. They sat in the server room on a pallet from the nineteenth of December waiting for a clearance, because you cannot put them in the building's waste, it is a hazardous category."</p>
+                    <div class="dialogue">"And they are the firm's property."</div>
+                    <p>"They are on the fixed asset register, sir." He turned the page round. "Every one of them has an asset number. We stencil them ourselves, on the top casing, in white paint, with a number and the year. I do it. I have done it for three years."</p>
+                    <div class="dialogue">"You have the four numbers."</div>
+                    <p>"IT-UPS-2019-04, 06, 09 and 11," said Sudip.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>The scrapyard is in Topsia, behind the tannery lane, and it is a yard with a shed and a weighbridge and a dog, and it is run properly, which is to say that the man who runs it issues a receipt and keeps a counterfoil, because he sells to a re-roller who requires it.</p>
+                    <p>Counterfoil number 4471, dated Saturday the twentieth of January, time 11.20 a.m.</p>
+                    <p><em>Chairs, M.S. frame, broken — 6 nos — 38 kg — Rs 1,140.</em></p>
+                    <p>That is the whole receipt. It is the only receipt. Inspector Ghosh sat in that yard for three hours with the counterfoil book and went through the whole of January and there is nothing else from that firm, that building or that tempo.</p>
+                    <p>The man who runs that yard is called Jahangir Mallick and he is about sixty and he has been buying metal in that lane for thirty-four years, and I went back there with Kriti on the Thursday because Ashani wanted one question asked and we had both begun, by then, to notice who it is that nobody asks anything.</p>
+                    <p>The yard is about the size of a tennis court. A shed, a weighbridge with a painted dial, a dog called Kalo who is afraid of everybody, four heaps sorted by metal, and a counterfoil book on a nail.</p>
+                    <p>Kriti's question — Ashani's question — was: <em>Dada, if a man brought you four dead UPS batteries on a Saturday morning, what would you have paid him?</em></p>
+                    <p>Jahangir Mallick did not have to think about it for even a second, because it is his trade and because it was the first thing anybody had asked him in his own language about his own business in eleven days.</p>
+                    <p>"Lead-acid? That kind, from the computer room?" He held his hands apart. "Fifteen kilo each. In January the rate was seventy-two. He gets about four thousand three hundred for the four."</p>
+                    <div class="dialogue">"Cash?"</div>
+                    <div class="dialogue">"Cash, at the gate, in four minutes, no paper, no questions. Didi, everybody brings those. The hospitals bring them, the banks bring them, the telephone exchange brings them. It is the easiest money in this lane."</div>
+                    <div class="dialogue">"And if a man came with six broken chairs and four batteries on the same vehicle, and sold you only the chairs?"</div>
+                    <p>And here Jahangir Mallick laughed out loud, and then stopped laughing, because he had been in that yard for thirty-four years and had just understood what he was being asked.</p>
+                    <p>"Then he did not have the batteries," he said.</p>
+                    <h3 class="part-title">Part 4a</h3>
+                    <p>The chairs are the other half of it and nobody has ever written this down anywhere except in Ghosh's own hand, so I will.</p>
+                    <p>Six mild-steel chair frames, thirty-eight kilos, one thousand one hundred and forty rupees, counterfoil 4471, 11.20 in the morning on Saturday the twentieth of January.</p>
+                    <p>Ramesh Pal did not have to sell those chairs. He could have put them on the pavement outside the loading bay and driven away, and nobody in that building would ever have asked. He drove four kilometres east across a city with a dead man's body already in forty feet of water behind him, in a hired tempo, and stood in a scrapyard waiting for a weighbridge, in order to come away with a piece of paper.</p>
+                    <p>"Because of the pass," said Ashani, when Ghosh brought the counterfoil in. "It is the only intelligent thing anybody in this case did that was not hers. That pass had his name against three items and a gate guard's signature on it, and an unclosed scrap pass sits in a facility file until somebody asks about it. He could not afford to be a man with a pass and no receipt."</p>
+                    <div class="dialogue">"He is the one who thought of that?"</div>
+                    <p>"Inspector, in my opinion she did not think about Saturday morning at all." Ashani put the counterfoil down. "She thought about Friday night to the second. Saturday morning she gave to a facility supervisor with a daughter in a hospital and told him to get rid of it, and he got rid of it the way a facility man gets rid of things: on a signed pass, with a receipt, through the gate, in daylight, at the proper hour.</p>
+                    <div class="dialogue">"It is the only part of this that was done by somebody who had done the thing before. And it is the part that is going to convict all three of them, because a woman who thinks in seconds does not know that four dead batteries are worth four thousand three hundred rupees in cash at a gate in Topsia."</div>
+                    <p>"No carpet," said Ghosh, on the telephone.</p>
+                    <p>"A scrap dealer will not pay for a wet condemned carpet," said Ashani. "He will take it away for you if you pay him. That is normal and it proves nothing."</p>
+                    <div class="dialogue">"And no batteries."</div>
+                    <p>"No," said Ashani. "And that is not normal, and it proves everything."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>He did the arithmetic on the whiteboard in the small conference room on Wednesday evening, with four police officers watching, and it is the single most useful thing anybody did in that case after the handedness, and it took him two minutes.</p>
+                    <p>"A dead lead-acid UPS battery of that class weighs about fifteen kilograms, and almost all of that weight is lead, and lead is bought by weight at the gate of any scrapyard in this city on any day of the week in cash, without a question, at between seventy and ninety rupees a kilo.</p>
+                    <p>"Four batteries. Sixty kilograms. Between four and five thousand rupees of lead." He wrote it. "Say four thousand two hundred, at the rate in January, at that yard, which the man there has given us himself.</p>
+                    <p>"Now. On Saturday the twentieth of January, two men took a hired tempo out of that loading bay with six broken chairs and four dead batteries and a condemned carpet on it, under a pass, on a Saturday morning. They drove the chairs to a yard in Topsia and sold them for one thousand one hundred and forty rupees and took a receipt, which is a completely honest transaction, and which they had to make because the pass has to be closed out.</p>
+                    <p>"And they did not sell the batteries.</p>
+                    <p>"Inspector, Ramesh Pal is a facility supervisor on twenty-two thousand rupees a month whose daughter has had two operations. He has sold the scrap out of that building, legitimately, four times a year for nine years. He has never once in his life walked past four thousand rupees of lead.</p>
+                    <div class="dialogue">"Those four batteries did not get thrown away and they did not get sold. They went somewhere, on a Saturday morning, with a rolled-up carpet."</div>
+                    <p>Kriti said: "They went <em>in</em> the carpet."</p>
+                    <p>"Sixty kilograms, strapped inside a seven-metre roll," said Ashani. "Which is the only part of this entire design that was not thought of in advance, and which is the reason we are going to find him."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>The tempo was hired from a stand at Beleghata on Friday evening for twenty-four hours for one thousand six hundred rupees, in cash, in Ramesh Pal's own name, from a man who hires out four vehicles and keeps a diary. Ramesh Pal drove it himself. He has had a licence since 2003.</p>
+                    <p>And the tempo, like every goods vehicle on the road in this country now, has a tag on its windscreen, because it cannot cross a toll plaza without one.</p>
+                    <p>I want to say something about those tags, because they are the reason two of our five cases closed and because nobody has ever been grateful to them.</p>
+                    <p>A toll tag is a sticker on your windscreen that pays for you at a barrier so that you do not have to stop and argue with a man about change. That is the whole of what it was sold to the country as, and it is true, and it works, and it has saved every one of us a cumulative fortnight of our lives.</p>
+                    <p>It also writes down, for ever, in an office you have never visited, every single time your vehicle went through a particular gate on a particular road at a particular minute — and it does this to eleven crore vehicles, and the eleven crore owners of those vehicles have, between them, thought about it for approximately nine seconds.</p>
+                    <p>Ananya Chandra thought about it. She thought about it carefully enough to put her husband's car on a road instead of a flight, so that it would leave the right marks in the right order with no face attached to any of them.</p>
+                    <p>And Ramesh Pal, hiring a tempo for sixteen hundred rupees in cash at a stand in Beleghata on a Friday evening, did not think about it at all, because he is a facility supervisor and not a criminal, and because the tag was not his, and because in nine years nobody had ever shown him a reason to.</p>
+                    <p>That is the whole difference between those two people and it is worth about twenty-two years in a courtroom.</p>
+                    <p>Kriti wrote the second letter to the highway authority on Thursday morning, over Basu's signature, asking this time for the lane logs rather than the account statement, because by then we had all learned the difference.</p>
+                    <p>It came back on Saturday the seventeenth of February.</p>
+                    <p><strong>Saturday 20 January.</strong></p>
+                    <p><em>09.14 — Dhulagarh plaza, westbound, Bombay Road.</em></p>
+                    <p><em>10.46 — Dhulagarh plaza, eastbound.</em></p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"Topsia," said Ashani, "is four kilometres east of that office, on this side of the river.</p>
+                    <p>"Dhulagarh is twenty-two kilometres west of it, across the Vidyasagar bridge, on the Bombay Road, going towards Kolaghat.</p>
+                    <p>"At a quarter past nine on Saturday morning that tempo went west through the Dhulagarh plaza with everything still on it, and at a quarter to eleven it came back east through the same plaza, and at twenty past eleven it was in a scrapyard in Topsia selling six chairs for one thousand one hundred and forty rupees.</p>
+                    <div class="dialogue">"Ninety-two minutes, Inspector, on the far side of the river, between a loading bay and a scrap dealer. And a tempo that goes west through Dhulagarh and comes back ninety-two minutes later has gone no further than about thirty kilometres beyond that plaza and has stopped somewhere for at least half an hour."</div>
+                    <p>Basu had a district map on the table within four minutes.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>West of Dhulagarh, along that road, past the industrial estate and the two cement depots, the land on the north side is brickfields.</p>
+                    <p>There are nine of them between the plaza and the Kolaghat side, and a brickfield digs its clay out of the ground beside itself, and when it has finished with a pit it leaves it, and the pit fills with water in the first monsoon and stays full for ever, and nobody owns the water and nobody fences it and in January there is nobody there at all because the season's digging is somewhere else.</p>
+                    <p>Inspector Ghosh and four constables drove that stretch on Saturday afternoon and came back with a list of eleven standing-water pits within four kilometres of the road, of which six were more than twenty feet deep according to the brickfield managers, and of which two had a track going down to the water that would take a vehicle.</p>
+                    <p>"Two," said Basu.</p>
+                    <p>"Inspector, may I say the obvious thing?" said Ashani.</p>
+                    <div class="dialogue">"Say it."</div>
+                    <div class="dialogue">"He was in that pit before nine o'clock in the morning on the twentieth of January. It is the twenty-seventh day. You do not need a diver to find a carpet. You need a diver to find sixty kilograms of lead with the firm's own asset numbers stencilled on it in white paint."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Ananya Chandra was brought in for questioning on Saturday the seventeenth of February at seven o'clock in the evening, and she was questioned for four hours, and she gave nothing at all.</p>
+                    <p>She said that she had engaged Ramesh Pal to do a difficult personal job for her in December and that the job was the removal of her husband's personal effects from the office in the event of their separation, and that the twenty-two lakhs was a loan to a man whose daughter was dying, made out of charity, and that she would make it again.</p>
+                    <p>She said that she had not been in that office after half past eight on Friday the nineteenth of January.</p>
+                    <p>She said that the man beside her in the lobby camera was her husband.</p>
+                    <p>She said that she had last seen her husband in the porch of a hotel in Kalimpong on Sunday the twenty-first of January at about six o'clock in the evening, and that he had told her to go to her mother and that he would bring the car down.</p>
+                    <p>And when Inspector Basu put in front of her the enrolment record of the office biometric system, with her husband's left index and left thumb on it, Ananya Chandra looked at it for about three seconds and said:</p>
+                    <div class="dialogue">"Then somebody has been in my husband's office pretending to be him, Inspector, and I have been saying since the twenty-fourth of January that nobody in that firm spoke to him on Monday, and nobody has listened to me."</div>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>Ashani came out of the observation side of that room at eleven o'clock that night and stood in the corridor with his hands in his pockets.</p>
+                    <p>"She is going to say it was him," he said.</p>
+                    <div class="dialogue">"Say what was him?"</div>
+                    <p>"All of it. That her husband stole the money, hired the actor himself, staged the hills himself, wrote the sick note himself, and arranged his own disappearance — and that the two cleaners and the carpet and the pit are exactly what they look like, except that the man in the carpet is somebody else, or that her husband killed himself in his own office and the cleaners panicked and hid it to protect their jobs." He looked at the closed door. "Ritwik, it is a good defence. Half of it is already in the file in the Deputy Commissioner's own handwriting, because for a fortnight it was the police case."</p>
+                    <div class="dialogue">"Then what breaks it?"</div>
+                    <p>"Two things," said Ashani, "and we have neither of them yet. The man in the cap, who is alive somewhere in this state and has no idea that he is an accessory to a murder.</p>
+                    <div class="dialogue">"And forty-five words about a shear wall."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-7">&larr; Chapter 7</a><a href="#top">Back to top &uarr;</a><a href="#chapter-9">Chapter 9 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-9">
+                <h2 class="chapter-title">Chapter 9: Forty Feet of Water</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The divers went in on Monday the nineteenth of February at eight o'clock in the morning.</p>
+                    <p>It was the second pit on the list: a flooded clay working behind a brickfield four hundred metres north of the Bombay Road, two kilometres west of the Dhulagarh plaza, with a cart track going down to the water between two spoil heaps and eleven cattle standing in the shallow end of it.</p>
+                    <p>A brickfield pit is not a lake. It is a rectangular hole with vertical sides and a flat bottom, about forty feet deep at the near end where the digging stopped, full of water the colour of weak tea, with the bottom six feet of it the consistency of the thing they were digging out in the first place.</p>
+                    <p>There were four divers from the disaster response group and they worked a grid with a rope, and they found it at twenty past eleven, eleven feet out from the end of the cart track, in eleven feet of water and about three feet of clay.</p>
+                    <p>It took until half past three to bring it up, because they would not pull on it.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>I was there. Kriti was not — she had refused, and she was right to refuse, and she has told me since that it is the only decision she made that month that she has never regretted.</p>
+                    <p>What came up out of that water was a roll of grey-green commercial carpet seven feet long, bound at three points with brown packing tape, and lashed round its middle and at both ends with blue nylon rope, and inside that rope, strapped against the roll along its length, four rectangular blocks.</p>
+                    <p>They were lead-acid batteries of the kind that sit under a server rack. They were the colour of nothing, after twenty-seven days in clay water. And on the top casing of each of them, stencilled in white paint by a twenty-six-year-old who had done it himself for three years, there was a number.</p>
+                    <p class="sign">IT-UPS-2019-04.</p>
+                    <p class="sign">IT-UPS-2019-06.</p>
+                    <p class="sign">IT-UPS-2019-09.</p>
+                    <p class="sign">IT-UPS-2019-11.</p>
+                    <p>Inspector Basu, who had been standing on that spoil heap since eight in the morning, read the four numbers off a page in her own notebook as the constable called them out, and then she put the notebook in her pocket and walked about forty feet away and stood with her back to all of us for a while.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The post-mortem was done that night and it took until two in the morning, and what it said, when the report came the following week, was this.</p>
+                    <p>He had been sedated. There was a benzodiazepine in him in a quantity that would have put a man of his weight to sleep in about twenty minutes, taken by mouth, and a prescription for the same drug in the same strength had been dispensed in Ananya Chandra's name at a chemist in Hiland Park on the second of January, thirty tablets, of which eleven were in the bottle in her bathroom on the seventeenth of February.</p>
+                    <p>And then he had been smothered. There was the particular pattern of pinpoint haemorrhage in the eyes and the face that goes with it, and a small abrasion inside the lower lip, and the nosebleed, and nothing else at all. No injury to either hand. No injury to either arm.</p>
+                    <p>"He was asleep," said Dr Sengupta, who had done it, and who was the only person in this case who ever said anything unprofessional in front of me. "I want that in your file, Inspector, and not in a newspaper. He was asleep in his own chair in his own office at about eight o'clock on a Friday evening and he did not know and he never woke up, and whatever anybody says in a courtroom in three years about one crore sixty lakhs, that is what actually happened to him."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Manoj Dastidar was found on Thursday the twenty-second of February in a lodge at Bishnupur, and the way he was found is the reason I have written this account at all.</p>
+                    <p>Nobody traced him. There was nothing to trace. He had been hired in cash through a telephone number that no longer existed, he had met the woman who hired him twice, in a car, he had never been to that office before the nineteenth of January, nobody in that firm had seen his face, and he had gone back to a district town and paid off his debts in cash and done nothing whatsoever that any policeman could find.</p>
+                    <p>What Ashani had was one sentence in a cleaner's statement.</p>
+                    <p><em>Don't take the stairs, you'll be seen.</em></p>
+                    <p>"Ritwik," he said, on the Monday evening after the divers, in the club room, "Suresh Pal did not look at that man and cannot describe him and has told the police so eleven times. But he reproduced four words of his, three weeks later, in a police station, at one o'clock in the morning, with the vowels and the stress of them.</p>
+                    <div class="dialogue">"He reproduced them because they were <em>projected</em>. Nobody standing eighteen inches from you in a service lift says <em>you'll be seen</em> like that. That is a man who has been taught to put a line into the back of a hall of three hundred people and who cannot stop doing it when he is frightened."</div>
+                    <div class="dialogue">"So he is an actor."</div>
+                    <div class="dialogue">"He is an actor of about fifty with grey at the temples and five feet eleven inches tall, who has been hungry, and who came off a stage in this state in January and has not gone back to it."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>It took Kriti nine days and eleven telephone calls and it cost her eight hundred rupees in bus fares, and she did it almost entirely out of the goodwill of the Bengali group-theatre world, which is a network of about four thousand people who all know each other and none of whom trusts a policeman.</p>
+                    <p>She went to eleven rehearsal rooms in nine days. Two in Baghbazar, three in the Academy area, one above a sweet shop in Shyambazar, one in a school hall in Dum Dum that is let out on Sundays, one in a garage in Behala, and three in district towns, which is where the bus fares went.</p>
+                    <p>She did not take a constable and she did not take a letter and she did not once say the word police, and when she was asked who she was she said that she was a student, which was true.</p>
+                    <p>And she did not ask her question first. She sat through whatever was happening — a reading, a fight-call, an argument about a set — and then she asked the one thing that nobody in that world has ever been able to leave alone, which is: <em>who has left?</em></p>
+                    <p>"It is the only question I have ever asked anybody that works on everybody," she told me on the bus back from Bankura. "Ask a theatre group who is good and you get a lecture. Ask them who has gone and you get everything: who has gone to Bombay, who has gone to television, who got married, who is ill, who stopped coming in January and did not say why. They keep that list in their heads and nobody has ever asked them for it."</p>
+                    <p>Three names came out of eleven rooms. Two of them were in Calcutta and working, and she went and looked at both of them with her own eyes, from the back of a hall, and neither of them was five feet eleven.</p>
+                    <p>And the third was a man of forty-nine from a group in Bankura, who had played Nagarik and Raja and had been in two serials in 2014, who owed money to a cooperative bank and to his own brother-in-law, who had told his group in the second week of January that he had got a corporate training job in Calcutta for a month, and who had not answered his telephone since.</p>
+                    <p>"How did you know it was him and not the other two?" I asked her.</p>
+                    <p>"I didn't," said Kriti. "I knew it was him because when I asked the man in Bankura what he had said about the job, the man in Bankura said: <em>he said he had to go to Calcutta to stand still for three days.</em>"</p>
+                    <p>She did not ask for a man who had been paid ten lakhs. She asked, in eleven rehearsal rooms, a question that nobody can resist: <em>who has left?</em></p>
+                    <p>Three names. Two of them were in Kolkata and working. The third was a man of forty-nine from a group in Bankura who had played Nagarik and Raja and had been in two serials in 2014, who had been in debt to a cooperative bank and to his own brother-in-law, who had told his group in the second week of January that he had got a corporate training job in Calcutta for a month, and who had not answered his telephone since.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>He did not run. He had been waiting for somebody for three weeks, in a lodge, with a newspaper.</p>
+                    <p>"I saw it on the eighth of February," he said. "The Bengali paper. The photograph of the car at the ghat, and the name, and then the next day the one about the money. And I sat on that bed and I understood that the man whose coat I had worn was dead, and that I had carried his bag out of his own lobby in front of a camera while he was lying on the floor upstairs."</p>
+                    <p>"Why did you not come to the police?" said Basu.</p>
+                    <p>Manoj Dastidar looked at her for a while.</p>
+                    <p>"Madam," he said, "I am a fifty-year-old actor from Bankura who took ten lakhs in cash from a woman whose name I did not know, to wear a dead man's coat. You tell me what happens to me when I walk into a thana and say that."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>He had been hired on the twenty-ninth of December, in a car parked near the Academy, by a woman who gave her name as Mrs Sen and said that she was a corporate security consultant.</p>
+                    <p>The job, as it was described to him: a family-owned firm was about to be raided, improperly, by a tax official who had been bought by a business rival. The directors needed to be seen to be in two places for seventy-two hours. He would wear one of the directors' clothes, travel with the director's wife, and be seen at a distance for three days, and on no account speak to anybody, because he was not to be able to be identified later as an impersonator. Ten lakhs. Cash. Nothing illegal would be asked of him, and he would never be asked to sign anything or show any document.</p>
+                    <p>"Did you believe it?" said Basu.</p>
+                    <p>"Madam, I have believed worse scripts for less money," said Manoj Dastidar.</p>
+                    <p>And then he said: "But I want to tell the police one thing, because I have thought about it for three weeks in that room, and it is the reason I did not sleep. She paid me in December. Before. She paid me the whole ten lakhs in December, for a job in January, to a man she had met once."</p>
+                    <div class="dialogue">"Why does that matter?"</div>
+                    <p>"Because nobody pays in advance, madam," said Manoj Dastidar. "Nobody has ever paid me in advance for anything in twenty-six years. And when I was standing in that lift on the nineteenth of January in a dead man's coat, I had already spent four lakhs of it."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>She had done it to all three of them.</p>
+                    <p>Ramesh Pal in December, with fourteen lakhs that went into a private hospital on the Bypass before the nineteenth of January. Suresh Pal, through his brother-in-law, with a share that had already gone. Manoj Dastidar in December, with ten lakhs, four of which were spent before he ever saw the inside of that building.</p>
+                    <p>"She did not buy their help," said Ashani, on the way back from Bishnupur. "She bought their inability to refuse. By the nineteenth of January, every single person she needed had already taken money that they could not give back, for a job that had not been described to them. That is not a conspiracy, Kriti. A conspiracy has conspirators, and conspirators can argue, and change their minds, and go to the police on the Saturday.</p>
+                    <div class="dialogue">"She built a thing in which nobody but her ever knew the whole of it, and in which every other person was financially committed before they knew anything at all."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>And Manoj Dastidar had kept his script.</p>
+                    <p>Actors keep scripts. It is not sentiment and it is not evidence of anything except what a man is: he had been given, in that car near the Academy on the second meeting, three typed sheets of A4 with no heading and no name on them, which he had kept in the lining pocket of a holdall for seven weeks because an actor does not throw away his sides.</p>
+                    <p>Seventy-one numbered lines.</p>
+                    <p><em>Friday. 7.00 pm. Enter by the basement service gate with R. Uniform and cap provided. Sign the book as temp helper. Do not speak to the guard.</em></p>
+                    <p><em>8.40 pm. Service restroom, 11th floor. Change. Spectacles on the shelf. Cap low.</em></p>
+                    <p><em>8.45 pm. Lobby. Walk with me to the car-park door. Carry the brown bag. Do not look up at the ceiling at any point.</em></p>
+                    <p><em>Saturday/Sunday. Cap, glasses, scarf at all times outside the room. You have a throat infection. Say nothing to anybody, including me, where anybody can hear. Meals in the room. Walk on the drive twice, morning, for ten minutes.</em></p>
+                    <p><em>Sunday 6.00 pm. I leave for the airport. You leave at 11.00 pm, not before. Drive at a legal speed. Do not stop except for fuel.</em></p>
+                    <p><em>Monday. 10.15 am. Mask on before the basement lift. Right thumb dressing in the glove box — put it on in the car. At the turnstile, show the card and the thumb and let the supervisor do the rest.</em></p>
+                    <p><em>Monday. Meetings: far end of the table, laptop open, blinds down. Nod. Cough twice in the morning meeting, not more. Do not touch the laptop.</em></p>
+                    <p><em>Monday. If anybody speaks to you, point at your throat and keep walking.</em></p>
+                    <p><em>Monday 6.45 pm. Out through the lobby. Car to the river road above the ghat. Leave the car unlocked, wallet in the door pocket, keys in the holder. Switch the phone off and leave it in the car. Walk to the main road. Taxi is booked, name Dastidar.</em></p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>There are seventy-one lines and I have put down nine of them.</p>
+                    <p>The one that Inspector Basu read out twice, and then photographed with her own telephone before the exhibit was even sealed, is line forty-four, and it is the only line in those three sheets that gives away the whole of it, and the reason it gives away the whole of it is that it is the only line that is about something the man in the cap could not do for himself.</p>
+                    <p><em>Do not answer any message on the office system at any time, even if somebody puts a laptop in front of you. All messages will be answered.</em></p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-8">&larr; Chapter 8</a><a href="#top">Back to top &uarr;</a><a href="#chapter-10">Chapter 10 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-10">
+                <h2 class="chapter-title">Chapter 10: The Voice</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>They put it to her on Saturday the twenty-fourth of February, at eleven o'clock in the morning, in a room at Bidhannagar with a table and five chairs and a window with a grille, with her advocate beside her and a woman inspector in the corner and a tape running.</p>
+                    <p>Inspector Basu did it in the order Ashani had written out for her on the Friday night, which was not the order in which we had found any of it. He had put the paper things first, because, he said, a person can argue with a body and cannot argue with a stencil.</p>
+                    <p>She laid out on that table, one at a time, saying almost nothing:</p>
+                    <p>The gate pass of the eighteenth of January, signed by the dead man, authorising the removal of the carpet from his own room two days before anything was spilled on it.</p>
+                    <p>The service-gate register for the nineteenth. Three in at seven, two out at half past ten.</p>
+                    <p>Two frames from the lobby camera of the nineteenth, at 20.43 and 20.57, and two from the eleventh of January, and the biometric enrolment record of forty-one employees with <em>left index, left thumb</em> against her husband's name.</p>
+                    <p>The highway authority's lane log, showing her husband's car crossing the Ganga southbound at eleven minutes past four on Monday morning while a watchman in Kalimpong was writing in a register that it had just gone out of the gate.</p>
+                    <p>The Forensic Science Laboratory report on an area of underfelt the size of a saucer, nine inches from the skirting board of her husband's own room, under a carpet that had been laid on the Friday evening by two men who had already been paid in December.</p>
+                    <p>Four photographs of four stencilled asset numbers.</p>
+                    <p>And a photocopy of three typed sheets with seventy-one numbered lines on them.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Her advocate asked for eleven minutes and got them.</p>
+                    <p>When the tape started again, Ananya Chandra gave the defence that Ashani had predicted in a corridor seven days earlier, and she gave it well, and she gave it without a tremor, and I want to set it down properly because for about four minutes it stood up.</p>
+                    <p>Her husband had taken one crore sixty-two lakhs out of their firm. He had known that it could not survive an audit, and he had engaged the auditor himself to make himself look like the complainant. He had engaged a matrimonial solicitor on the eleventh of January and had instructed him, on the record, in writing, that his wife was the thief — which was the foundation of the entire thing, because it meant that when he vanished, the case against her was already sitting in a solicitor's file in his own handwriting.</p>
+                    <p>He had then arranged his own disappearance. He had hired an actor. He had written the seventy-one lines. He had signed his own gate pass. He had paid two facility men, in cash, in December, to do something he would tell them about in January. He had used his own passwords, which everybody in that office knew she used, so that whatever was done from his account would be laid at her door.</p>
+                    <p>And somebody in that firm — Kabir Mehta, who had sold a tender rate to a competitor and lied about it to the police for three days — had found out and had killed him on the nineteenth of January in the middle of his own scheme, and the two facility men had been left holding a body and a plan that was not theirs.</p>
+                    <p>"That is consistent with every single thing on this table, Inspector," said her advocate, "including the carpet, including the register, including the actor, and including the pit. The only thing it is not consistent with is your theory."</p>
+                    <p>"It is consistent with forty-four of the seventy-one lines," said Ashani, from the chair against the wall.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Inspector Basu looked at him and nodded once, which was the arrangement.</p>
+                    <p>"Mrs Chandra," he said. "On Monday the twenty-second of January, at fourteen minutes past two in the afternoon, a message of forty-five words went out of your husband's account to a project engineer in your firm named Prasun Das. It is about the basement at the Rajarhat site. It says that the designer has assumed fixity at a slab level where there is a ramp opening, and that he should check the drift at the ramp edge before anybody pours anything, and that it is the same mistake as the Behala job of 2019.</p>
+                    <p>"Four engineers in your own firm have told the police, independently, that nobody else in the country would have remembered Behala.</p>
+                    <p>"At fourteen minutes past two that afternoon, the man in your husband's clothes was sitting at the far end of your conference room with the blinds down. The camera in that room has him on it for the whole of that hour. His laptop screen was locked at 13.41 and was not unlocked until 15.20, and his hands are folded across his chest at 14.14 and I can show you the frame.</p>
+                    <div class="dialogue">"Line forty-four of the three sheets in front of you says: <em>Do not answer any message on the office system at any time, even if somebody puts a laptop in front of you. All messages will be answered.</em>"</div>
+                    <p>She said nothing at all.</p>
+                    <p>"That message did not come from the office network," said Ashani. "It came from a session on a mobile handset which has been logging into your husband's account from a mobile network since September, every time he travelled. That handset was bought for cash, it has exchanged messages with exactly two numbers in its existence, and one of them is yours — twice, on the fourteenth of September, in the four minutes while it was being set up.</p>
+                    <p>"For four months that handset was switched on at Hiland Park every evening and at the Sector Five tower every working day. It was in Kalimpong between the twenty-ninth and the thirty-first of December. It was not in Kalimpong in January. On Monday the twenty-second it was at the Sector Five tower until twelve minutes past four, and at twenty-two minutes past six it attached to a tower at Sealdah and was never switched on again.</p>
+                    <div class="dialogue">"Your own telephone, Mrs Chandra, attached to that same Sealdah tower at nineteen minutes past six."</div>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>The silence in that room went on for some time. Her advocate began to say something about cell-site evidence and was waved quiet by his own client, which I have been told by two lawyers since is the single worst thing a defendant can do.</p>
+                    <p>"Mrs Chandra," said Ashani, "I have one question and it is not a police question, and you do not have to answer it, and I would like you to.</p>
+                    <p>"Your husband was dead on the floor of that room at eight o'clock on Friday evening. By Monday afternoon you had a man in a mask in his chair, forty-one people watching him, two cleaners in a hospital's debt, an actor with four lakhs already spent, and a hole in your company that was going to be found on Tuesday morning no matter what happened to anybody.</p>
+                    <p>"You had everything to lose by sending anything at all from that account.</p>
+                    <div class="dialogue">"Why did you send the one about the shear wall?"</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>She answered it. That is the thing I have never been able to get past, and I have thought about it for two years.</p>
+                    <p>She did not answer the handedness, or the carpet, or the batteries, or the register, or the tower. She has never answered any of those, in that room or in any court since. Her trial is still running and her defence is still that her husband did all of it and that Kabir Mehta killed him.</p>
+                    <p>But she answered that, because it was the only question anybody asked her for five weeks that was about her work.</p>
+                    <p>"Because the pour was on Tuesday morning," said Ananya Chandra.</p>
+                    <p>And then she sat back and looked at the grille in the window, and said, as if to the window: "There are nine flats above that basement."</p>
+                    <p>"Yes," said Ashani.</p>
+                    <p>"Prasun would not have caught it. He has not got the eye. Vikram would have caught it in eleven seconds and he was—" She stopped.</p>
+                    <p>That is the end of the tape. There is a click, and then the woman inspector saying the time, and then nothing.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"You killed him on Friday evening," said Ashani, in the corridor afterwards, to nobody, to Kriti, to me, to the wall, in a voice I had not heard him use before and have heard twice since. "And on Monday afternoon, from your own desk, with his body in a brickfield pit, you saved his building."</p>
+                    <p>Kriti said: "Don't."</p>
+                    <p>"No," said Ashani. "No, you are right."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Ananya Chandra was charged with murder, with criminal conspiracy, with destruction of evidence, with cheating and with criminal breach of trust, and the trial is in its third year. She has given no statement. The forensic evidence from the underfelt and from the four stencilled batteries has survived two challenges. She is, I am told by people who follow these things, more likely than not to be convicted, which is a sentence I find I cannot read without putting the page down.</p>
+                    <p>Ramesh Pal and Suresh Pal were charged as accessories after the fact and with destruction of evidence. Both pleaded guilty. Suresh Pal got three years. Ramesh Pal got four, and gave evidence, and in the eleven months between his arrest and his sentencing his daughter had her third operation, and she is alive, and she was in the court on the day he was sentenced, and I was there and I am not going to describe it.</p>
+                    <p>Manoj Dastidar was granted a pardon on condition of testifying, which he did, over four days, and did it, I am told, extremely well. He returned to Bankura. He has not acted since. He had seven lakhs and twenty thousand rupees left and he returned all of it, unasked, in a bank draft, before anybody had asked him for anything at all.</p>
+                    <p>Kabir Mehta was prosecuted under the firm's own complaint for the tender leak, and the twelve-crore highway tender was cancelled and re-floated, and he now works in Pune.</p>
+                    <p>The firm's accounts were unfrozen in May. Forty-one people were paid their February salary on the fourth of June. Thirty-one of them were still with the firm in December, which the administrator appointed by the court told me was the best outcome anybody had expected.</p>
+                    <p>Neha Sarkar ran that office for eleven months as the administrator's assistant, and then took the examination for the National Highways Authority and passed it, and sent us a card.</p>
+                    <p>There are three more things in that aftermath and then I will stop.</p>
+                    <p>The first is that the shear wall at Rajarhat was redesigned. Prasun Das took the message of 2.14 to a senior consultant in February with the police's permission, and the drift at the ramp edge was checked, and the detail was changed, and the basement was poured on the fourth of March. There are nine flats above it and I have stood in the lane outside that building twice.</p>
+                    <p>The second is about Jhuma Pal's school van, which I would not have thought worth a line until Ashani asked about it at an airport gate a year and a half later. The van man came at half past seven on the Sunday morning, as he always did. The money was in the Horlicks tin on the shelf, where Ramesh Pal had said it would be while sitting in the back of a police vehicle with his wrists in front of him. A constable of the Bidhannagar police telephoned that house at twenty past seven to say that it was there, which no rule or order required him to do, and which he did because a man had asked him to through a window that would not shut.</p>
+                    <p>And the third is the hard hat.</p>
+                    <p>It was never found, and it is not in the charge sheet, and for eleven days in January it had four officers of that commissionerate looking for it, because a wife had volunteered, unprompted, in her own drawing room, on the second day, that her husband's white hard hat was missing from the boot of his car.</p>
+                    <p>Ashani raised it exactly once, in the Bidhannagar canteen in the week after the recovery, and then never again.</p>
+                    <p>"She gave us a hat," he said, "on the second day, when the only thing she needed from us was a week. Ritwik, write down that it worked. Four men looked for it. I thought about it myself for two days.</p>
+                    <div class="dialogue">"It is the cheapest thing in this entire case and it is the one I like least — because the carpet and the batteries and the ledger were done by a woman protecting herself, and that was done by a woman who had already worked out, by Tuesday evening, what would keep us busy."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>In the first week of March, a fortnight after it ended, Inspector Basu came to the hostel in the afternoon and drank our terrible tea in the club room under the frame with the four questions in it, and told us she was going away for three weeks.</p>
+                    <p>"A course," she said. "Hyderabad. The Academy. Senior officers from eleven states, and three weeks of lectures on investigation management, which I am told means PowerPoint."</p>
+                    <p>"You will hate it," said Kriti.</p>
+                    <p>"I will hate it," said Meghna Basu. "I will also meet eleven people whose telephone numbers I am going to want one day." She put her cup down. "Mr Ashani. May I tell them about you?"</p>
+                    <p>Ashani looked faintly alarmed, which is his permanent condition when anybody is kind to him.</p>
+                    <div class="dialogue">"Tell them what?"</div>
+                    <p>"That there is a statistician in Kolkata who asks what the hands are doing." She stood up and picked up her bag. "There is a woman from Mumbai on the list who has a case she cannot close. I have read about it. Everybody has read about it."</p>
+                    <div class="dialogue">"Then she does not need me."</div>
+                    <p>"No," said Basu, from the door. "But she will telephone you anyway, in a year or two, when something in her city stops making sense. They all do, in the end. I did."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>I asked him, that evening, on the club room balcony, with Midnight asleep on the railing in the first warm week of the year, what he thought the case had actually been about — because I had to write it up, and because every account needs a last line and I did not have one.</p>
+                    <p>He thought about it for a long time.</p>
+                    <p>"Ritwik, there were two hundred and six people in that office on Monday the twenty-second of January," he said. "Every one of them saw him. Not one of them spoke to him.</p>
+                    <p>"They did not speak to him because an e-mail had told them not to, and because the glass was frosted, and because he was the senior partner, and because everybody in that building had something of their own that week — a drawing revision, a pantry contract, a set of vouchers nobody would look at. Three of them walked past that chair all day believing he was angry with them. Not one of them put a head round the door and said, <em>are you all right?</em></p>
+                    <div class="dialogue">"That is what she was buying with the mask. Not a disguise. A disguise is a cheap thing and it does not survive a question. She was buying nine hours of forty-one people not asking a question that they already had a very good reason not to ask."</div>
+                    <p>He got up and leaned on the railing beside the cat.</p>
+                    <p>"Write that down and then put it away," he said. "We will want it one day, when somebody tells us that an impossible thing happened in front of a crowd."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-9">&larr; Chapter 9</a><a href="#top">Back to top &uarr;</a></div>
+            </div>
+            <p class="the-end">THE END</p>
+<p style="text-align:center;margin-top:1.5rem"><a style="color:#00ff88" href="midnightCo-5-goregaon.html">Next: Book 5 &mdash; The Goregaon Serial Killings &rarr;</a></p>
+        </div>
+    </section>
+</body>
+</html>

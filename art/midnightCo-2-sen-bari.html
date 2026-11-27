@@ -1,0 +1,1173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Locked Room at Sen Bari - Midnight &amp; Co. - Diganta Bhattacharya</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../src/styles/main.css">
+    
+    <style>
+        .fiction-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .fiction-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .fiction-title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .fiction-subtitle {
+            color: #888;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fiction-content {
+            background: rgba(0, 255, 136, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .chapter {
+            margin-bottom: 3rem;
+        }
+        
+        .chapter-title {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 0.5rem;
+        }
+        
+        .chapter-content {
+            color: #ddd;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+        
+        .chapter-content p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .dialogue {
+            font-style: italic;
+            color: #00ff88;
+            margin: 1rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid #00ff88;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 255, 136, 0.9);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 255, 136, 1);
+            transform: translateY(-2px);
+        }
+        
+        .work-in-progress {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .work-in-progress i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-intro {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #00ff88;
+        }
+        
+        .narrator-note {
+            font-style: italic;
+            color: #aaa;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .fiction-header { padding-top: 3.5rem; }
+        .story-meta { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; color:#00ff88; margin-bottom:2rem; font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+        .toc { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:2.5rem; }
+        .toc h3 { color:#00ff88; font-size:1rem; margin-bottom:.75rem; font-family:'Orbitron',sans-serif; letter-spacing:.1em; }
+        .toc ol { margin:0; padding-left:1.4rem; color:#ccc; }
+        .toc li { margin:.3rem 0; }
+        .toc a { color:#ddd; text-decoration:none; } .toc a:hover { color:#00ff88; }
+        .part-title { color:#00cc6a; font-size:1rem; font-family:'Orbitron',sans-serif; letter-spacing:.15em; text-transform:uppercase; margin:2.2rem 0 1rem; opacity:.85; }
+        .chapter-content .sign { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.25em; color:#00ff88; margin:1.8rem 0; font-size:1.05rem; }
+        .chapter { scroll-margin-top: 80px; }
+        .chapter-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; font-size:.95rem; }
+        .chapter-nav a { color:#00ff88; text-decoration:none; } .chapter-nav a:hover { text-decoration:underline; }
+        .the-end { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.4em; color:#00ff88; margin-top:3rem; }
+        @media (max-width:600px){ .fiction-container{padding:1rem} .fiction-content{padding:1.1rem} .chapter-content{text-align:left} .back-btn{top:10px;left:10px;padding:8px 14px} .fiction-header{padding-top:3rem} .fiction-title{font-size:1.8rem} }
+    
+        .series-nav { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1rem 1.5rem; margin:0 0 2rem; display:flex; flex-direction:column; gap:.35rem; }
+        .series-nav h3 { color:#00ff88; font-size:.85rem; margin:0 0 .4rem; font-family:'Orbitron',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+        .series-nav a { color:#ccc; text-decoration:none; font-size:.95rem; } .series-nav a:hover { color:#00ff88; }
+        .book-card { display:block; text-decoration:none; background: rgba(0,255,136,.05); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1rem; transition:transform .15s, border-color .15s; }
+        .book-card:hover { transform:translateY(-2px); border-color:#00ff88; }
+        .book-card .bk-n { color:#00cc6a; font-family:'Orbitron',sans-serif; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+        .book-card h2 { color:#00ff88; margin:.3rem 0 .4rem; font-size:1.35rem; }
+        .book-card p { color:#ccc; margin:0; line-height:1.5; }
+        .book-card .bk-meta { color:#888; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body id="top">
+    <a href="midnightAndCo.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>All Books</span></a>
+
+<section class="fiction-container">
+        <div class="fiction-header">
+            <h1 class="fiction-title">The Locked Room at Sen Bari</h1>
+            <p class="fiction-subtitle">Midnight &amp; Co. · Book Two</p>
+            <div class="story-meta"><span><i class="fas fa-book"></i> 10 chapters</span><span><i class="fas fa-clock"></i> ~125 min read</span></div>
+        </div>
+<nav class="series-nav" aria-label="Midnight &amp; Co. series"><h3>The Midnight &amp; Co. series</h3><a href="aBadAttAtMurder.html">Book 1: A Bad Attempt at A Murder?</a><a href="midnightCo-2-sen-bari.html" style="color:#00ff88;font-weight:600">Book 2: The Locked Room at Sen Bari</a><a href="midnightCo-3-a-ghost.html">Book 3: A Ghost</a><a href="midnightCo-4-the-man-who-did-not-speak.html">Book 4: The Man Who Did Not Speak</a><a href="midnightCo-5-goregaon.html">Book 5: The Goregaon Serial Killings</a></nav>
+        <nav class="toc" aria-label="Chapters"><h3>Contents</h3><ol><li><a href="#chapter-1">The Jeep at Eight</a></li><li><a href="#chapter-2">The Room That Was Shut</a></li><li><a href="#chapter-3">The House of Sen</a></li><li><a href="#chapter-4">What Rohan Did</a></li><li><a href="#chapter-5">Ninety-Eight Photographs</a></li><li><a href="#chapter-6">Chabi</a></li><li><a href="#chapter-7">The Letter at Puri</a></li><li><a href="#chapter-8">The Second Clock</a></li><li><a href="#chapter-9">The Nail</a></li><li><a href="#chapter-10">The Second Letter</a></li></ol></nav>
+        <div class="fiction-content">
+            <div class="chapter" id="chapter-1">
+                <h2 class="chapter-title">Chapter 1: The Jeep at Eight</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The jeep came at ten past eight, which Ashani said afterwards was the single most informative thing that happened all day, because Inspector Meghna Basu had said eight o'clock and had meant it, and the ten minutes belonged to the traffic on Bidhan Sarani and not to her.</p>
+                    <p>There were four of us waiting at the hostel gate in the September light: Ashani, with a cloth bag containing a notebook, a measuring tape, a spirit level and two bananas; Kriti, who had cancelled a tutorial and was not going to let anybody forget it; me, with my phone and my notebook; and Midnight, in a cane basket that Aabesh had produced from the kitchen store and lined with a towel, because she will not travel in anything with a zip.</p>
+                    <p>The driver looked at the basket for a while.</p>
+                    <div class="dialogue">"Billi?"</div>
+                    <p>"Colleague," said Kriti.</p>
+                    <p>Inspector Basu had got out at the hostel gate to say good morning, which took her about nine seconds and told me a great deal. She shook Ashani's hand. She said "Mr Mitra" to me, which I had not expected her to remember. She looked at the basket, and then at Kriti, and said: "Does your father know you are in this?"</p>
+                    <p>"No," said Kriti.</p>
+                    <div class="dialogue">"Does he know I telephoned?"</div>
+                    <div class="dialogue">"He is the one who told you to telephone."</div>
+                    <p>"That is not the same question," said Inspector Basu, and got back into the jeep.</p>
+                    <p>I should explain the two of them, because an outsider reading this would think they had never met, and they had. Two months earlier Meghna Basu had waded through a flood to our hostel gate, taken Ashani's statement for three hours in the warden's office, and asked him everything twice to see whether the numbers changed. Since that afternoon she had called him Mr Ashani, and he had called her Inspector, and neither of them had ever once suggested doing anything else. I used to think it was stiffness. It took me a year to understand that it was a thing they were each doing on purpose, the way two people who are going to work together for a long time agree in advance where the edges are.</p>
+                    <p>Kriti had called her Meghna-di since she was eleven years old, and did it in that jeep four times before we reached the tram depot, and Basu answered to it every time without turning round.</p>
+                    <p>She did not turn around until we were past the depot.</p>
+                    <p>"Three days," she said. "I want you to understand what that means. Three days means the Press has had it since Saturday morning, it means my Deputy Commissioner has asked me twice whether I am certain it is not a suicide, and it means that whatever was in that room on Friday night has now been walked over by eleven policemen, two doctors, a photographer, an electrician and the deceased's own son-in-law."</p>
+                    <div class="dialogue">"Has anything been removed?"</div>
+                    <p>"The body. Everything else is where it was. I sealed the room on Saturday at noon and I have had a constable on that landing since." She did turn round then. "That is why I telephoned you on a Sunday evening, Mr Ashani, and not next month. Whatever is left of that room is all that is going to be left of it."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The house is in a lane off Beadon Street, and the lane is eleven feet wide, and the jeep could not get into it, so we walked the last sixty yards past a sweet shop, a tyre repair, a cycle stand and a wall with four generations of film posters on it.</p>
+                    <p>Sen Bari was built in 1911 and has the date on it in raised plaster over the door, with a lotus on either side. Three storeys, green shutters, a courtyard in the middle with a tulsi platform and a hand pump that no longer works, and the whole front of it the particular colour that old Kolkata houses go, which is not grey and not green and not brown but has elements of all three and of lichen.</p>
+                    <p>The ground floor is let out to a printing press, which is why the house shakes gently from ten in the morning until eight at night and why everybody in it is slightly deaf.</p>
+                    <p>The first floor belongs to the dead man's daughter and her husband.</p>
+                    <p>The second floor was his. It has its own door on its own landing, with its own bolt and its own nameplate — H. SEN — because the house was partitioned between brothers in 1964 and then again in 1991, and because in north Kolkata the word <em>flat</em> can mean a floor of a family house with a door at the top of the stairs.</p>
+                    <p>A word about that, since Inspector Basu used it on the telephone and I have used it since, and since anybody who has not grown up in that part of that city will be imagining the wrong building entirely.</p>
+                    <p>A <em>bari</em> is a house with a name and a date over the door and a courtyard in the middle, built by one man for his sons in the confident expectation that they would all go on living in it together and liking each other. What actually happens is that the sons divide it, and their sons divide it again, by an instrument drawn up by a lawyer who knows exactly what he is doing and says nothing; and the result, after a hundred years, is a single building containing four households, two staircases, three electricity meters, one shared water pump, a tenant on the ground floor, and a brother in Burdwan who owns a third of the roof and has not contributed to the painting of it since 1998.</p>
+                    <p>Every one of those houses is a locked-room mystery with a family living in it. I had been in that lane for eleven minutes before I understood that I was going to spend four days in the most complicated kind of building in India, and that the complications had all been drafted and signed and registered by somebody's grandfather.</p>
+                    <p>That is the room the Press had spent three days calling the sealed room, and Inspector Basu's constable was sitting on a stool in front of it reading a Bengali daily, and he stood up so fast when he saw her that the stool went over.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Harshvardhan Sen was seventy-three years old. He had been a partner in a firm of consulting surveyors, he had retired in 2003, and for the last twenty years he had done the thing that men of that generation and that house do, which is to turn a lifelong hobby into a discipline that nobody else in the family can quite see the point of.</p>
+                    <p>He collected coins.</p>
+                    <p>Not casually. He had published two monographs. He was on the committee of a society in Delhi and had corresponded for thirty years with a dealer in Ipswich. The collection was in a steel safe inside the built-in teak almirah in his study, which is a sentence I am going to repeat several times in this account, because the geometry of those two objects — a wall cupboard with a safe inside it — is the whole of this case.</p>
+                    <p>He had gone to Puri on the Monday, on the eighteenth, for five days, by train, alone, as he did twice a year. He had a room at a hotel two streets back from the sea.</p>
+                    <p>He was supposed to come back on Saturday night.</p>
+                    <p>He was found dead on Friday at a quarter past eleven, on the floor of his own study, with the door bolted from the inside, in a house where nobody had known that he was in Calcutta at all.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Inspector Basu took us through it on the landing before she opened the door, standing with her back to it, in the flat voice of somebody who has said a thing twenty times and has stopped hearing it.</p>
+                    <p>"Friday the twenty-second. At 10.47 at night, Gopal — the housekeeper, twenty-five years in this house, sleeps in the room below this one — hears a heavy thud directly above his head. One thud. He is certain of the time because the thud made him look at the clock, and the clock is on the wall facing his cot and it keeps good time; we have checked it against the telephone exchange.</p>
+                    <p>"He comes up. This door is bolted on the inside. He knocks, he shouts, nothing. Then — and he is clear about this and he has not changed it once in three days — at about ten to eleven he hears a window being pulled shut. Not opened. Shut. From above and behind him, which is the north side, which is the side with the service stairs.</p>
+                    <div class="dialogue">"He goes down, out into the courtyard, up the service stairs with a torch, and finds nothing, because by then there is nothing to find. He runs across the lane and gets the neighbour, Mr Chatterjee, who is a dentist and a sensible man. He telephones the daughter, who is at a dinner at a club on Russell Street with her husband. At 11.15 the two of them put their shoulders to this door and the bolt comes out of the woodwork, and they find him."</div>
+                    <p>"Where?" said Ashani.</p>
+                    <p>"On the floor. On his back. In front of the open teak almirah." She paused. "With the almirah doors standing open, and the safe inside it shut and locked and untouched, and nothing in that room disturbed except the man on the floor."</p>
+                    <div class="dialogue">"And the knife."</div>
+                    <p>"And the knife," said Inspector Basu.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>"The weapon is his own," she said. "A paper knife from his own desk, a Victorian thing, nine inches, double-edged, that he used for cutting auction catalogues. There are photographs of it lying on that desk going back to 1987.</p>
+                    <p>"It was in his chest. Not beside him, not on the floor. In him, and standing out of him by about four inches, as though somebody had begun to pull it out and had stopped, or had been interrupted.</p>
+                    <p>"And on the handle of it there is one set of fingerprints. One. A right hand. Clean, dry, complete, four fingers and a thumb, the kind of print you get in a textbook and almost never get in a case." She looked at Ashani. "They are not his."</p>
+                    <div class="dialogue">"Whose?"</div>
+                    <p>"We did not know on Saturday. We knew yesterday afternoon. That is the other reason I telephoned you on a Sunday." She took out a folded paper. "Kiran Das. Thirty-one. Four previous convictions, all of them burglary, all of them houses, none of them with any violence of any kind. He is known in three thanas. He has a nickname, which the Press got hold of yesterday and which is now on the front page: Chabi."</p>
+                    <p>"Key," said Kriti.</p>
+                    <p>"Key," said Inspector Basu. "Because he does not break things. He opens them."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"Then I do not understand why I am here," said Ashani.</p>
+                    <p>He said it without any edge at all, which is a thing about him that people find difficult, because it sounds like a challenge and is actually a request.</p>
+                    <div class="dialogue">"You have a sealed room, which means you have a problem about the method. But you have a fingerprint on the weapon, which means you do not have a problem about the person. Those two problems do not usually come in the same box, Inspector, and when they do, one of them is normally not real."</div>
+                    <p>"Say the rest of it," said Basu.</p>
+                    <div class="dialogue">"Either the room was not sealed, in which case the print tells you everything and you need a locksmith, not me. Or the room was sealed and the print is honest, in which case Kiran Das is still in there."</div>
+                    <div class="dialogue">"He is not in there."</div>
+                    <p>"No. So the room was not sealed." Ashani put his bag down on the landing. "Which you already know, Inspector, because you have had three days and a constable on this stool. You know how he got out. What you have is something else."</p>
+                    <p>And Meghna Basu — and I have thought about this a great deal since, because it is the moment the whole case actually begins — did not answer him for about four seconds.</p>
+                    <p>Then she said: "What I have is a man who is dead in the wrong place."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>She opened the door.</p>
+                    <p>I am going to set down what that study looked like at twenty past eight on the morning of Monday the twenty-fifth of September, three days after Harshvardhan Sen died in it, because Ashani made me write it down twice: once there, standing in the doorway, and again that night, from memory, and then compared the two.</p>
+                    <p>A long room running north to south, fourteen feet by twenty-one. Bookshelves on the long wall to the right, floor to ceiling, in teak, with a sliding ladder on a brass rail. A desk at the south end under the window that looks onto the lane, with a green reading lamp, a blotter, two trays, a magnifying glass on a stand, a brass tray of paper clips, and a gap where the paper knife had lived for thirty-six years.</p>
+                    <p>Three cane chairs. A ceiling fan. A carpet, Kashmiri, old, with a pattern of repeating cypresses, and a chalk outline on it that the photographer had drawn on Friday night and that had been walked over since by eleven policemen.</p>
+                    <p>The main door — the one we came in by — in the south-east corner, with an interior bolt a foot long and an inch thick, and the screws of its keeper hanging out of splintered teak where two men had put their shoulders to it.</p>
+                    <p>And at the north end of the room, the two things that matter.</p>
+                    <p>On the north wall itself, a casement window with two leaves, four feet high, giving onto the iron service stairs that run down into the courtyard. Not barred.</p>
+                    <p>And in the north-west corner, built into the thickness of the wall, the teak almirah: a wall cupboard seven feet high and twenty-six inches deep with two doors, standing open, and inside it, on a low plinth, a green steel safe with a brass dial.</p>
+                    <p>The chalk outline was on the floor directly in front of those open doors.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>"Inspector," said Ashani, from the doorway. "Before I come in. You told me on the telephone on Sunday that the windows of this flat were barred."</p>
+                    <div class="dialogue">"They are."</div>
+                    <div class="dialogue">"That one is not."</div>
+                    <p>"That one is the only one that is not," said Basu, "and I have been waiting since Sunday evening for somebody to make me say so out loud, because every officer who has walked into this room has walked straight to that window and said <em>there, that is how he went</em>, and then stopped thinking." She came and stood beside him. "The grille on that window was taken off in April. There was a leak in the north wall and the masons took the grille out to get at the pointing, and the grille is in the courtyard under a sheet of tin, and the society — this is a family house, Mr Ashani, there is no society, there is a brother in Burdwan who owns a third of it and does not pay for anything — the grille has not gone back on."</p>
+                    <div class="dialogue">"Who knew that?"</div>
+                    <div class="dialogue">"Everybody in this house. The masons. The neighbour. The sweeper."</div>
+                    <p>"Thank you," said Ashani.</p>
+                    <p>Then he crouched down in the doorway, which is a thing he does and which I have never been able to persuade him not to do in front of police officers, and he looked along the floor of that room at the level of the skirting, with his cheek almost on the boards, for perhaps forty seconds.</p>
+                    <p>"What are you looking at?" said Basu.</p>
+                    <p>"The carpet," said Ashani. "Inspector, how much blood was there on this carpet?"</p>
+                    <div class="dialogue">"Very little."</div>
+                    <div class="dialogue">"How little?"</div>
+                    <p>"A stain the size of a saucer, under him. The post-mortem report says the blade was not withdrawn, and that this—" she stopped herself, and started again, carefully, the way a good officer does when she is about to quote a document she does not fully believe. "The doctor says the knife remaining in the wound would have restricted external bleeding."</p>
+                    <p>"Yes," said Ashani. "It would. That is one of the two things the knife did."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Midnight had been in the basket on the landing through all of this, and at this point she began to make the noise she makes when she has decided that a door is a personal insult, so I let her out.</p>
+                    <p>She did not go to the chalk outline.</p>
+                    <p>She went up the room along the skirting board on the right, past the bookshelves, with her belly low — and she passed the chalk outline and the carpet stain and went straight into the open teak almirah, and she put her nose down into the angle at the back of it where the floor of the cupboard meets the rear panel, and she stayed there.</p>
+                    <p>"Inspector," said Ashani. "Has anybody looked inside that cupboard?"</p>
+                    <div class="dialogue">"Of course. It is the first thing we looked at. The safe is locked, the collection is intact, Dr Bose has verified it item by item against the catalogue and signed for it."</div>
+                    <p>"That is the safe," said Ashani. "I am asking about the cupboard."</p>
+                    <p>Meghna Basu looked at the cat with her nose in the corner of a wall cupboard, for a long moment, and then she said something that I wrote down exactly as she said it.</p>
+                    <p>"Sergeant," she said, to the landing. "Get me the photographer. The one who was here on Friday night. Not his photographs. Him."</p>
+                </div>
+                <div class="chapter-nav"><span></span><a href="#top">Back to top &uarr;</a><a href="#chapter-2">Chapter 2 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-2">
+                <h2 class="chapter-title">Chapter 2: The Room That Was Shut</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>They gave us the dining room on the first floor to work in, which meant that for four days the four of us sat at a mahogany table with eleven leaves and a water stain shaped like Sri Lanka, under a photograph of somebody's grandfather with a moustache, while a printing press thumped beneath the floor and the Sen family moved about overhead and underfoot being bereaved at each other.</p>
+                    <p>Ashani put four sheets of paper down the middle of that table on the first morning and they stayed there until Thursday.</p>
+                    <p>The first said DOOR.</p>
+                    <p>The second said WINDOW.</p>
+                    <p>The third said 10.47.</p>
+                    <p>And the fourth said WHY WAS HE AT HOME.</p>
+                    <p>"That is the case," he said. "Everything else is detail."</p>
+                    <p>"The fourth one is not a locked-room question," said Kriti.</p>
+                    <p>"No," said Ashani. "The fourth one is the case."</p>
+                    <p>There is something I want to put down here, because I have been writing these accounts for two months now and I have only just noticed it.</p>
+                    <p>In July, in the auto on the way to buy charcoal, Ashani had asked me why a man would kill himself on a Friday and had then laughed at his own question, that absurd flat laugh of his — ahahaha — the one he used to use about three times an hour, usually in the middle of something grim, usually to take the edge off it for whoever he was talking to.</p>
+                    <p>I have gone back through my notebook for the whole of this case and the whole of the two months before it. He has not done it once since the morning Saswata walked down that flooded path and got into the back of a police jeep.</p>
+                    <p>I have never mentioned it to him. I do not intend to.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The door first, because the door is simple and because Inspector Basu wanted it off the table.</p>
+                    <p>The bolt on the main door of that study is a Victorian iron barrel bolt a foot long, screwed to the inside of the door, shooting into a keeper screwed to the inside of the frame. It was shot. Gopal and Mr Chatterjee the dentist broke it by putting their shoulders to the door together, twice, and on the second attempt the keeper came out of the frame and took a piece of the frame with it.</p>
+                    <p>Ashani spent an hour and ten minutes on that bolt on Monday morning. He measured the throw. He measured the gap between door and frame, which was three-sixteenths of an inch at the top and nothing at the bottom. He looked at the screw holes with the magnifying glass off the dead man's desk. He tried, with Kriti holding the door, every trick in the literature — a loop of thread, a pin and a pin-hole, a rubber band, a strip of celluloid through the gap — and after an hour and ten minutes he stood back and said one word.</p>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"No?"</div>
+                    <p>"No. This bolt was shot by a hand, in this room, with the door closed." He wiped his fingers on his handkerchief. "There is no thread mark in the dust on the barrel. There is no pinhole anywhere in that door or that frame, and I have looked at both sides of both. There is no scratch on the keeper of the kind you get when you drag a bolt home by a cord, and I will show you the difference on any door in this house if you want to see it. Inspector, the person who shot this bolt was standing where I am standing."</p>
+                    <p>"And then left by the window," said Basu.</p>
+                    <p>"And then left by the window," said Ashani, "because there is no other way out of this room, and because he did leave, and because Gopal heard a window being pulled shut at ten to eleven. There is nothing impossible about this room at all. It is not a locked room. It is a room that somebody shut properly on his way out of a window."</p>
+                    <p>Basu let out a breath she had been holding for three days.</p>
+                    <p>"Then why," she said, "have I had four men in here for seventy-two hours?"</p>
+                    <p>"Because the question is not <em>how did he get out</em>," said Ashani. "It is <em>how many times was this room shut</em>?"</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The window.</p>
+                    <p>The north casement of that study is two leaves of teak with four panes each, opening inwards, which matters, and it fastens with a brass gravity hook: a hook on a pivot screwed to one leaf, which drops by its own weight into a brass eye screwed to the other. There are forty thousand windows in north Kolkata that fasten in exactly that way.</p>
+                    <p>The hook was down, in its eye, when Gopal and the dentist came into that room at a quarter past eleven on Friday night. Two witnesses and a photograph.</p>
+                    <p>Ashani looked at it for a long time. Then he climbed out onto the service stairs, which are iron, narrow, and attached to the north wall of that house by brackets that I would not personally trust, and asked me to shut the window behind him.</p>
+                    <div class="dialogue">"Shut it how?"</div>
+                    <div class="dialogue">"Any way you like."</div>
+                    <p>I pulled it to gently and the hook swung on its pivot and stayed up and the window stood closed and unfastened.</p>
+                    <p>"Again," said Ashani, through the glass. "Not gently."</p>
+                    <p>I pulled it hard.</p>
+                    <p>The two leaves came together with a bang that brought a constable up the stairs at a run, the hook jumped off the lip of the eye, swung down through a quarter of a circle, and dropped into the eye with a click.</p>
+                    <p>Latched. From the inside. By a man standing on a fire escape.</p>
+                    <p>"Four times out of five," said Ashani, twenty minutes later, having done it twenty-two times while I kept the count in my notebook. "Eighteen out of twenty-two. The hook is worn at the pivot and it is heavy and it hangs slightly proud, and anybody who has ever shut that window hard has seen it happen. This is not a trick, Inspector. It is a fault. You could discover it by accident on your first evening in this house."</p>
+                    <p>"Or you could have known it since you were nine years old," said Meghna Basu.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>That is the sentence that decided the next two days of this case, and she said it on Monday at noon, and she was entirely right to say it, and I want that on the record for the same reason I wanted it on the record about Riya Deshmukh in Goregaon a year later: she was not being stupid. She was being a police officer with a fingerprint, a bolt, a window and a family.</p>
+                    <p>Because by Monday noon Inspector Basu had two names for that window.</p>
+                    <p>The first was Kiran Das, whose right hand was on the knife.</p>
+                    <p>And the second was Rohan Sen, the dead man's son, who had grown up on that second floor, who had gone down those service stairs at night as a boy of fourteen to go to the cinema, who had been estranged from his father for nine years, who lived in Delhi, who owed money, and who stood to inherit half of a house in north Kolkata and half of a coin collection that Dr Arindam Bose had valued, for probate, at a figure that made Kriti put her pen down.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>The third sheet of paper. 10.47.</p>
+                    <p>Gopal Haldar is sixty-one. He came into that house as a boy of thirty-six and he has his own room on the ground floor at the back, under the north end of the study, with a cot, a trunk, a calendar from a sweet shop, a photograph of his wife who died in Midnapore, and a wall clock that he winds on Sundays.</p>
+                    <p>He told it to us four times in four days and it never moved by more than a word.</p>
+                    <div class="dialogue">"I was lying down. Not sleeping. The press stops at eight and after eight you can hear everything in this house, and I heard a thud. Not a chair. Not a book. One heavy thud, and the ceiling shook and the chain of my fan swung."</div>
+                    <div class="dialogue">"Where?"</div>
+                    <p>"There." He pointed up and to the right, which is the north-west corner of the study, which is the corner with the teak almirah in it. "I looked at the clock. 10.47."</p>
+                    <div class="dialogue">"And then?"</div>
+                    <p>"Then nothing for three minutes, maybe four. Then a sound like somebody walking, quick, not running. Then—" and he always made the same gesture here, a flat hand coming down fast — "the window. Pulled shut. Hard. From the north side."</p>
+                    <div class="dialogue">"How do you know it was that window and not another?"</div>
+                    <p>"Dada," said Gopal, with enormous patience, "I have lived under that window for twenty-five years."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>So this was the case that the Calcutta Police had by Monday evening, and it is worth setting it out as they had it, because it was a good case and it hanged together beautifully and it was wrong in one place only.</p>
+                    <p>Rohan Sen, in debt, estranged, learns that his father will be away until Saturday. Rohan Sen hires Kiran Das, a professional who opens things, and tells him how to reach the second-floor study by the rear service stairs and how to lift the old gravity hook with a thin blade. Friday night: the daughter and her husband are at a club dinner from half past nine, Gopal has been sent on an errand and gets back at a quarter to ten, and the house is as empty as a house in north Kolkata ever gets.</p>
+                    <p>Kiran Das goes up the stairs at about twenty to eleven and into the study. He opens the teak almirah. And at 10.47 Harshvardhan Sen — who has come back from Puri a day early, for reasons nobody yet knows, and who has not told anybody, and whose suitcase is still standing in the vestibule downstairs — walks in on him.</p>
+                    <p>There is a struggle. The old man's own paper knife is on the desk. Kiran Das puts it into him, panics, half pulls it out again, bolts the main door out of pure animal confusion, goes out of the window, pulls it shut behind him so hard that the hook drops, and vanishes.</p>
+                    <p>Thud: the old man falling. 10.50: the window. One set of prints on the handle, belonging to a man with four convictions for burglary who cannot be found and who has already given a false account of his Friday to a friend who has already been caught lying about it.</p>
+                    <p>"It is a complete case," said Ashani, on Monday night, in the dining room, with the four sheets of paper in front of him.</p>
+                    <p>"You keep saying that about cases you do not believe," said Kriti.</p>
+                    <p>"I keep saying it about cases that explain everything," said Ashani. "This one explains the bolt, the window, the thud, the print, the knife, the untouched safe, the debts and the estrangement. It explains every object in that room."</p>
+                    <div class="dialogue">"And?"</div>
+                    <p>"And it does not explain the carpet," said Ashani.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>The photographer came back on Tuesday morning. His name was Nikhil and he was about twenty-six and he had photographed that study at twenty past midnight on Saturday the twenty-third with a flash on a bracket, and he brought all of it — one hundred and nine frames, not the eleven that were in the file.</p>
+                    <p>Ashani asked him four questions and I wrote down all four.</p>
+                    <div class="dialogue">"When you came into that room, was the almirah open or shut?"</div>
+                    <div class="dialogue">"Open, sir. Both doors, fully back against the wall."</div>
+                    <div class="dialogue">"Did anybody open them before you photographed them?"</div>
+                    <div class="dialogue">"No, sir. The Inspector was very strict. She made the dentist and the servant stand on the landing and she would not let anybody past the chalk until I had finished."</div>
+                    <div class="dialogue">"How much blood was on the carpet?"</div>
+                    <div class="dialogue">"Not much, sir. That is what everybody said. For a knife in the chest, not much."</div>
+                    <div class="dialogue">"And inside the cupboard? On the floor of the cupboard, at the back, in the corner?"</div>
+                    <p>Nikhil stopped.</p>
+                    <div class="dialogue">"Sir, I did not photograph the inside of the cupboard."</div>
+                    <div class="dialogue">"Why not?"</div>
+                    <p>"Because there was nothing in the inside of the cupboard, sir," he said. "Only the safe. Everybody was looking at the safe."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>We went back up at eleven o'clock on Tuesday morning, Ashani, Basu, a constable with a torch, and Midnight, who went in ahead of all of us and sat down in the cupboard in exactly the same place she had sat on Monday, which was the angle at the rear right where the floor of the almirah meets the back panel.</p>
+                    <p>The floor of that almirah is teak boards, varnished, laid front to back, with a gap of perhaps an eighth of an inch at the rear where the boards do not quite meet the panel, which is how a carpenter in 1911 finished the inside of a cupboard that nobody was ever going to look at.</p>
+                    <p>The constable put the torch down flat on the floor of the cupboard and shone it along the gap.</p>
+                    <p>There was a dark line in it.</p>
+                    <p>I got down on the floor of that cupboard with my phone, in a dead man's study, with my shoulder against a safe, and photographed that line eleven times — four with the torch along the floor, four with it from the side, and three with the flash, because Ashani has never once in two years told me which exposure he is going to want. Three of those eleven photographs are exhibits in a sessions court in Calcutta today. The constable held the torch for me and did not complain, and his name is Tapan Mondal, and I am putting it in because nobody else will.</p>
+                    <p>Dr Nandy's people came at two o'clock and took the rear board up, and underneath the floor of that cupboard, in the dust of a hundred and twelve years, there was a quantity of dried blood that had run down through the gap and spread on the lath below in a rough oval about the size of two palms.</p>
+                    <p>Blood that had clotted where it fell. Not smeared, not spattered, not walked in. Pooled, and dried, and gone brown, under the floor of a cupboard standing twenty-six inches from a chalk outline on a carpet with a stain the size of a saucer on it.</p>
+                    <p>"Inspector," said Ashani, and he said it quite gently, "your man is dead in the wrong place by two feet and two hours."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Meghna Basu stood in the middle of that study for a while with her hands behind her back.</p>
+                    <p>"Say it in order," she said at last. "As if I were writing it down. Which I am."</p>
+                    <p>"In order." Ashani held up one finger. "He was not stabbed in the middle of this carpet at 10.47 on Friday night. He was stabbed standing up, inside or immediately in front of that cupboard, and then he stayed in that cupboard long enough to bleed into the gap in its floor and for that blood to clot. Blood takes time, Inspector. Ask Dr Nandy how much; he will give you a range and he will hedge it, and the range will not be ten minutes."</p>
+                    <div class="dialogue">"Second."</div>
+                    <div class="dialogue">"Second, the knife stayed in him because it was <em>left</em> in him, and it was left in him in a cupboard, and I will now tell you why, and you will not like it. A blade left in a wound restricts the bleeding. Somebody who puts a dead or dying man upright in a wall cupboard with the doors shut has a very practical reason for not wanting that man to bleed onto the floor of a room."</div>
+                    <div class="dialogue">"And third."</div>
+                    <p>"Third," said Ashani, "is the thud. Inspector, Gopal did not hear a man being murdered at 10.47. He heard what he said he heard, which was one heavy thud in the corner of the room with the cupboard in it, and then four minutes of nothing, and then a window."</p>
+                    <p>He turned around and looked at the open teak doors, and at the twenty-six inches of floor between them and the chalk.</p>
+                    <p>"He heard the cupboard being opened," said Ashani, "and a man who had been dead for two hours falling out of it."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>And then Meghna Basu took him apart, in about ninety seconds, standing in the middle of that carpet, and she did it well, and I wrote down every word because it was the first time I had seen anybody do it.</p>
+                    <p>"No," she said. "Not yet. Mr Ashani, I am going to give you the version of that cupboard that I will be given upstairs at four o'clock this afternoon, and I want you to tell me what is wrong with it.</p>
+                    <p>"At 10.47 Harshvardhan Sen walks in on a burglar who has just got the almirah doors open. The burglar has his back to him and a penlight in his teeth. The old man shouts. There is a struggle of four or five seconds in front of an open cupboard, in the dark, and the knife off that desk goes into his chest.</p>
+                    <p>"He does not drop dead. Nobody drops dead. He is seventy-three and he has been stabbed and he reels — and the nearest thing to reel into is a cupboard with its doors standing open, which is where the burglar was standing. He goes in. He puts a hand on the safe. He stands there, or half kneels there, bleeding, for a minute, two minutes, while the burglar gets out of his way. And he bleeds down into that gap in the floorboards, which is precisely where you would bleed if you were leaning against the back of that cupboard.</p>
+                    <div class="dialogue">"And then he comes forward and goes down on that carpet, which gives my housekeeper his thud — because the thud is not the stabbing, I agree with you about that much, the stabbing is quiet — and then the burglar bolts the door in a panic and goes out of the window at ten to eleven."</div>
+                    <p>She stopped.</p>
+                    <div class="dialogue">"That accounts for every single thing you have just shown me. The cupboard blood, the small stain on the carpet, the knife left in, the thud, the window. And it puts the time of death at 10.47 on Friday night, which is where the Deputy Commissioner would like it, and where the entire file already has it."</div>
+                    <p>Ashani did not say anything for a moment, and he had his hands in his pockets, and he was looking at the floor of the cupboard.</p>
+                    <p>"It accounts for everything except the clock," he said.</p>
+                    <div class="dialogue">"Which clock?"</div>
+                    <p>"Blood clots at a rate, Inspector. It is a slow and irritating process and it does not care what is in your file. The blood in the gap under that cupboard floor had separated and dried in a pool, and I am not a pathologist and I will not try to be one in front of you — but two minutes of a dying man leaning against a panel does not look like that, and twenty minutes does not either." He crouched down and touched the edge of the lifted board with one finger. "And there is a second clock, which is in the man himself, and which Dr Nandy has already written down without understanding what he was writing down, because on Saturday morning nobody had any reason to care where this man had been lying before he reached that carpet."</p>
+                    <p>"Then get me the second clock," said Basu. "Because I will tell you what I have, Mr Ashani. I have a fingerprint, a motive, a window and a missing burglar, and I have three days of newspapers, and if I go upstairs this afternoon and say <em>the time of death is wrong because a cat sat in a cupboard</em>, I will be taken off this case by Thursday and it will be given to a man who will arrest Kiran Das on sight and close it."</p>
+                    <p>"Then do not say it this afternoon," said Ashani.</p>
+                    <div class="dialogue">"What shall I say?"</div>
+                    <p>"Say that you are looking for Kiran Das," said Ashani, "which is true, and which you must do anyway, because he is the only human being alive who has been inside this room. And then give me Dr Nandy, and the hotel in Puri, and one question put to the daughter."</p>
+                    <div class="dialogue">"Which question?"</div>
+                    <p>"Why did her father come home a day early," said Ashani, "and who in this house found out that he had?"</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-1">&larr; Chapter 1</a><a href="#top">Back to top &uarr;</a><a href="#chapter-3">Chapter 3 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-3">
+                <h2 class="chapter-title">Chapter 3: The House of Sen</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>There were five people in that house who mattered, and by Tuesday evening I had met all five, and I had got all five of them wrong.</p>
+                    <p>I want to put that down at the start of this chapter rather than at the end of the book, because I kept the notebook and I know exactly what I thought of each of them on the twenty-sixth of September, and in four cases out of five I thought the thing I was intended to think, and in the fifth case I thought it all by myself.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Meera Sen-Kapoor was forty-one, and she was the daughter of the house, and on Tuesday morning she was not able to be in a room with the staircase in her line of sight.</p>
+                    <p>That is not a thing a person can perform. I have thought about it since and I still do not believe that it was a performance. She sat in the first-floor drawing room in a cane chair that had been turned around to face the courtyard side, and when somebody came down the stairs she stopped talking until they had finished coming down.</p>
+                    <p>She had married out of the house in 2006 and had come back into it in 2014 when her husband's business needed the rent he was paying elsewhere, which is a sentence she said herself, in those words, with the directness that I later learned was the most dangerous thing about her.</p>
+                    <p>She ran that house. She ran the accounts for the whole building, she dealt with the brother in Burdwan who owned a third of it, she paid the printing press's electricity against its rent, she took her father's blood pressure twice a week and wrote it in a notebook, and she had kept three different servants in twenty years and lost none of them.</p>
+                    <p>"He was a difficult man," she said, on Tuesday morning. "I want to say that to the police once, now, and then not again, because it will sound worse every time I say it. My father was a difficult, cold, exact man who loved four things: his wife, who died; his coins; his routine; and being right. He did not love his children very much and he did not pretend to. He loved me more than he loved Rohan and that was not a kindness, it was a comparison."</p>
+                    <p>"When did you last speak to him?" said Basu.</p>
+                    <p>"Monday morning, before his train. He telephoned from Howrah station to tell me that the sweeper had not come." She stopped. "That is the last conversation I had with my father. The sweeper."</p>
+                    <p>Kriti said nothing at all in that room for forty minutes, which is unlike her, and on the stairs afterwards she gave me two sentences that I wrote down because they were the only two anybody had to offer about the living.</p>
+                    <div class="dialogue">"Ritwik. She cannot look at the staircase, and she has had the whole of this floor swept and mopped since Saturday."</div>
+                    <div class="dialogue">"People clean when they're frightened."</div>
+                    <p>"People clean when they cannot sit still. She can sit still perfectly well; she has been sitting still in that chair for three days." Kriti stopped on the landing. "And write down that the husband answers questions about himself in the plural. Ask him where he was and he will tell you where <em>they</em> were. I have been listening to him for an hour and he has not used the word I once."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Devraj Kapoor was forty-six and he was the most helpful man I have ever met.</p>
+                    <p>That is not sarcasm. In four days that man produced, unasked: the house's electrical plan, from 1991; the mason's bill for the April work on the north wall, with the grille removal itemised; his father-in-law's hotel booking confirmation from Puri; the telephone number of Dr Bose; a list of every person who had been inside the second floor in the last six months, in his own handwriting, with dates; and, on Wednesday, a torch with fresh batteries for the constable on the landing, because he had noticed that the constable's torch was dim.</p>
+                    <p>Four of those documents he gave us as printouts, run off upstairs on the little inkjet in the first-floor bedroom that the household used for its accounts, and the mason's bill came off it slightly crooked with a pale line down the left-hand third of the page, and I put it in the folder and thought nothing whatever about it for six days.</p>
+                    <p>He was in some sort of interior-fitting business with an office in Dalhousie and he talked about it the way men talk about a business that is going well, which I believed completely for three days.</p>
+                    <p>He was the one who had put his shoulder to that door beside Gopal. He described it twice and the second time he said something that I underlined at the time for the wrong reason.</p>
+                    <p>"I did not want him to break it alone," he said. "He is sixty-one and he would have broken his collarbone, and the door was not going to open on one man's weight. It took us two goes. On the second one it went, and I came in first." He looked at his hands. "I came in first and I stood on that carpet and for about three seconds I thought he had fallen and hit his head, because the knife was — you do not see a knife, you know. You see a man on the floor and his shirt and then you see the handle and your mind does not accept it for a moment."</p>
+                    <p>"Did you touch anything?" said Basu.</p>
+                    <p>"I touched his wrist. His left wrist. Then Gopal started shouting for the dentist and I went to the landing and telephoned you." A pause. "I should not have touched his wrist. I am sorry. One does."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Rohan Sen came off the Rajdhani on Tuesday afternoon and he was the only person in that house who behaved like a guilty man, and he was guilty, and he was not guilty of this.</p>
+                    <p>He was thirty-eight. He had the particular thinness of a man who has been living on cigarettes and anxiety for eighteen months. He had a startup in Gurgaon that had taken money from people who were now asking about it, which the Calcutta Police knew within a day and which I will not pretend they were wrong to find interesting.</p>
+                    <p>He had not spoken to his father since 2016, over a loan that had not been given.</p>
+                    <p>He came into the first-floor drawing room, looked at his sister, and said: "Well. Now we can sell it."</p>
+                    <p>Meera did not answer him. She did not look at the staircase either.</p>
+                    <p>And then, over four hours on Tuesday evening, Rohan Sen told Inspector Basu six separate things that were not true, each of them small, each of them unnecessary, each of them exactly the kind of lie that a frightened man tells about the edges of a thing in order to protect the middle of it. He had not spoken to anybody in Calcutta in a month — his phone said otherwise. He had not known his father was going to Puri — his sister said otherwise. He had never heard the name Kiran Das in his life.</p>
+                    <p>"Mr Sen," said Basu, at about nine o'clock that night, "I am going to go away for an hour and come back, and in that hour I would like you to decide which of two things you are. Because at the moment you are behaving like a man who has killed his father, and I do not think you have."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Gopal Haldar was the fifth, and he was the one I got wrong by myself.</p>
+                    <p>He had been crying on and off for three days and he had not slept, and he told his story straight every time, and he was hiding something, and on Tuesday I decided that what he was hiding was the thing he had done to the door.</p>
+                    <p>I thought he had let somebody in. I wrote it in my notebook on Tuesday night with two lines under it, because he was the only person with keys and because the rear gate of that courtyard had been unbolted on Friday night and nobody could say when, and because when Basu asked him about the rear gate he said "I do not know, dada" four times instead of once.</p>
+                    <p>What he was actually hiding came out on Thursday and had nothing to do with the gate, and I will keep it for Thursday.</p>
+                    <p>But on Tuesday he gave us, in the middle of a long and rambling account of his Friday, the single most important sentence that anybody said in that house, and not one of us — not Basu, not me, not Kriti, and not Ashani — picked it up.</p>
+                    <p>It is in my notebook in the middle of a page about medicines.</p>
+                    <p><em>"Didi sent me to Rajabazar at half past seven for the pressure medicine and the parcel from the tailor, and the tailor's man was not there, so I had to wait, so I came back at a quarter to ten."</em></p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>The coins were in the safe and the safe was shut and the collection was complete, and the man who established that was Dr Arindam Bose, who arrived on Tuesday morning at eleven in a dhoti and a cardigan with a cloth bag and a pair of cotton gloves of his own, and who spent four hours on the floor of that study with the police photographer and a typed catalogue, checking two hundred and sixty-one items against a list.</p>
+                    <p>He finished at three o'clock. He initialled every page. And then he sat down in one of the cane chairs in the room where his friend of fifty years had died and put his hands over his face for a while, and nobody disturbed him.</p>
+                    <p>Then he gave Inspector Basu a figure for probate, and Kriti put her pen down.</p>
+                    <p>"That is for the collection as a collection," he said. "Broken up and sold piece by piece in the market it is perhaps two-thirds of that. In a single sale to one buyer with the provenance intact it is more. The 1835 mohurs alone—" he stopped. "We quarrelled about the mohurs. I want to tell the police that before somebody else tells them. We quarrelled about the mohurs for eleven years and we quarrelled about them in this house on the Saturday before he went to Puri, loudly, in the drawing room downstairs, in front of his daughter and her husband, and I called him a stubborn old fool and he told me to take my hat and go, and I took my hat and went, and that is the last time I saw him."</p>
+                    <div class="dialogue">"What was the quarrel about?"</div>
+                    <p>"Provenance," said Dr Bose. "A disputed line of ownership on two gold mohurs of 1835 which he believed and I did not. It is not a motive, Inspector, it is a hobby. If numismatists killed each other over provenance there would be no numismatists."</p>
+                    <p>I had better explain that quarrel, because it ran for eleven years and because it is the funniest thing in this account and also the saddest.</p>
+                    <p><em>Provenance</em> means: who has owned this object, in order, since it came out of the ground. That is the whole of it. It is a list of names and dates, and for a coin that is a hundred and ninety years old the list is always partly a guess, and a good deal of that branch of learning consists of two elderly men arguing about whose guess is the better one.</p>
+                    <p>Harshvardhan Sen and Arindam Bose had been friends for fifty years and had been arguing about two gold mohurs for eleven of them. They argued in letters. They argued in two monographs. They argued in the pages of a journal that four hundred people in the world read, and in a lecture hall in Delhi in 2016 where, I am told, it had to be stopped by the chairman. And they argued, finally, in a drawing room in Beadon Street on the Saturday before one of them died, where it ended with a man of seventy-three telling a man of seventy-one to take his hat and go, and the man of seventy-one taking his hat and going.</p>
+                    <p>In fifty years neither of them produced one new document, because there is no document. There never was one. The entire dispute rests on a dealer's recollection of a conversation held in 1952.</p>
+                    <p>They telephoned each other twice a week.</p>
+                    <p>"Dr Bose," said Kriti, at the end of that afternoon, "did you like him?"</p>
+                    <p>And the old man thought about it for a long time, with his cloth bag on his knees, in the room where it had happened, and then said: "Madam, for fifty years he was the only person in India who thought it mattered."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Four things came out of Dr Bose's four hours, and I set them down here because three of them were used against the wrong person.</p>
+                    <p>The first was that he had, eight months earlier, made Harshvardhan Sen a private offer for the collection, off the record, through a third party, and had been refused, and had not told anybody.</p>
+                    <p>The second was that he had once anonymously tipped off an auction house in Delhi about a catalogue error in a rival's lot, which he admitted with the air of a man confessing to a murder, and which made him look, to two officers in that room, exactly like a man who writes anonymous letters.</p>
+                    <p>The third was his alibi for Friday night, which was that he had been at home alone with two hundred and sixty catalogue cards and a cup of tea, and which was worth nothing at all.</p>
+                    <p>And the fourth was a sentence he said at about half past three, while packing his bag, that nobody wrote down except me, and that I wrote down because it was about the house and not about the coins.</p>
+                    <p>"He never kept the collection in that safe when he travelled, you know," said Dr Bose. "Twice a year he took the best of it to the bank locker on Bidhan Sarani before he went anywhere, and brought it back after. Thirty years he has done that."</p>
+                    <p>Basu turned round.</p>
+                    <div class="dialogue">"It was in the safe on Friday."</div>
+                    <p>"I know," said Dr Bose. "I counted it. That is what I am telling you. He did not take it to the bank this time." He shrugged, and pulled the drawstring of his bag. "I assumed he had become careless. He was seventy-three. Everybody becomes careless."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>At about seven o'clock on Tuesday evening, while Rohan Sen was being asked to decide which of two things he was, I was sitting on the first-floor landing with my notebook because there was nowhere else to sit, and the family's lawyer came down the stairs with Meera behind him.</p>
+                    <p>His name was Mr Talukdar and he was about seventy and he had made Harshvardhan Sen's will in 2019.</p>
+                    <p>I heard perhaps forty seconds of that conversation and it is in my notebook and I did not understand what I had heard for another eight days.</p>
+                    <div class="dialogue">"—equally. Half and half. There is no discretion in it and there is nothing clever in it, and I told him so at the time."</div>
+                    <p>"And if one of us is—" Meera stopped. "Mr Talukdar, I want to ask you something and I do not want you to tell me that I am being morbid."</p>
+                    <div class="dialogue">"Ask."</div>
+                    <div class="dialogue">"Can a wife be made to give evidence against her husband?"</div>
+                    <p>Mr Talukdar made the noise that old lawyers make.</p>
+                    <div class="dialogue">"Not compelled, generally. It is complicated. Why?"</div>
+                    <p>"Because the police have been in this house for three days," said Meera Sen-Kapoor, "and I have begun to understand that they do not stop at the person who did it."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>That night Ashani sat at the mahogany table with the four sheets of paper and did not write anything on any of them for two hours.</p>
+                    <p>Midnight sat on the sheet that said WHY WAS HE AT HOME, which she had decided on Monday was hers.</p>
+                    <p>"Say what is bothering you," said Kriti, eventually.</p>
+                    <p>"Two things, and they are the same thing twice." He turned his tea glass around. "First. Harshvardhan Sen had taken the best of that collection to a bank locker before every journey for thirty years, and this time he did not. Second. Harshvardhan Sen came back from Puri a day early, secretly, at night, through the rear gate of his own house, and told nobody."</p>
+                    <div class="dialogue">"Which means he came back to catch somebody."</div>
+                    <p>"Which means he came back to catch somebody," said Ashani. "Kriti, think about what that costs a man like that. He is seventy-three. He has a return ticket for Saturday. He gets off a train at Howrah on a Friday evening and he does not telephone his daughter, who takes his blood pressure twice a week, and he does not call Gopal to carry his bag, and he walks into his own house by the back gate like a thief at a quarter past eight at night."</p>
+                    <div class="dialogue">"Because he had been told something."</div>
+                    <p>"Because he had been told something," said Ashani, "by somebody, in writing or on the telephone, between Monday and Friday, in Puri." He put his finger on the fourth sheet of paper, next to the cat. "And whatever he was told, it was good enough to make him leave the collection in the safe and come home in the dark to see who came for it."</p>
+                    <p>He looked up.</p>
+                    <div class="dialogue">"Inspector Basu is looking for a burglar in Calcutta. She is quite right to look for him. But I want the hotel in Puri, and I want the three days before he died, and I want them before anybody finds Kiran Das — because the moment they find Kiran Das, nobody in this city is going to care what happened in Puri."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-2">&larr; Chapter 2</a><a href="#top">Back to top &uarr;</a><a href="#chapter-4">Chapter 4 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-4">
+                <h2 class="chapter-title">Chapter 4: What Rohan Did</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>They found the money on Wednesday morning, and after that there was nothing anybody could do for eleven hours.</p>
+                    <p>It was not clever police work and Inspector Basu never pretended that it was. It was a bank's cooperation and a constable with a list. Three transfers out of Rohan Sen's account to a man in Beleghata: four thousand on the ninth of September, four thousand on the sixteenth, and six thousand on the twenty-first, which was the Thursday before his father died.</p>
+                    <p>The man in Beleghata runs a cycle-spares shop and is the brother-in-law of Kiran Das.</p>
+                    <p>By nine o'clock that morning there were four names on the board in the thana and three of them had been crossed out, and by half past nine Inspector Basu had been told by her Deputy Commissioner that there would be a press briefing at six in the evening.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Rohan Sen broke at about eleven.</p>
+                    <p>He did not break into a confession of murder, which is what two officers in that room were expecting, and which is what the newspapers printed on Thursday anyway. He broke sideways, which is, I have since come to believe, the only direction anybody ever actually breaks.</p>
+                    <p>He had hired Kiran Das to burgle his father's study.</p>
+                    <p>He had done it for the coins, and he had done it for Friday night, and he had told Kiran Das how to go up the rear service stairs, and he had told him about the gravity hook on the north casement, because he had been going out of that window since he was fourteen years old and had once come back in through it at four in the morning with a broken wrist and had got away with it.</p>
+                    <p>"I told him the house would be empty," he said. He was crying by then and he was not in any state to be careful, and I think that is why the thing he said next was true. "I told him the house would be empty because I was <em>told</em> the house would be empty."</p>
+                    <p>"By whom?" said Basu.</p>
+                    <div class="dialogue">"By my sister."</div>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>There was a silence in that room of about four seconds, and then Inspector Basu said, in the voice of a woman who has heard eleven hundred people say something like this, "Mr Sen. Carefully. On what date and by what means?"</p>
+                    <p>And that is where it came apart, and it came apart completely, in about three minutes.</p>
+                    <p>There was no date. There was no means.</p>
+                    <p>There was a family dinner in the third week of August, at which his sister had mentioned — in front of four people, over fish — that their father kept the collection in the almirah in the study now, inside the safe, because he no longer trusted the bank locker's new manager. There was a conversation on the telephone in the first week of September in which she had said that their father was going to Puri on the eighteenth. There was another, about a week later, in which she had said — and Rohan Sen could not give the words, only the shape of it — that their father was planning to sell the collection quietly to Bose and that Rohan would see none of it, and that she could not say more on the telephone.</p>
+                    <p>"She said I should look after my own interests," he said.</p>
+                    <div class="dialogue">"In those words?"</div>
+                    <div class="dialogue">"I do not know the words. It was a telephone call. My sister telephones me four times a year."</div>
+                    <div class="dialogue">"Did she tell you to hire a thief?"</div>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"Did she name Friday the twenty-second?"</div>
+                    <div class="dialogue">"She said they were going to the club on Friday. She said it in the ordinary way, the way you say what you are doing in a week."</div>
+                    <p>"Mr Sen," said Basu, "do you have a single message, a single e-mail, a single text, one line in writing, from your sister about any of this?"</p>
+                    <p>"She does not write messages," said Rohan Sen. "Nobody in my family writes messages. We telephone."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>I have read the transcript of those three minutes perhaps twenty times.</p>
+                    <p>There is nothing in them. That is the point of them. A man in a police station on the day after his father's murder says <em>my sister put me up to it</em> and produces, in support, a remark about fish, a travel date that six people knew, an impression of a telephone call, and the fact that his sister had told him in the ordinary way what she was doing on Friday.</p>
+                    <p>Against that there were three bank transfers in his own name to the brother-in-law of a professional burglar, a nine-year estrangement, half a house, half a collection, a startup with a hole in it, and six lies told in four hours on Tuesday evening.</p>
+                    <p>Inspector Basu wrote it all down. She wrote down the fish. I watched her write down the fish. And then she went out onto the verandah of that thana and smoked half a cigarette, which I had not seen her do before and did not see her do again, and came back in and charged him with conspiracy to commit burglary and sent two teams out for Kiran Das.</p>
+                    <p>"Do you believe him?" I asked her, much later.</p>
+                    <p>"I believed him in the room," said Meghna Basu. "That is not the same thing as being able to do anything about it. Mr Mitra, write this down, since you are writing everything: a man who has done one bad thing will tell you the truth about the second bad thing in a voice that nobody on earth can act, and it will not be worth one rupee to him, because by then he has no credit left to spend on it."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Gopal gave them the window that same afternoon, and he gave it to them in tears, and he had been holding it back since Saturday.</p>
+                    <p>"He used to go out of it," he said. "Rohan-dada. When he was a boy. Fourteen, fifteen. Down the back stairs to the cinema, and in again at eleven, and he would shut it hard from outside and the hook would fall and his father never knew for four years." He was gripping the back of a chair. "I used to wait for him on the stairs in the dark so that he would not break his neck. I am the one who taught him to pull it hard, dada. I taught him that, to keep him safe."</p>
+                    <p>"Who else knows about the hook?" said Ashani.</p>
+                    <p>Gopal looked up, and I remember his face, because he was being asked the kindest question anybody had asked him in four days and he did not understand that it was kind.</p>
+                    <p>"Everybody, dada," he said. "It is a bad hook. Everybody in this house knows it is a bad hook. Didi knows, the mistress knows — knew — the masons knew, the man who does the pigeons knows." He wiped his face. "But Rohan-dada is the one who <em>used</em> it."</p>
+                    <p>"Thank you," said Ashani.</p>
+                    <p>And then he asked the second question, which nobody else in that room would have asked, and which did nothing whatsoever on Wednesday afternoon and everything on Saturday.</p>
+                    <div class="dialogue">"Gopal. On Friday evening, who told you to go to Rajabazar?"</div>
+                    <div class="dialogue">"Didi."</div>
+                    <div class="dialogue">"At what time did she tell you?"</div>
+                    <div class="dialogue">"After the tea. Seven o'clock, quarter past."</div>
+                    <div class="dialogue">"And was the tailor's parcel urgent?"</div>
+                    <p>Gopal thought about it. It was the first time in four days that anybody had asked him whether something made sense.</p>
+                    <p>"It was a blouse piece," he said slowly. "For the puja."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>The press briefing happened at six.</p>
+                    <p>I was not there, and I have watched it since. The Deputy Commissioner said that the Calcutta Police had established the sequence of events at Sen Bari on the night of the twenty-second of September; that one person had been arrested on charges relating to conspiracy; that a second person, identified and known to the police, was being sought; and that there was no further threat to the public.</p>
+                    <p>He did not say the words <em>time of death</em>, because he did not need to. Every newspaper in the city already had 10.47 p.m., because 10.47 p.m. had been in the first bulletin on Saturday morning, because it was the one hard clean number in the whole case and journalists are no different from policemen in that respect.</p>
+                    <p>Thursday's front pages had the photograph of Rohan Sen with his hand up in front of his face coming out of a police vehicle, and the nickname CHABI in inverted commas, and one paper had a diagram: the house, the service stairs, an arrow going up them, and a little cross on the second floor.</p>
+                    <p>Nobody printed a diagram of a cupboard.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>We sat in that dining room on Wednesday night and it was the lowest evening of the four.</p>
+                    <p>"It is finished," said Kriti. "You understand that? Whatever is true, it is finished. They have a conspiracy, they have a burglar, they have a window, they have a print. Tomorrow or next week they will pick up Kiran Das in a lodging house in Howrah and he will say he never touched the man and nobody will believe him, and that will be a case, and a court will take four years over it and convict him."</p>
+                    <p>"Yes," said Ashani.</p>
+                    <div class="dialogue">"And your cupboard?"</div>
+                    <p>"My cupboard is a cupboard." He had the four sheets of paper in front of him and he had still not written anything on any of them. "Kriti, I want to tell you what is wrong with me in this case, because I have worked it out this evening and it is not flattering. Since Monday morning I have been doing the thing I am good at, which is the mechanics. The bolt, the hook, the thud, the blood under the board. I have been doing it because it is pleasant and because I am better at it than the eleven men who came before me, and because nobody can argue with me about it."</p>
+                    <div class="dialogue">"That is not a flaw."</div>
+                    <p>"It is today," said Ashani. "Because none of it has anything to do with the question on the fourth sheet of paper."</p>
+                    <p>He turned it round so that we could both see it.</p>
+                    <p class="sign">WHY WAS HE AT HOME.</p>
+                    <p>"A man is in Puri with a ticket for Saturday," he said. "Something reaches him there. He leaves the best of his collection in a safe in a cupboard in an empty flat for the first time in thirty years, and he comes home a day early and he goes in at night by the back gate, in his own house, where he has lived for seventy-three years, like a man going into somebody else's.</p>
+                    <p>"Kriti, there are two schemes in this house. One of them is a burglary, and we have found all of it — the money, the window, the boy who taught him the trick, the sister's remark over the fish. We have found every single part of it in four days, with our hands tied, in a house full of policemen, which tells you exactly how well it was hidden, which is: not at all.</p>
+                    <div class="dialogue">"And the other one brought a seventy-three-year-old man four hundred miles up a railway line on a Friday and put him in a cupboard, and in four days we have not found one thread of it."</div>
+                    <p>Kriti got up, went out onto the first-floor landing of that house, and stayed there.</p>
+                    <p>I did not follow her for a while. When I did, I took the flask, because the tea in it had been made at six and was the only warm thing in the building, and because I have learned that it is easier to go and stand next to somebody if you are carrying an object.</p>
+                    <p>She was leaning on the rail at the top of the stairs, looking down into the dark well of the staircase, three floors of it, with the printing press silent below and a constable asleep on a stool two floors above.</p>
+                    <p>"You want to say it," she said.</p>
+                    <div class="dialogue">"Not particularly."</div>
+                    <p>"You want to say that one telephone call to Ballygunge would put a Deputy Commissioner of the Detective Department into this case by nine o'clock tomorrow morning, and that he would get the will, and the hotel, and the courier agency, and the laboratory, in a day, because he is who he is." She did not look up. "And you are right. He would. He offered. He offered in his own doorway in front of both of you and I have not stopped hearing it since."</p>
+                    <div class="dialogue">"Kriti—"</div>
+                    <p>"In July I made that call." She said it to the stairwell. "Nobody in that hostel knows except the three of us, and Meghna-di, and my father. Everybody upstairs thinks Ashani solved it and the police arrived. The police arrived because a girl stood at a corridor window with her hand over her mouth and telephoned her father." She straightened up. "I am not doing it twice, Ritwik. Not in the first case that is ours."</p>
+                    <p>Ashani had come out onto the landing behind us. He does that; the man can count sixty-eight steps and cross eleven feet of floor without anybody hearing him.</p>
+                    <p>"It is not ours," he said. "It is theirs. It is Meghna Basu's case and the Calcutta Police's case, and a man called Gopal Haldar is going to be living in that flat with it for the rest of his life."</p>
+                    <div class="dialogue">"You know what I mean."</div>
+                    <p>"I know exactly what you mean and I am saying that you are allowed to mean it." He leaned on the rail beside her, a decent arm's length away, and looked down the same three floors. "Kriti, I will tell you the thing I have not told Ritwik, who writes everything down, so he is about to write it down.</p>
+                    <div class="dialogue">"On Monday morning I stood on that landing upstairs and I knew within two hours that the body had been in that cupboard, and I have known it all week, and I cannot prove it, and on Saturday morning the Deputy Commissioner of Police will hold a press conference and a man with four convictions and no weapon will be hanged in the newspapers for a thing he did not do. And I keep doing arithmetic about dust because arithmetic about dust is the only thing in this case that nobody can take away from me."</div>
+                    <p>Kriti did not say anything for a long moment.</p>
+                    <p>"That is the first frightened thing you have ever said out loud," she said.</p>
+                    <div class="dialogue">"Yes."</div>
+                    <p>"Good." She took the flask out of my hands without looking at me, poured half of what was left into the cup, and gave it to him and not to me. "Drink that. You have not eaten since the station."</p>
+                    <p>I went back inside to the mahogany table and the four sheets of paper and sat down with my notebook, and I wrote: <em>Wednesday night. Nothing to report.</em></p>
+                    <p>That is what is in the notebook. I have left it there.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Midnight got up on the table at about eleven o'clock, stepped off the fourth sheet of paper, walked across all four of them, and sat down on the second one.</p>
+                    <p class="sign">WINDOW.</p>
+                    <p>"Yes, all right," said Ashani, after a while.</p>
+                    <p>"What?" I said.</p>
+                    <p>"She is right, and I have been stupid since Monday." He got up and went to the door and shouted down for a constable, and then came back. "Ritwik, the window. Gopal heard it pulled shut at ten to eleven, and we have agreed since Monday that this was Kiran Das going out of it."</p>
+                    <div class="dialogue">"Yes."</div>
+                    <div class="dialogue">"How many times does a window have to be shut?"</div>
+                    <p>I did not understand him, and I said so.</p>
+                    <p>"Once for each person who goes out of it," said Ashani. "Nikhil the photographer took one hundred and nine frames in that room on Friday at midnight, and eleven of them are in the file, and I have looked at the eleven. I want the other ninety-eight, and I want the ones of that windowsill, and I want them tonight, because it rained on Friday evening, Ritwik, and I have not once asked anybody when."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-3">&larr; Chapter 3</a><a href="#top">Back to top &uarr;</a><a href="#chapter-5">Chapter 5 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-5">
+                <h2 class="chapter-title">Chapter 5: Ninety-Eight Photographs</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Nikhil brought the whole card on Thursday morning at half past seven, on a borrowed laptop, with the apologetic air of a man who has been asked for his rough work.</p>
+                    <p>He was twenty-six and he had been with the photographic section for two years and eleven days, and he arrived in a shirt that had been ironed by somebody who loved him, and he had brought the laptop, the card, a card reader, a spare card reader, a notebook, and a packet of biscuits, which he put on the table and did not mention and would not touch.</p>
+                    <p>There are men in that profession who have photographed four hundred scenes and have stopped seeing any of them. He has photographed a hundred and forty and sees all of them, and the difference showed within about nine seconds, because when Ashani asked him to put up frame 68 he put up frame 68 without looking at a list.</p>
+                    <p>Kriti pushed the biscuits back across the table at him twice. He ate one at twenty past nine, out of politeness, after Ashani had told him that the ninety-eight frames nobody had asked him for were the only reason anybody in that case had anything at all. I have photographed a great many things myself in two years, almost all of them badly, and I have never in my life been as pleased with any of them as that young man was with a dust mark on a windowsill at half past nine in the morning.</p>
+                    <p>One hundred and nine frames. The eleven in the file were the eleven you would expect: the room from the door, the room from the window, the chalk outline, the knife from two angles, the desk, the open almirah, the safe, the broken bolt. Those eleven had been printed, initialled and attached to a report, and they were the eleven that the Deputy Commissioner had seen, and every one of them was a photograph of the middle of the room.</p>
+                    <p>The other ninety-eight were the ones a conscientious young man takes because his training tells him to take them and nobody will ever look at them.</p>
+                    <p>I asked him how he decided what to photograph, and he was so pleased to be asked that he explained it twice.</p>
+                    <p>He works clockwise. He starts at the door he came in by, puts his back to it, and goes round the room in a circle, overlapping each frame with the last, until he is back at the door; then he does the same circle at knee height; then he does every horizontal surface from above; then he does whatever the officer in charge asks for. He was taught that at a course in 2019 by a man he still calls sir, and he has done it at a hundred and forty scenes, and he had done it in that study at twenty past midnight with the body still in the chalk and the dentist from across the lane being sick on the landing.</p>
+                    <p>Which is why — and I want this to be clear, because it is the whole of why this case closed — Nikhil had photographed, on the night of the twenty-second of September, with no reason on earth to do so and nobody asking him to:</p>
+                    <p>The whole of the north casement, inside and out, from six positions. Frames 61 to 74.</p>
+                    <p>The inside of the open teak almirah, including its floor, including the eighth-of-an-inch gap at the back of its floor where the boards do not meet the panel. Frames 44 to 47, which Dr Nandy's people used in October to show where to lift the board.</p>
+                    <p>The landing outside the study door, both directions.</p>
+                    <p>The ground-floor vestibule, including a suitcase standing behind the door.</p>
+                    <p>And, because the circle he walks takes in whatever room he is standing in and because Inspector Basu had asked him to do the flat and not only the study, the ground-floor kitchen of Sen Bari: the sink, the shelf, the stove, the door frame — and, hanging over the waste pipe under that sink, wet, a grey floor-cloth.</p>
+                    <p>That is frame 94. It was taken at eleven minutes to one in the morning on the twenty-third of September. It is the single most important photograph in this entire case and nobody looked at it for nine days, including me, including Ashani, including Nikhil, who took it.</p>
+                    <p>Frames 61 to 74 are the north casement.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Ashani went through them twice, slowly, and then he said "Ritwik, the measuring tape," and then he went through them a third time with the tape held against the screen, which is not a method I have seen in any book.</p>
+                    <p>Then he put frame 68 up on its own, and we all looked at it: Ashani, Kriti, Inspector Basu, Nikhil, and me, in a dining room with a water stain shaped like Sri Lanka.</p>
+                    <p>The inside sill of that window is teak, nine inches deep, and it had the dust of a disused window on it, which in north Kolkata in September is a particular grey-brown, and I had seen it with my own eyes on Monday and had not understood one thing about it.</p>
+                    <p>In frame 68 there are two distinct regions on that sill.</p>
+                    <p>At the left end, nearest the hinge jamb, the dust is <em>gone</em>. Not disturbed, not scuffed: gone, in a band about five inches wide and the full depth of the sill, with a hard edge to it where the wiped part meets the dusty part, and a faint smear at the boundary in the direction of the window.</p>
+                    <p>And across the right-hand two-thirds of the sill, over the dust and partly over that hard edge, there are two shapeless marks of wet mud.</p>
+                    <p>"Somebody wiped it," said Basu.</p>
+                    <p>"Somebody wiped a part of it," said Ashani. "And then, afterwards, somebody wet and dirty came in across it."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Frame 71 is the outer ledge, photographed from the service stairs, which cannot have been comfortable with a flash bracket at midnight.</p>
+                    <p>The outer ledge of that window is stone and it sits under the open sky, and on Friday night it had on it: a bootprint in wet mud, the outer two-thirds of a second, partial, overlapping the first; and, at the right-hand end, about four inches from the frame, a smear perhaps an inch and a half long in a brown that is not the brown of mud.</p>
+                    <p>"That is blood," said Nikhil. "They tested it on Saturday. It is his."</p>
+                    <p>"I know," said Ashani. "It is in the file and it is the one thing in the file about this window, and it is the reason nobody looked any further, because a smear of the dead man's blood on the outside ledge is exactly what you expect if the man who stabbed him went out that way." He put his finger on the screen. "Nikhil. What is under the mud?"</p>
+                    <div class="dialogue">"Sir?"</div>
+                    <div class="dialogue">"At the left-hand end of the outer ledge. Under and beside the bootprints. What is the stone like there?"</div>
+                    <p>Nikhil enlarged it, and we sat and looked at a square foot of stone ledge in a police photograph for about a minute and a half.</p>
+                    <p>"It is clean, sir," said Nikhil at last.</p>
+                    <div class="dialogue">"Clean how?"</div>
+                    <p>"Clean like — " he moved his hand. "Clean like somebody has gone over it, sir. There is grit on the rest of that ledge, the whole length of it, you can see it in the flash. Just that one piece is clean, and the mud is sitting on top of it."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>At half past nine that morning Kriti came back from the telephone in the first-floor hall with a page torn out of my notebook, because she had used my notebook.</p>
+                    <p>She had telephoned the Regional Meteorological Centre at Alipore at four minutes past nine and had been on that telephone for twenty-six minutes.</p>
+                    <p>The first man told her that records were issued on a written application. The second man told her that records were issued on a written application and that the application should be addressed to the Deputy Director General. The third man told her that he was in a different section altogether and gave her a number that rang in an empty room.</p>
+                    <p>The fourth person she got was a lady of about fifty in the climatology section whose name Kriti wrote down and then, two days later, wrote to — and she asked Kriti one question, which was what she wanted it for, and Kriti told her the truth, which was that an old man had been murdered in a flat in Beadon Street and that the police were going to hang a burglar for it unless somebody could tell her what time it had rained on the twenty-second.</p>
+                    <p>There was a pause of about four seconds.</p>
+                    <p>Then the lady in the climatology section said: "Hold on, I will go and look at the register. Not the computer. The register."</p>
+                    <p>That is how we got it, and it is why Kriti spent the whole of Thursday evening on a formal letter that she did not need to write, and why there is a reply to it in the file, and why the north Kolkata rainfall of the twenty-second of September is in that case in two forms — a telephoned reading in a mathematician's handwriting on a page torn out of my notebook, and, eleven days later, a typed certificate on headed paper.</p>
+                    <p>The reading was the Friday evening record for the north Kolkata gauges.</p>
+                    <p>Rain began at 9.38 p.m. It stopped at 9.51 p.m. 4.8 millimetres. Nothing before it since Wednesday afternoon, nothing after it until Saturday.</p>
+                    <p>Thirteen minutes of rain on a Friday night in September, which nobody in that house had thought worth mentioning to anybody, because why would they.</p>
+                    <p>"So," said Kriti, and she laid it out on the table in her own handwriting, in the way she does, in numbered lines, because she had been a tutor for three years and could not help it.</p>
+                    <p>"One. The outer stone ledge is wiped clean in one patch and gritty everywhere else, and it is wiped <em>under</em> the wet mud. So it was wiped before 9.38.</p>
+                    <p>"Two. The inner teak sill is wiped clean in a five-inch band with a hard edge, and the wet mud crosses over that edge. So that was wiped before 9.38 too.</p>
+                    <p>"Three. The wet mud on both the inner sill and the outer ledge was laid down after 9.51.</p>
+                    <div class="dialogue">"Four. Therefore somebody crossed that windowsill dry, and wiped it behind them, before twenty to ten. And somebody else — or the same person, hours later — crossed it wet, after ten to ten, and did not wipe anything, because he was in a hurry and bleeding."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>And then Meghna Basu did her job, which is what she was there for, and it took her four minutes, and it was the most useful four minutes of the week.</p>
+                    <p>"No," she said. "Not yet. Listen to me, all three of you, and then tell me where I am wrong.</p>
+                    <p>"One. A wiped patch of dust has no date on it. None. That window was open for four months while masons worked on that wall in April. Somebody put a hand on that sill in April. Somebody put a bucket on that ledge in April. A pigeon man goes along that side of this house twice a month, and your hard edge in the dust is exactly what a man's forearm leaves when he reaches in through a window to put something down.</p>
+                    <p>"Two. Even if it was wiped on Friday, you cannot tell me by whom. Kiran Das is a professional. Professionals wipe things. He has four convictions and not one of them has his print anywhere in the house; that is what he is <em>for</em>.</p>
+                    <div class="dialogue">"Three. You are asking me to believe that a man wiped his own exit, carefully, at nine o'clock — and then came back two hours later and left two wet bootprints and a smear of blood. That is not a careful man and it is not two careful men."</div>
+                    <p>"It is two men," said Ashani, "of whom one was careful and one was terrified."</p>
+                    <p>"Prove the first one exists," said Basu. "Mr Ashani, I have a cupboard with blood under the floorboard and a doctor who will tell a court that the deceased leaned against the back of it while he was dying. I have a smudge of dust that I cannot date. And this afternoon I am going to have Kiran Das."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>They had him by two o'clock.</p>
+                    <p>Not in Howrah. In a lodging house behind the fish market at Jadubabur Bazar, where he had been for five days, in a room with four other men, having told nobody anything, and he did not run when the police came up the stairs, and he did not resist, and the Sub-Inspector who went in first said afterwards that he had never in his life arrested anybody who looked so relieved.</p>
+                    <p>He had seven hundred and ten rupees, a bus ticket to Bankura that he had not used, three sets of picks rolled in a cloth, a torch, and one cotton glove.</p>
+                    <p>One.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>I should set down here the small thing that happened on Thursday morning in the kitchen, because it was nothing at all at the time and it was everything on Saturday, and because Ashani did not spot it. Kriti spotted it and told us at lunch and we both laughed.</p>
+                    <p>Gopal had made tea for the constable on the landing and for us, and Kriti had gone down to the ground-floor kitchen to carry the tray, and had found him standing in the middle of that kitchen in a temper, holding a floor-cloth.</p>
+                    <p>"Four days," he said. "Four days these people have been in my kitchen. The police, the mistress, the mistress's husband, the photographer boy. Four days."</p>
+                    <div class="dialogue">"Has something been taken?"</div>
+                    <p>"Nothing is taken, didi." He held the cloth up. "This has a nail. It has had that nail for twenty-five years. There." He pointed to a nail on the inside of the kitchen door frame, at shoulder height. "Twenty-five years. On Saturday morning I came in and it was on the pipe under the sink, wet."</p>
+                    <div class="dialogue">"Somebody mopped something up."</div>
+                    <p>"Somebody mopped something up," said Gopal Haldar, with enormous dignity, "and then put my cloth in the wrong place."</p>
+                    <p>Kriti told us that story over lunch as an example of a man holding himself together by holding on to a nail, and she was right, and she had also just solved the case, and none of the three of us knew it.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>They put Kiran Das in a room at the thana at four o'clock and Inspector Basu asked Ashani whether he wanted to be present.</p>
+                    <p>"I want something harder than that," said Ashani. "I want to ask him the first four questions."</p>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"Inspector—"</div>
+                    <div class="dialogue">"No, Mr Ashani. He is a man with four convictions and a print on a murder weapon and he has been in a lodging house for five days with a bus ticket he did not use, and the first voice he hears in that room is going to be a police officer's, because that is how this works and because any good lawyer will take a defence apart on exactly that point in four years' time."</div>
+                    <p>She put her hand on the door.</p>
+                    <div class="dialogue">"But I will ask him anything you write down."</div>
+                    <p>So Ashani tore a page out of my notebook — he never carries enough paper, in eleven years I have never known him to carry enough paper — and he wrote four questions on it and folded it once and gave it to her.</p>
+                    <p>I have that page. Kriti kept it, and after it was all over she had it framed as a joke, and it hung in the club room of our hostel for two years.</p>
+                    <p><em>1. Which hand did you take the glove off, and why?</em></p>
+                    <p><em>2. When you opened the cupboard, what hit you?</em></p>
+                    <p><em>3. When you came in over the sill — was it dusty?</em></p>
+                    <p><em>4. How many coins did you take?</em></p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-4">&larr; Chapter 4</a><a href="#top">Back to top &uarr;</a><a href="#chapter-6">Chapter 6 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-6">
+                <h2 class="chapter-title">Chapter 6: Chabi</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Kiran Das is a small man. That is the first thing in my notebook about him, and it is the thing nobody who read about him in the newspapers that week ever knew, because the photographs were all of a man with his hand in front of his face getting out of a vehicle.</p>
+                    <p>Five feet four. Thirty-one years old. Narrow hands, very clean nails, and the particular stillness of somebody who has been inside before and knows that the first forty minutes are the worst and that they end.</p>
+                    <p>He asked for water and then he asked whether his sister had been told, and Inspector Basu said yes, and then she sat down opposite him and said:</p>
+                    <div class="dialogue">"Mr Das, I am going to ask you four questions that were written for me by a mathematician in the next room, and I am going to ask them before I ask you any of mine, and I am going to tell you that, so that you can think about why."</div>
+                    <p>And Kiran Das looked at her for a long moment and said, "Then he knows."</p>
+                    <h3 class="part-title">Part 1a</h3>
+                    <p>Since he is in the newspapers of that fortnight as a monster and in the court papers of the following year as a prosecution witness, I am going to put down what Inspector Basu's own file says about him, because she read it out to us on the Thursday evening in the corridor and because I have never forgotten the shape of it.</p>
+                    <p>Born 1994, Ultadanga. Father a bus conductor, died 2011. School up to class eight. One sister, married, in Barasat.</p>
+                    <p>First conviction 2014: a flat in Kankurgachhi, eight months. Second 2016: two flats in the same building in Phoolbagan, fourteen months. Third 2019: a jeweller's godown, which he got into and out of and from which he took nothing because the cases inside were steel and he does not cut steel, and for which he got eleven months anyway. Fourth 2022: a flat in Beleghata, nine months, and in that one he was caught because he waited forty minutes for a child to stop crying in the next room.</p>
+                    <p>Four convictions and four offences of the same kind, and in none of the four files, across eight years, is there one mention of a weapon, a threat, a confrontation or an injury to any person. He has never been charged with anything involving a human being at all.</p>
+                    <p>What he is, in the trade, is a key man. The men who take things need somebody who opens things, and the man who opens things is paid a fixed sum in advance and takes no share of the goods and, if he is good, never touches them, because a man found with picks is a man with eleven months and a man found with gold is a man with eleven years.</p>
+                    <p>"He is the most convicted man in this file and the least dangerous person in it," Basu said in that corridor, "and if I put him in front of a court with his record and his print on that handle, he will not be able to breathe."</p>
+                    <h3 class="part-title">Part 1b</h3>
+                    <p>He was found in a lodging house behind the fish market at Jadubabur Bazar on Thursday the twenty-eighth, five days after the murder, and the finding of him is a thing I want to record because it was done by nobody in particular.</p>
+                    <p>He had not left Calcutta. He had bought a bus ticket to Bankura on the Saturday and not used it. He had been in a room with four other men for five days and had told none of them anything, and had gone out twice a day for food and come back.</p>
+                    <p>The Sub-Inspector who went up those stairs said afterwards that he had expected a chase and had got a man sitting on the edge of a cot with his hands on his knees, who stood up when the door opened and said: "You have taken five days."</p>
+                    <p>"He had been waiting," said Basu. "Mr Ashani, he had been sitting in a lodging house for five days waiting for somebody to come and ask him, and he had worked out by about the second day that nobody was going to ask him anything at all. They were going to come and take him."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <div class="dialogue">"Which hand did you take the glove off, and why?"</div>
+                    <p>"Right." He held it up. His right hand, with the clean nails. "The cupboard."</p>
+                    <div class="dialogue">"Explain that."</div>
+                    <p>"Madam, the almirah in that room is 1911 work. The lock on it is a tumbler lock with four levers and it is not a lock you can open by looking at it, you have to open it by feeling it. In gloves you cannot feel it. Nobody can feel it." He said this with a kind of professional irritation, as if he had been asked to explain why you do not eat soup with a fork. "Ten seconds. I took the glove off and I put it in my pocket and I did the lock and I was going to put it on again."</p>
+                    <div class="dialogue">"And the rest of the time?"</div>
+                    <div class="dialogue">"Gloves. Stairs, window, sill, door, desk, everything. Madam, you have been in that room for a week. You have my hand in one place. One. Why do you think that is?"</div>
+                    <h3 class="part-title">Part 3</h3>
+                    <div class="dialogue">"When you opened the cupboard, what hit you?"</div>
+                    <p>And this is where a man with four convictions for burglary began to shake in a police station in Calcutta, five days after the fact, and could not stop for about two minutes, and was given water again.</p>
+                    <p>"The old man," he said.</p>
+                    <div class="dialogue">"Say it in order."</div>
+                    <div class="dialogue">"I pulled the door open — both doors, they open together, there is a loose leaf — and I had the torch in my left hand, pointing down at the lock, and something came out of the cupboard onto me."</div>
+                    <div class="dialogue">"Something?"</div>
+                    <p>"Madam, there was no time for it to be a man. It was weight. It came out straight and stiff like — " he put his hands up and made a shape, and it is the shape of a plank coming off a wall — "like that, not falling, <em>tipping</em>. I went down on my back with it on me and the torch went out of my hand and the torch went under the chair and the room was black."</p>
+                    <div class="dialogue">"Was he warm?"</div>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"How do you know?"</div>
+                    <p>"Madam," said Kiran Das, "I had his face on my neck."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>He told the rest of it in pieces over about forty minutes and it was taken down and he signed it, and the only part of it that matters to this account is the part about the knife, and I am going to set it down in his words because his words are better than mine.</p>
+                    <p>"I got my right arm under him to push him off me and my hand went onto a thing on his chest and I closed my hand on it before I knew what it was. A person does. In the dark your hand closes.</p>
+                    <p>"And I pulled.</p>
+                    <p>"I did not know what I was pulling. I thought — madam, I do not know what I thought, I thought it was a rod, I thought it was part of the cupboard, I thought he was holding something. I pulled it towards me and it came, four inches, five inches, with a sound, and then I knew what it was by the sound and I let it go and I got out from under him and I went backwards across that carpet on my hands until I hit the chair.</p>
+                    <div class="dialogue">"And then I sat there on the floor in the dark for — I do not know. Long. And then I started to understand what had been done to me."</div>
+                    <div class="dialogue">"What had been done to you?"</div>
+                    <p>"Somebody put a dead man in a cupboard for me," said Kiran Das.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <div class="dialogue">"When you came in over the sill — was it dusty?"</div>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"Think before you answer, Mr Das."</div>
+                    <p>"Madam, I do not have to think." He turned his left hand over and looked at it. "It was raining when I came up those stairs. Not raining then, it had stopped, but everything was wet, the rail, the steps, my hands. The ledge outside was wet with grit and I put my hand on it and my glove came away gritty, and I wiped it on my trouser, here — " he showed us a place on his right thigh — "because grit in the fingers is no good when you have a lock to do.</p>
+                    <div class="dialogue">"And then I came over the sill on my knee, and the sill inside was clean. Wiped. I remember it because it is a four-month window with no grille on it and the sill should have been filthy, and it was clean in the middle like a table somebody has wiped, and I thought: somebody uses this window."</div>
+                    <p>There was a silence in that room.</p>
+                    <p>"I thought a servant uses it," said Kiran Das. "To clean the glass or to put things. I did not think anything about it, madam. It was nine seconds of my life. You are asking me about nine seconds of my life from five days ago and I am telling you: the ledge outside was wet and gritty and the sill inside was wiped, and I noticed it, and I went in."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <div class="dialogue">"How many coins did you take?"</div>
+                    <div class="dialogue">"None."</div>
+                    <div class="dialogue">"Mr Das—"</div>
+                    <div class="dialogue">"Madam, you have had my clothes and my room and my picks and my bus ticket for three hours. You have my sister's house, I am sure, by now. How many coins have you found?"</div>
+                    <div class="dialogue">"None."</div>
+                    <p>"I was in that room for perhaps five minutes," said Kiran Das. "The first three of them on the floor with a dead man on top of me. I never touched the safe. I never saw the safe. I had the cupboard open for one second before it emptied itself onto me." He put both hands flat on the table. "Madam, I have done four houses and I have never once in my life carried anything that could hurt a person, and the reason is not that I am a good man. It is that if you carry a knife you get eleven years instead of three. Everybody in my line knows that. It is the first thing you learn."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Inspector Basu came out of that room at twenty past five and stood in the corridor for a while without saying anything, and then she said, to nobody in particular, "He will hang."</p>
+                    <p>"Not on that," said Ashani.</p>
+                    <p>"On all of it. Mr Ashani, listen to what I have. I have his print on the knife, which he now admits putting there. I have him in the room at the time of death, which he now admits. I have him going in with picks and a torch, which he admits. I have him hired by the son, which the son admits.</p>
+                    <div class="dialogue">"And against that I have a man saying <em>a corpse fell on me out of a cupboard</em>, which is the kind of thing that sounds true in this corridor at five o'clock and sounds like a comedy in a courtroom in 2027, and which I cannot support with one single piece of physical evidence, because the only physical evidence it would leave is the thing you have been telling me about since Monday and cannot date."</div>
+                    <p>"That is not quite true any more," said Ashani.</p>
+                    <div class="dialogue">"Which part?"</div>
+                    <p>"All of it," said Ashani. "Inspector, he has just told you that the inner sill was wiped clean when he came over it at twenty to eleven. Which means it was not wiped by him, and it was not wiped in April by a mason, and it was not wiped by a pigeon man, because he saw it on Friday night and he saw it <em>clean</em>. And we know from Alipore that the rain stopped at 9.51, and we know from your own photographs that his wet mud lies on top of that clean band."</p>
+                    <p>Basu did not say anything.</p>
+                    <p>"Somebody went out of that window and wiped the sill behind him before twenty to ten on Friday night," said Ashani. "Your burglar is your witness to it. He is the only witness there is ever going to be, and he has given it to you without being asked and without knowing what he was giving you, which is the only kind of evidence I have ever fully trusted."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>She let him into the room at six o'clock, and he asked Kiran Das three more questions.</p>
+                    <p>The first was about the lock, and it mattered more than anybody understood that evening.</p>
+                    <div class="dialogue">"Mr Das. The almirah. Was it locked?"</div>
+                    <div class="dialogue">"Locked, sir. Properly. Four levers."</div>
+                    <div class="dialogue">"You are certain."</div>
+                    <p>"Sir, I was on my knees in front of it for four minutes with the glove off." He held his bare right hand up, the way a man holds up a tool. "If it had been open I would have known in one second. I would have been very happy. I was not happy for four minutes."</p>
+                    <p>Ashani sat back, and I did not understand him until the Sunday.</p>
+                    <p>Because somebody had stood a dead man upright in a wall cupboard in the dark, held the doors shut while the catch went over — and had then taken the extra eleven seconds to turn a key in a four-lever tumbler lock that had not been used, Gopal told us afterwards, since the old man had stopped keeping anything in that almirah but the safe.</p>
+                    <p>"They locked it," Ashani said, on the Sunday morning, in a room full of police officers. "Which tells you what they were actually afraid of, and it was not the police. It was Gopal, coming back at a quarter to ten and going about that flat for two hours with a duster, opening a cupboard."</p>
+                    <p>The second question was about the dark.</p>
+                    <div class="dialogue">"When you came in over that sill at twenty to eleven, was there any light at all in that room?"</div>
+                    <div class="dialogue">"No, sir. The desk lamp was off."</div>
+                    <div class="dialogue">"How do you know it was off and not merely unlit?"</div>
+                    <p>"Because I put my hand on it," said Kiran Das. "Going round the desk in the dark you put your hand on the lamp and you find the switch with your thumb, in case somebody comes, so that you know which way is off." He shrugged. "It was already off."</p>
+                    <p>And the third is the one I have never forgotten.</p>
+                    <div class="dialogue">"Mr Das. When you were sitting on the floor in the dark after you had let go of the knife. What did you hear?"</div>
+                    <p>Kiran Das thought about it.</p>
+                    <p>"The press," he said.</p>
+                    <div class="dialogue">"The printing press on the ground floor?"</div>
+                    <div class="dialogue">"No. It had stopped. I mean I could hear that it had stopped, you understand — the house was quiet. I could hear a clock. I could hear a cycle in the lane. I could hear the man downstairs breathing in his sleep, that is how quiet."</div>
+                    <div class="dialogue">"And in the house itself? On the stairs? Above you?"</div>
+                    <p>"Nothing," said Kiran Das. "Madam, that is what I want somebody to write down, because I have been thinking about it for five days in that lodging house. There was nobody in that house to put a man in a cupboard. There was nobody <em>awake</em> in that house except the old servant downstairs. Whoever put him in there did it long before I came, and then went away and went to a party."</p>
+                    <p>He stopped, and looked at Ashani, and then at Basu.</p>
+                    <p>"I only opened the door," he said.</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-5">&larr; Chapter 5</a><a href="#top">Back to top &uarr;</a><a href="#chapter-7">Chapter 7 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-7">
+                <h2 class="chapter-title">Chapter 7: The Letter at Puri</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Harshvardhan Sen photographed things.</p>
+                    <p>It is in the nature of the hobby. A man who spends fifty years establishing where an object has been and whose hands have held it becomes, by the end, a man who photographs his own electricity bill. There were four thousand one hundred and six photographs on his telephone and I have been through a great many of them: coins, pages of catalogues, the backs of envelopes, a cheque, a doctor's prescription, the serial number of a water pump, the label of a tin of paint.</p>
+                    <p>His telephone was in the right-hand pocket of his trousers when he died and it had eleven per cent battery left on Saturday morning, and the Calcutta Police had looked at his calls and his messages on Saturday, which is the correct thing to do, and had found nothing, which is what there was.</p>
+                    <p>Nobody looked at the photographs until Friday the twenty-ninth, because there were four thousand one hundred and six of them, and because by Wednesday there had been no reason to.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Ashani asked for the gallery on Thursday night, after Kiran Das, and Basu gave it to him on Friday morning with a constable sitting beside him to make sure that nothing was altered, which was reasonable and which Ashani said he would have insisted on himself.</p>
+                    <p>It took us two hours and eleven minutes, the two of us, going backwards from the twenty-second of September.</p>
+                    <p>There are nine photographs from Puri. A plate of fish. The sea, badly. The hotel bill, which he photographed on the Monday when he checked in, because that is what he was like. A page of a Bengali newspaper, folded to an article about a numismatic society in Bhubaneswar. Four of a brass lamp in a shop, from different angles, with the shopkeeper's hand in two of them.</p>
+                    <p>And one, taken at 4.52 p.m. on Thursday the twenty-first of September, of a sheet of A4 paper lying on a hotel bedspread.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>It is typed. It is printed from a computer, in a common typeface, eleven or twelve point, eleven lines, unsigned, with no address and no date, slightly crooked on the page the way a sheet comes out of a cheap printer. Beside it on the bedspread, in the frame, is a torn courier envelope with the consignment sticker upside down.</p>
+                    <p>I am going to set the whole of it down, because the whole of it was read out in a courtroom eventually and because it is the only piece of writing that any of these people ever produced.</p>
+                    <p><em>Sir,</em></p>
+                    <p><em>You do not know me and you will not reply to this. I work for people who buy and sell what you collect, and I have been in your drawing room.</em></p>
+                    <p><em>Your 1835 mohurs are going out of the almirah in your study tomorrow night, Friday, between ten and eleven, while your house is empty. The arrangement has been made by a person who lives in your house and the hands will belong to somebody from outside it. They will not break anything. They will not need to.</em></p>
+                    <p><em>You will not believe me and I do not require you to believe me. Come up on the Thursday night train or the Friday morning train and go into your own house by the rear gate before nine o'clock on Friday evening and tell nobody at all that you are in Calcutta, and sit in your own study in the dark, and you will see them come in at the north window, which has no grille since April.</em></p>
+                    <p><em>If you telephone anybody in that house, or your daughter, or the police, you will see nothing on Friday, and the mohurs will be in Jaipur by December with a clean Hooghly provenance and a receipt, and you will spend the rest of your life being told that you mislaid them.</em></p>
+                    <p><em>I am sorry to be the one to tell you about your own family.</em></p>
+                    <p><em>A friend of the collection.</em></p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>He did everything it told him to do.</p>
+                    <p>He did not telephone his daughter, who took his blood pressure twice a week. He did not telephone Gopal, who had carried his bag to Howrah station on Monday. He did not telephone the police, at the age of seventy-three, about an anonymous letter accusing his own household of theft, because to telephone the police is to put the thing into the newspapers and into the mouths of the neighbours and into the fifty years of his reputation, and he was a difficult, cold, exact man who loved being right, and he was going to be right in person.</p>
+                    <p>He checked out of the Nilachal Lodge in Puri on Friday the twenty-second at 6.40 in the morning, two days early, paid in cash, and took the train.</p>
+                    <p>He reached Howrah at about seven in the evening, took a taxi, got out of it at the corner by the sweet shop rather than at his own door, walked sixty yards down an eleven-foot lane carrying his own suitcase at the age of seventy-three, let himself in at the rear gate of his own courtyard with his own key, and went up to his own study.</p>
+                    <p>He left the suitcase standing in the ground-floor vestibule, behind the door, where nobody coming in at the front would see it.</p>
+                    <p>And then, I think — and this is not evidence and I have never been able to prove it and Ashani has asked me twice to take it out of this account and I have refused — he went up those stairs in the dark feeling, for the first time in a long while, entirely alive.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>The Nilachal Lodge, Puri, is eleven rooms on two floors two streets back from the sea, and it is the kind of hotel that a retired surveyor of seventy-three has been going to twice a year for nineteen years because it is clean and the manager remembers his name and nobody plays music.</p>
+                    <p>Bhowmick spoke to that manager on the telephone for fifty minutes on the Friday and then sent the Puri police round with four questions in writing, which is a thing I had not seen done before and which produced more than anything else in that chapter.</p>
+                    <p>The manager's name is Mr Behera. He remembered the whole week. He remembered that Mr Sen had asked for room 7 as usual, which is at the back and away from the generator. He remembered that Mr Sen had photographed his own bill at the desk on the Monday, as he did every single time, which Mr Behera had been quietly amused by for nineteen years and which turned out to be the reason we knew what the letter said at all.</p>
+                    <p>He remembered the Thursday afternoon delivery, because the boy had brought it up and had been given two rupees.</p>
+                    <p>And he remembered the Friday morning, which nobody had asked him about for a fortnight, because a guest leaving two days early is the only thing in a hotel of that size that anybody remembers.</p>
+                    <p>Mr Sen came down at twenty past six in the morning with his bag, settled the bill in cash, and asked for the Howrah train. He did not telephone anybody from the desk telephone, which Mr Behera checked in his own register when the Puri police asked him, and he did not ask to use it.</p>
+                    <p>And he said one thing, which Mr Behera wrote out in his own hand in Odia and which was translated for the file, and which I am putting here at the end of this part because it is the last recorded sentence of Harshvardhan Sen's life:</p>
+                    <div class="dialogue">"He said: <em>I have to go back, there is something going on in my house.</em> And he said it — sir, I want to say this properly — he said it the way a man says a thing he is pleased about. He was not frightened. He was in a hurry and he was pleased."</div>
+                    <h3 class="part-title">Part 5a</h3>
+                    <p>The hotel confirmed the courier.</p>
+                    <p>A consignment from Calcutta, booked at a courier agency on Waterloo Street at 11.20 a.m. on Thursday the twenty-first, delivered at Puri at 4.35 p.m. the same day, signed for at the desk and taken up to room 7 by a boy. The hotel keeps a register of deliveries because it is the kind of hotel that keeps a register of everything, and the entry is in the register in ballpoint.</p>
+                    <p>The sender's name on the consignment note is K. Mitra, which is nobody.</p>
+                    <p>The sender's address is a building on Canning Street that contains eleven businesses and does not contain K. Mitra.</p>
+                    <p>The sender's telephone number is a prepaid number that was used for eleven days in September and never again.</p>
+                    <p>"That is a dead end and it will stay a dead end," said Basu, on Friday afternoon. "I will send a man to Waterloo Street and he will find a counter clerk who books three hundred consignments a day and a camera that keeps four days of recording. It is the twenty-ninth. Friday the twenty-first was eight days ago."</p>
+                    <p>"Yes," said Ashani.</p>
+                    <div class="dialogue">"So the letter tells me nothing."</div>
+                    <p>"The letter tells you four things," said Ashani, "and two of them are enough."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>He went to the window of that dining room and stood there with his hands in his pockets, looking down into the courtyard at a tulsi platform and a hand pump that no longer works.</p>
+                    <p>"One. Whoever wrote it knew the address of a hotel in Puri." He did not turn round. "Inspector, ask Rohan Sen where his father stayed in Puri. Ask him the name of it."</p>
+                    <p>Basu had a constable do it by telephone within the hour. Rohan Sen did not know the name of the hotel. He did not know the street. He had never been to Puri with his father in his life, and he had not spoken to his father since 2016, and his father's travel arrangements were made by his sister, who wrote them in a notebook, and by Gopal, who carried the bag.</p>
+                    <p>"Two," said Ashani. "Whoever wrote it knew that the grille came off the north window in April."</p>
+                    <div class="dialogue">"Which is everybody in this house."</div>
+                    <div class="dialogue">"Which is everybody in this house, and nobody outside it. Three: whoever wrote it knew that Harshvardhan Sen would be in a position to see something on Friday night between ten and eleven, which means they knew the house would be empty, which means they knew that the daughter and her husband would be at the club and that Gopal would be out."</div>
+                    <div class="dialogue">"Rohan knew the club."</div>
+                    <p>"Rohan knew the club because he was told about the club." Ashani turned round. "And four."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Dr Arindam Bose came back on Saturday morning at nine o'clock and he was very angry, because somebody had told a newspaper on Friday evening that the police had questioned a rival collector, and he had spent the night on the telephone to Delhi.</p>
+                    <p>Inspector Basu put the photograph of the letter in front of him and watched his face, which is a technique and which she used on four people that week.</p>
+                    <p>He read it twice. He read it the second time with his finger moving along the lines like a man reading a contract.</p>
+                    <p>Then he said: "Where is the original?"</p>
+                    <div class="dialogue">"We do not have the original."</div>
+                    <p>"Then I will tell you three things about it and you will do with them what you like." Dr Bose put the telephone down on the table and took his spectacles off. "First: I did not write this, and the reason is not that I am a good man, it is that I have never owned a printer in my life. I write with a fountain pen. Every letter I have written to Harsha in fifty years, every catalogue card, every note, is in my hand. There are four hundred of them in this house. Compare them."</p>
+                    <div class="dialogue">"Second?"</div>
+                    <p>"Second: whoever wrote this is not in the trade." He tapped the screen. "<em>People who buy and sell what you collect.</em> No dealer writes that. <em>The hands will belong to somebody from outside it</em> — that is not how we speak. This is written by somebody imitating a dealer, and imitating one rather well, and from close quarters."</p>
+                    <div class="dialogue">"And third?"</div>
+                    <p>Dr Bose put his spectacles back on and looked at the photograph for a while longer, and then he said the thing that finished this case, and he said it in a tone of complete puzzlement, as a man noticing an error in somebody else's arithmetic.</p>
+                    <div class="dialogue">"Third, Inspector, is that nobody in India could have written that last sentence except four people, and two of them are dead."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>"The Hooghly provenance," he said.</p>
+                    <p>"Explain it to me as though I were a policeman," said Basu, "which I am."</p>
+                    <div class="dialogue">"There is a line of ownership claimed for the two 1835 mohurs that passes through a collection broken up in Chinsurah in 1931. Harsha believed it. I do not. It has never been published, Inspector, not by him, not by me, not by anybody, because there is no document and the whole thing turns on a dealer's memory of a conversation in 1952. It is not in his monographs. It is not in my catalogue. It exists in the heads of four people, and two of them — old Sanyal in Bhowanipore, and Harsha himself — are dead this year."</div>
+                    <div class="dialogue">"And the other two?"</div>
+                    <p>"Myself," said Dr Bose, "and a young man in Bhubaneswar who has never been to Calcutta."</p>
+                    <div class="dialogue">"Then how is it in that letter?"</div>
+                    <p>"That," said Dr Bose, "is what I have been sitting here trying to understand. And then I did understand it, and I am ashamed of how long it took me." He looked up. "Because I said it out loud. Once. In this house. In the drawing room on the Saturday before he went to Puri, at the top of my voice, calling him a stubborn old fool about a Hooghly provenance that does not exist."</p>
+                    <div class="dialogue">"Who was in the room?"</div>
+                    <p>"Harsha. Myself." He counted on his fingers, slowly, the way old men do. "His daughter, who brought the tea in and stayed because she thought we were going to have a heart attack between us. The son-in-law, who was sitting by the window the whole time reading something on his telephone and never said one word. And Gopal, coming in and out."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Inspector Basu went out of that room and down the stairs into the courtyard and stood by the hand pump for about six minutes. Through the window I watched her send two constables away on bicycles and make three telephone calls.</p>
+                    <p>Then she came back up.</p>
+                    <div class="dialogue">"Mr Ashani. On Monday morning you asked me a question on that landing and I did not understand why you were asking it, and I have been carrying it about for five days. You asked who in this house found out that the old man had come home early."</div>
+                    <div class="dialogue">"Yes."</div>
+                    <p>"Nobody found out," said Meghna Basu. "That is the answer, is it not. He came home in secret and in the dark and by the back gate, and he told nobody, and nobody in that house found out — because somebody in that house had <em>arranged</em> for him to come."</p>
+                    <p>"Yes," said Ashani.</p>
+                    <p>"That letter was not written to tell him about a theft. It was written to put a seventy-three-year-old man in a particular room at a particular hour on a particular evening, alone, in the dark, with nobody in the house, having told nobody where he was." She sat down. "It is not a warning, it is a summons."</p>
+                    <p>"It is an appointment," said Ashani.</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-6">&larr; Chapter 6</a><a href="#top">Back to top &uarr;</a><a href="#chapter-8">Chapter 8 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-8">
+                <h2 class="chapter-title">Chapter 8: The Second Clock</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Dr Nandy was the police surgeon and he was fifty-five and he had done nine hundred post-mortems and he did not like us.</p>
+                    <p>I want to be fair to him too, because he is the man who is supposed to come out of this chapter looking like a fool and he does not deserve it. On Saturday the twenty-third of September he was handed a body that had been found in a sealed room at a quarter past eleven the previous night with a knife in its chest and a chalk outline round it and a time of death already written on the file by eleven policemen, and he was asked one question, which was: what killed him?</p>
+                    <p>He answered that question correctly and in detail. A single penetrating wound of the chest, five and a half inches deep, entering between the fourth and fifth ribs on the left, dividing the pericardium and the wall of the left ventricle. Death in minutes. No defensive injuries of any kind on either hand, which he noted, and which is in his report, and which nobody read.</p>
+                    <p>"I was not asked when," he said, on Saturday the thirtieth, in a room at the Medical College with four of us and a steel table in it. "I was told when. There is a difference and it is not my difference, it is yours."</p>
+                    <p>"Dr Nandy," said Ashani, "I am not here to ask you to change your report. I am here to ask you to read it to me."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>It took forty minutes and I took eleven pages of notes and I am going to put down the four things that mattered, in the order he read them out, which was not the order of their importance.</p>
+                    <p>The first was the lividity.</p>
+                    <p>When a man dies, the blood in him stops being driven and begins to obey the floor. It settles into whatever is lowest, and it stains the tissue there, and after a number of hours that stain becomes fixed and will not move again however you turn him. This is the oldest clock in the trade and it does not care what is in a file.</p>
+                    <p>Harshvardhan Sen was found lying flat on his back on a carpet.</p>
+                    <p>And the staining in him — and it is in Dr Nandy's own handwriting on the twenty-third of September, with a diagram — was in his calves, the backs of his thighs, his buttocks and his feet. Fixed. With pale blanched patches across the buttocks and the back of each heel where something had been pressing.</p>
+                    <p>"That is a man who has been upright," said Ashani.</p>
+                    <p>"That is a man who has been upright, or sitting, for long enough for it to fix," said Dr Nandy. "Which is not ten minutes."</p>
+                    <div class="dialogue">"And on his back? On the shoulder blades?"</div>
+                    <p>"Nothing. No staining of consequence on the upper back at all." He turned the page round. "Which is why I wrote, on the twenty-third, in my own report, the sentence that your Inspector has been quoting at me on the telephone for two days: <em>appearances suggest the position of the body was altered after death.</em> I wrote it. It is the fourth line of page three. Nobody asked me about it for seven days because everybody had already decided that he had been shifted a foot or two by a burglar."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The second thing was the mark.</p>
+                    <p>Across both shoulder blades, horizontally, about four inches above the lower angle of the scapulae, there was a band of pressure pallor with faint bruising at its edges, three-quarters of an inch wide, perfectly straight, running from one side to the other.</p>
+                    <p>Dr Nandy had photographed it and measured it and written <em>? furniture</em> beside it, and had thought no more about it, because a man who has fallen in a study might have fallen against anything.</p>
+                    <p>Ashani looked at that photograph for a long time, and then he took out the measuring tape and his notebook and turned to a page he had written on the first morning, on Monday the twenty-fifth, when he had been crouching in a doorway annoying a police inspector.</p>
+                    <p>Teak almirah, north-west corner. Internal depth 26 inches. Internal width 31 inches. Two doors. Lower compartment, floor to 58 inches, empty but for the safe on its plinth. Fixed shelf at 58 inches.</p>
+                    <p>"Fifty-eight inches," said Ashani. "Inspector, how tall was he?"</p>
+                    <p>"Five feet six," said Basu. She had the file open before he had finished the question. "Sixty-six inches."</p>
+                    <div class="dialogue">"And the mark on his shoulder blades is how far from the top of his head?"</div>
+                    <p>Dr Nandy did the arithmetic himself, out loud, with a pencil, and then stopped halfway through it.</p>
+                    <p>"Eight inches," he said.</p>
+                    <p>Fifty-eight.</p>
+                    <p>They tested it on the Saturday afternoon, in that study, with a constable on the landing and the door open, and the way they tested it was that Kriti stood in the teak almirah.</p>
+                    <p>She is five feet five, which is thirteen inches shorter than nothing and eleven inches of difference from a dead man, so Ashani stood her on a folded blanket and a block of wood until the top of her head was at sixty-six inches off the floor of that cupboard, and then he put the cloth tape across her back.</p>
+                    <p>The fixed shelf took her across the shoulder blades, three-quarters of an inch wide, four inches above the lower angle of the scapulae.</p>
+                    <p>"Say it for the record," said Basu.</p>
+                    <p>"If you put a body of five feet six into that cupboard upright, with its heels against the plinth of that safe, the shelf at fifty-eight inches crosses the shoulder blades at exactly the height of the mark in Dr Nandy's photograph," said Ashani. "And there is nothing else in that cupboard at that height, and nothing else in that room at that height, and no piece of furniture in that flat with a straight horizontal edge three-quarters of an inch wide."</p>
+                    <p>Kriti got down off the blanket and stood in the middle of the carpet brushing dust off the back of her kurta, and said the thing that made Dr Nandy put his pencil down.</p>
+                    <p>"And I could not have got out of it," she said. "That is the other half of it and nobody has said it. The doors shut on me and I had my shoulders against that shelf and my heels against the safe and I am alive and I had both my hands, and it took me three goes to get the catch to let me out, and I knew where the catch was. A dead man in there is not standing. He is wedged. Somebody worked out that a body in that cupboard would stay upright for two hours and come forward the instant the doors opened, and the only way to work that out is to have put something in it first."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>The third thing was the blood under the cupboard floor, which Dr Nandy's laboratory had had since Tuesday and had reported on on Thursday to an officer who had filed it.</p>
+                    <p>It had clotted where it lay. It had separated — serum at the margins, the way blood does when it has been left — and the quantity of it, measured against the quantity on the carpet, was in the proportion of about four to one.</p>
+                    <p>"Four times as much blood under the floor of that cupboard as on the carpet he was found on," said Ashani.</p>
+                    <div class="dialogue">"Yes."</div>
+                    <div class="dialogue">"And a man with a blade in his heart does not bleed in two places two feet apart unless he is in both of them."</div>
+                    <div class="dialogue">"No."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>And the fourth thing was the cloth.</p>
+                    <p>This is the part that Kriti had worked out on Wednesday night with a pencil and a diagram and had refused to say out loud until a doctor said it, because, she said, she was a mathematician and not a pathologist and she had read exactly one book about this and knew it.</p>
+                    <p>When a blade goes into a man through a shirt and a cotton vest, it carries the cloth inwards. The torn edges of the cloth go in with it — the threads at the margins of the hole are pushed into the wound track, which is why a pathologist can tell you, from the fibres in a wound, which way the thing was travelling.</p>
+                    <p>The fibres at the margin of that wound were everted. Turned outwards. Dragged back out of the wound track, away from the body, in a fan.</p>
+                    <p>Both. Dr Nandy had written both observations on the twenty-third, two paragraphs apart, because they were both true: the deep track showed the clean inward thrust of a blade that had gone in once, hard and well placed, and the superficial margins showed cloth and lining pulled outwards along the blade afterwards, which is the signature of a blade being drawn back out of a stiffened body by somebody who does not know what he is doing.</p>
+                    <p>"Two events," said Dr Nandy. He said it slowly, because he was a careful man being made to see something in his own handwriting. "A thrust, and then — later, after rigor had begun in the chest wall, which is three hours, four hours — a partial withdrawal."</p>
+                    <p>He sat down.</p>
+                    <p>"I have had that report in my drawer for a week," he said. "It says a man was put somewhere upright and left there, and then laid flat, and then had the knife half pulled out of him afterwards. It says all of that. It has said all of that since the twenty-third of September. And I signed it and sent it upstairs and nobody has asked me one question about it until Thursday night."</p>
+                    <p>"Doctor," said Ashani, "what is your time of death?"</p>
+                    <p>"If I may now use my own report instead of your Inspector's file," said Dr Nandy, "and taking the rigor and the body temperature as I recorded them at twenty past one in the morning, and the gastric contents, and the lividity being fixed —"</p>
+                    <p>He wrote it on a pad and turned it round.</p>
+                    <p><em>Between 8 and 9.30 p.m., 22.09. Probably the earlier half.</em></p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Nobody said anything for about ten seconds, and then Inspector Meghna Basu did a thing I have never seen a police officer do before or since.</p>
+                    <p>She took out her notebook, tore out four pages, folded them twice, and put them in her pocket. Then she opened the notebook at a clean page and wrote a date on it and said:</p>
+                    <div class="dialogue">"Right. The case is eight days old and three hours old. Tell me what I have."</div>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Ashani did it in six minutes with a pencil on the back of a Medical College form.</p>
+                    <p>"At about half past eight on Friday evening, in that study, Harshvardhan Sen was stabbed once, cleanly, through a shirt and a vest, by somebody standing in front of him whom he was not defending himself against. He had no injuries on his hands, Inspector. None. He was seventy-three and he had just come up two flights of stairs to catch a thief and he did not get a hand up.</p>
+                    <p>"The blade was left in him, which held the bleeding down to a trickle.</p>
+                    <p>"He was then put into the teak almirah, upright, with his shoulder blades against the fixed shelf at fifty-eight inches and his heels against the plinth of the safe, and the doors were shut on him, and he stood there dead in the dark for about two hours while the blood that did come out of him ran down inside his clothes and off him into the gap at the back of the cupboard floor and clotted there, and while the lividity in him settled into his calves and his buttocks and fixed.</p>
+                    <p>"At 10.40 Kiran Das came in at the north window, over a sill that somebody had wiped. At 10.46 he took off one glove and opened the cupboard. At 10.47 a stiffened body tipped out of it onto him — which is Gopal's thud, and which is the only loud noise anybody in this case ever made — and in the dark his bare right hand closed on the handle standing out of the chest and pulled it four inches, and dragged the cloth out of the wound with it, and put the only fingerprint in this case onto the only weapon.</p>
+                    <div class="dialogue">"At about ten to eleven he went out of the window and pulled it shut and the hook dropped, exactly as it drops four times out of five, and he left his wet bootprints on a sill that was already clean and a smear of the old man's blood on a stone ledge that somebody had wiped before the rain."</div>
+                    <p>He put the pencil down.</p>
+                    <div class="dialogue">"The bolt on that door was shot by the person who left at nine o'clock, Inspector, out of the window, having wiped behind himself. Everything after that is a man opening a cupboard."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>"And the alibi," said Basu.</p>
+                    <p>She said it the way you say a thing you have already stopped believing in but have to hear out loud.</p>
+                    <div class="dialogue">"Meera Sen-Kapoor and Devraj Kapoor were seen leaving this house by car at a quarter past nine. They were at the Calcutta Club by half past. There are eleven witnesses, two of whom are a High Court judge and a man who runs a shipping line, and there is a cloakroom receipt and a bar bill and a photograph on somebody's telephone timed at 10.26. They were in the middle of a dinner for thirty people at 10.47 p.m. and they did not leave it until Gopal telephoned at five past eleven."</div>
+                    <p>"Yes," said Ashani.</p>
+                    <div class="dialogue">"All of which is now completely true and completely irrelevant."</div>
+                    <p>"All of which was always completely true," said Ashani. "Inspector, that is what has been done to you, and it has been done to you very well. Nobody in this case has told you a single lie about half past ten. Everything anybody has said about half past ten is perfectly accurate and can be proved by a judge and a shipping line, and all of it is about an hour in which nothing whatever happened except a burglar opening a cupboard."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>"Then where were they at half past eight?" said Basu.</p>
+                    <p>And then she answered her own question, because she had the statements in the folder on her knee, taken on the twenty-third and the twenty-fifth, and she read out the line that both of them had given, independently, within four hours of the body being found.</p>
+                    <p><em>We were upstairs getting ready from about eight o'clock. We came down at about nine and left at a quarter past.</em></p>
+                    <p>"That is it," she said. "That is all either of them has ever said about that hour, and nobody has ever asked them for more, because nobody needed an account of half past eight from anybody."</p>
+                    <p>"And Gopal?" said Ashani.</p>
+                    <p>Basu turned a page.</p>
+                    <div class="dialogue">"Gopal Haldar left this house at about half past seven on Friday evening to go to Rajabazar for blood-pressure medicine and a tailor's parcel, and came back at a quarter to ten."</div>
+                    <p>She looked up.</p>
+                    <p>"He was sent," she said.</p>
+                    <p>"He was sent at a quarter past seven, for a blouse piece for the puja," said Ashani, "by the only person in that house who has ever sent him anywhere in twenty-five years. It is on page four of his first statement, Inspector. It has been in your file since the twenty-third of September. It is the reason that house was empty, and we have all of us read it eleven times and heard nothing, because it is the most ordinary sentence in the world."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-7">&larr; Chapter 7</a><a href="#top">Back to top &uarr;</a><a href="#chapter-9">Chapter 9 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-9">
+                <h2 class="chapter-title">Chapter 9: The Nail</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>On Sunday the first of October, Inspector Basu put four people round the mahogany table with the water stain on it and shut the door, and we spent nine hours there, and at the end of it we had a case and no evidence, which is the most dangerous thing a police officer can have.</p>
+                    <p>"Say the whole of it," she said. "Start from why. I have had eight days of how."</p>
+                    <p>"Then I must begin with Mr Talukdar," said Ashani, "and a thing I overheard through this floor on Tuesday evening, which Ritwik wrote down and I did not understand."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The will left the estate — this house, or a third of it, and the collection, and about eleven lakhs in deposits — to Meera and Rohan equally. No discretion, nothing clever, as the old lawyer had said on the stairs.</p>
+                    <p>So the arithmetic of murder in that house, as every police officer in Calcutta had been doing it for a week, was this: kill the old man and you get a half share that you were going to get anyway in a few years, and you take a risk of hanging for it. Which is why nobody had taken Meera Sen-Kapoor seriously for one minute. She had nothing to gain that waiting would not give her.</p>
+                    <p>"Unless," said Ashani, "the other half can be made to disappear."</p>
+                    <p>Mr Talukdar came at eleven and he was shown a chair and he answered the question in three sentences, and then expanded on it for twenty minutes because he was a lawyer and could not help himself.</p>
+                    <p>A man who is convicted of murdering the person from whom he would inherit does not inherit. It is older than any statute; it is in the law of this country and of most others; you cannot profit from your own felony. It extends — and here Mr Talukdar became precise and happy — to a conviction for conspiracy, where the court finds that the beneficiary's unlawful act was the cause of the death.</p>
+                    <div class="dialogue">"And a man convicted of hiring a burglar in the course of which his father is killed?"</div>
+                    <p>"Would be in very grave danger of forfeiting," said Mr Talukdar. "Grave danger. It would be litigated. I would litigate it myself, against him, for a week, and I would expect to win."</p>
+                    <p>"How often do you put that clause in?" said Ashani.</p>
+                    <p>"In thirty-one years? One will in twenty." Mr Talukdar took his spectacles off and polished them on his dhoti, which he did every time he was about to say something he had thought about for a long while. "And always for the same reason, and never the one people imagine. Nobody asks me for it because he is afraid of being murdered. They ask for it because they have two children who do not speak to each other and they want to put something on the table that says: whatever you do to each other after I am gone, do not do it over my money.</p>
+                    <div class="dialogue">"It is meant to be a fence, Mr Ashani. I have had that clause in wills for thirty-one years and this is the first time in my life that anybody has read one of mine and seen a door."</div>
+                    <p>He put his spectacles back on.</p>
+                    <p>"And I read it aloud to both of them. In my own office, in English and then in Hindi for the son-in-law, with the three of them sitting in front of me, because old Mr Sen insisted that they should hear it from me and not from each other." He looked at the table. "I have been practising since 1991 and I have never once been frightened of a piece of my own drafting before."</p>
+                    <div class="dialogue">"And the share would go where?"</div>
+                    <p>"To the other child," said Mr Talukdar. "There is nobody else. There is a brother in Burdwan who owns a third of the house and is not in the will."</p>
+                    <p>Basu put her pen down.</p>
+                    <p>"She does not need him dead," she said. "She needs him dead <em>and her brother convicted</em>."</p>
+                    <p>"She needs her brother convicted," said Ashani. "The father's death is the instrument. That is the shape of this whole thing, Inspector, and it is why it has been so difficult to see — because we have all been looking for somebody who wanted an old man dead, and the person we are looking for wanted a <em>conviction</em>, and the old man was the raw material."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"Then take it in order," said Basu, "and tell me what she did."</p>
+                    <p>Ashani took it in order. It took him forty minutes and I have the whole of it, and I am going to compress it, because by this point in this account the reader knows most of it and has known it for two chapters.</p>
+                    <p>In the third week of August, over fish, in front of four people, Meera Sen-Kapoor mentioned to her estranged brother that their father now kept the collection in the almirah in the study. In the first week of September she told him on the telephone that their father was going to Puri on the eighteenth. A week later she told him, on the telephone, with regret, that their father intended to sell the collection quietly and that Rohan would see nothing of it, and that she could not say more on the telephone, and that he should look after his own interests. And a few days after that, in the ordinary way, she told him that she and Devraj were going to the club on Friday the twenty-second.</p>
+                    <p>She never wrote one word of it down. She never sent a message. Everything she ever did to her brother she did with her voice, into a telephone, from a house with no extension and no answering machine, four times a year.</p>
+                    <p>And Rohan Sen — in debt, bitter, forty-eight hours from a lender's deadline — did precisely what he was built to do, which was to hire a man who opens things.</p>
+                    <p>"She did not have to persuade him to steal," said Ashani. "She only had to make sure that when he decided to steal, he did it on Friday the twenty-second between ten and eleven at night."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <div class="dialogue">"And the letter."</div>
+                    <p>"The letter is the only piece of this she had to write, and it is the only mistake in the whole design." Ashani had the photograph of it open on the laptop. "Inspector, the letter has to do three things. It has to get the old man home a day early. It has to get him home in secret — nobody told, nobody telephoned, no son, no daughter, no servant, no police — which is the whole purpose of it, because a man who telephones anybody at all cannot be killed at half past eight in an empty house. And it has to get him into that study, in the dark, before nine o'clock.</p>
+                    <div class="dialogue">"To write that letter you must know: the hotel in Puri; the grille off the north window since April; that the house would be empty on Friday evening; and the Hooghly provenance, which has never been published anywhere and was said aloud once, in the drawing room of this house, on the sixteenth of September, in front of five people."</div>
+                    <div class="dialogue">"Four of whom are the family and the servant."</div>
+                    <div class="dialogue">"Four of whom are the family and the servant, and one of whom is Dr Bose, who writes with a fountain pen and whose handwriting is in four hundred documents in this building."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>"And the hour itself," said Basu. "Half past eight. Walk me through the room."</p>
+                    <p>"Two people," said Ashani. "It cannot be one."</p>
+                    <div class="dialogue">"Why?"</div>
+                    <p>"Because of the cupboard." He drew it on the back of an envelope: a rectangle, twenty-six inches deep, and a figure, sixty-six inches. "Inspector, a dead man of sixty-six inches does not go into a cupboard twenty-six inches deep standing up. He has to be lifted under the arms and walked backwards and held while somebody shuts the doors on him, and the doors have to be <em>held</em> shut while the catch goes over, because he will come forward the moment you let go. That is the whole point of the design — he came forward the moment Kiran Das let go eight days later.</p>
+                    <p>"One person cannot do it. Two people can do it in about ninety seconds, and one of them has to be strong enough to take the weight.</p>
+                    <p>"And there is a second reason, which is the one I mind about." He put the pencil down. "There are no defensive injuries. None. Not a mark on either hand of a seventy-three-year-old man who had come four hundred miles to catch a thief in his own study, who was sitting in the dark waiting for somebody to come in at that window — and who, when the main door opened behind him instead, did not put a hand up.</p>
+                    <div class="dialogue">"He did not put a hand up because the people who came through that door were his daughter and his son-in-law, and he was in the middle of telling them what he had found out."</div>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"Then give me which of them held the knife," said Basu.</p>
+                    <p>"I cannot," said Ashani. "And I am going to say that now rather than in a courtroom. The thrust is single, clean, well placed, upward through the fourth interspace, which is a thing anybody can do once to a man who is not expecting it, and which is easier for somebody taller, and he was the same height as his daughter and seven inches shorter than his son-in-law. The lifting is Devraj Kapoor's — nobody else in this house could have done it, Meera Sen-Kapoor weighs about eight stone.</p>
+                    <div class="dialogue">"The bolt and the window are also his. Somebody went out of that casement at about five to nine, wiped the sill behind him and the ledge in front of him, and dropped two flights of iron stairs into this courtyard in dark clothes. That is a man of forty-six, not a woman of forty-one in a sari who was going to a club dinner in half an hour. And it is why the bolt was shot at all, Inspector, which is a question nobody has asked for nine days: why bolt a door that you want a burglar to walk into?"</div>
+                    <div class="dialogue">"Why?"</div>
+                    <p>"Because he was not bolting it against the burglar," said Ashani. "He was bolting it against Gopal. Gopal comes back at a quarter to ten and goes about the house. If that study door is merely shut, an old servant with twenty-five years in the house may open it, put his head in, switch on a light. If it is bolted from inside, he does not — he assumes the room is empty and locked, because that is what a bolted door on an empty flat means. They needed two hours of nobody opening that door, and a bolt was the only thing that would buy it."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"Then I have a complete account," said Basu, "and an Inspector of Police with nine days of newspapers and nothing in her hands except a measuring tape and a dust mark. Mr Ashani, I cannot arrest two people for murder on a cupboard shelf."</p>
+                    <p>"No," said Ashani.</p>
+                    <div class="dialogue">"Then what do we do?"</div>
+                    <p>And it was Kriti who answered, which is the reason this chapter is called what it is called.</p>
+                    <p>"Ask Gopal," she said, "what was in the wrong place."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>They brought him up to the dining room at four o'clock and he stood in the doorway, and Basu made him sit down, and Kriti asked him.</p>
+                    <div class="dialogue">"Gopal. On Saturday morning, when you came into your kitchen. You told me about the cloth. Was anything else in the wrong place?"</div>
+                    <p>And Gopal Haldar, who had been interviewed nine times in nine days by eleven policemen about doors and windows and bolts and times, and had never once been asked about his own kitchen, began to list things.</p>
+                    <p>The floor-cloth, which lives on a nail on the inside of the kitchen door frame at shoulder height, was on the waste pipe under the sink, and was damp, and had been wrung out by somebody who wrings a cloth with two hands twisted the wrong way.</p>
+                    <p>The strainer out of the sink was in the sink instead of on the shelf.</p>
+                    <p>The small brass bucket that he uses for the tulsi platform was in the courtyard and not by the pump.</p>
+                    <p>A bar of Lifebuoy soap from the store, unopened on Thursday, had been opened and used and was wet.</p>
+                    <p>And the kitchen's hand-towel had gone, and had never come back, and he had looked for it for three days and had mentioned it to nobody because who mentions a towel in a house where the master has been murdered.</p>
+                    <p>"Didi," he said to Kriti, with the terrible mildness of a man who has finally been asked the right question, "somebody washed in my kitchen on Friday night."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>The Forensic Science Laboratory at Belgachhia had the floor-cloth and the sink trap on Monday morning at nine o'clock, and they had it as a priority because Inspector Basu had spent Sunday night obtaining, in writing, from her Deputy Commissioner, the permission to call it one.</p>
+                    <p>A floor-cloth washed in a sink does not become clean. A sink trap is a U-shaped pipe with four inches of standing water in it which is, as Ashani said that evening, the most faithful witness in any house in India, because nobody in the history of the world has ever cleaned one in order to conceal a crime.</p>
+                    <p>They found blood in the trap of the ground-floor kitchen sink at Sen Bari, nine days after the twenty-second of September, in quantity sufficient for grouping and for extraction.</p>
+                    <p>It was Harshvardhan Sen's.</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>And on Monday afternoon, while that was coming in, I was going through my own folder for the fourth time, because Ashani had told me on Sunday night to read my own notebook as though somebody else had written it.</p>
+                    <p>The mason's bill is on page nine of my folder. Devraj Kapoor gave it to us on Tuesday the twenty-sixth of September, unasked, helpfully, with the grille removal itemised, to assist the police.</p>
+                    <p>It is a printout. It is slightly crooked on the page, and there is a pale line down the left-hand third of it, about an inch and a half in from the edge, running the full height of the sheet. It is there on all four of the documents he printed for us that week.</p>
+                    <p>And it is there, in exactly the same place, an inch and a half in from the left edge and the full height of the page, in a photograph taken at 4.52 in the afternoon of Thursday the twenty-first of September, of a sheet of paper lying on a bedspread in a hotel in Puri.</p>
+                    <p>I sat and looked at those two pages side by side on that mahogany table for about a minute, and then I said Ashani's name in a voice that brought Kriti in from the landing.</p>
+                    <h3 class="part-title">Part 11</h3>
+                    <p>The little inkjet printer from the first-floor bedroom went to Belgachhia on Monday evening in a carton with two constables sitting beside it.</p>
+                    <p>It had a defect in the drum, which is a common and boring defect that develops in cheap machines after four or five years, and which lays a pale line down every single sheet that passes through it, at a fixed distance from the edge, as reliably as a signature.</p>
+                    <p>"Inspector," said Ashani, "the letter that brought Harshvardhan Sen home from Puri to be killed was printed on a machine in his daughter's bedroom. And a copy of the machine's signature has been in Ritwik's folder since the second day of this investigation, because her husband went and fetched it for us himself, to be helpful."</p>
+                    <p>Meghna Basu sat with her hands flat on the table for a long moment.</p>
+                    <p>"Tomorrow morning," she said. "All of them. In the drawing room of that house, where Dr Bose shouted about the Hooghly provenance. I want them in the room where the letter was written."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-8">&larr; Chapter 8</a><a href="#top">Back to top &uarr;</a><a href="#chapter-10">Chapter 10 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-10">
+                <h2 class="chapter-title">Chapter 10: The Second Letter</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>They were all in the first-floor drawing room at ten o'clock on Tuesday the third of October: the room with the cane chairs and the piano nobody played and the photograph of the grandfather with the moustache, where a numismatist had shouted about a provenance seventeen days earlier and had handed two people the only four lines they would ever need.</p>
+                    <p>Meera Sen-Kapoor in the chair by the courtyard window. Devraj Kapoor beside her, with his hands on his knees. Rohan Sen on a stool by the door, in the clothes he had been wearing for a week, having been brought from the lock-up and having not yet been told why. Gopal Haldar standing, because he would not sit in that room. Dr Arindam Bose, who had asked to be present and whom Basu had allowed, in the corner with his bag. Mr Talukdar with a file on his knees. Four police officers. Inspector Basu by the door with her back to the wall.</p>
+                    <p>And Ashani in the middle of the carpet with my notebook, which he had borrowed, and which he did not open once.</p>
+                    <p>Midnight sat on the piano.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>"I am going to tell you about three schemes," said Ashani, "and only one of them was a murder.</p>
+                    <p>"The first was a burglary, and it was arranged by Mr Rohan Sen, and the Calcutta Police found the whole of it in four days, because it was not hidden at all. He hired a man named Kiran Das to take the coins out of his father's study on Friday the twenty-second between ten and eleven at night, because he had been told, in a series of telephone calls, that the house would be empty at exactly that hour.</p>
+                    <p>"The second was a theft that never happened, because the man who came to do it opened a cupboard instead, and has spent nine days being described in the newspapers as a murderer.</p>
+                    <div class="dialogue">"And the third was a scheme to obtain the whole of this estate instead of half of it, which required two things. It required Harshvardhan Sen to be dead. And it required Rohan Sen to be convicted of causing it — because a son who is convicted of an unlawful act that kills his father forfeits his share, and Mr Talukdar will tell you that he would litigate that himself and expect to win, and he told us so on Sunday."</div>
+                    <p>Rohan Sen said: "What?"</p>
+                    <p>Nobody answered him.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"Mr Kapoor," said Ashani, "I am going to put the hour in front of you, and then I am going to stop, because the rest of it is the Inspector's.</p>
+                    <p>"At about a quarter past seven on Friday evening, Gopal was sent to Rajabazar for a blood-pressure medicine and a blouse piece for the puja. He came back at a quarter to ten. The printing press below us stops at eight. Between those two times this house was empty of everybody except the two of you.</p>
+                    <p>"At about a quarter past eight your father-in-law came in at the rear gate carrying his own suitcase, having come back from Puri a day early because of an anonymous letter that told him his collection was going out of that window on Friday night, and told him to tell nobody. He left his case in the vestibule and went up to his study in the dark and sat down to wait, exactly as the letter had instructed him.</p>
+                    <p>"At about half past eight the door of that study opened behind him, and it was not a burglar at a window, it was the two of you, and he stood up and began to tell you what he had learned. He was stabbed once, cleanly, through a shirt and a vest, by somebody he was not defending himself against — there is not a mark on either of that old man's hands — and the blade was left in him, because a blade left in a man does not let him bleed.</p>
+                    <p>"Then the two of you lifted him into the teak almirah and stood him up in it with his shoulder blades against the fixed shelf at fifty-eight inches and his heels against the plinth of the safe, and shut the doors on him and held them while the catch went over.</p>
+                    <p>"Then you went down to the kitchen and washed, with a new bar of Lifebuoy from the store. You wiped the floor of the study with Gopal's floor-cloth, and you rinsed the cloth in Gopal's sink, and you hung it on the waste pipe because you did not know that it lives on a nail on the inside of the door frame at shoulder height and has lived there for twenty-five years. You took the hand-towel away with you.</p>
+                    <p>"Your wife went out of the study by the main door. You shot the interior bolt — not against the burglar; against Gopal, who was coming back at a quarter to ten and must not open that door for two hours — and you went out of the north casement onto the service stairs, and you wiped the inner sill behind you and the outer ledge in front of you, and you dropped two flights of iron steps into this courtyard in the dry, because it did not rain until twenty to ten.</p>
+                    <div class="dialogue">"At a quarter past nine you both left this house by car in evening clothes, and at half past nine you were at the Calcutta Club in front of thirty people, and from that moment until five past eleven you have the best alibi I have ever examined, and every single word of it is true, and it is an alibi for an hour in which nothing happened at all except a frightened burglar opening a cupboard door and a dead man falling out onto him."</div>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Devraj Kapoor did not break at the shelf.</p>
+                    <p>He broke at the sink, and I have thought for a long time about why, and I think it is because the shelf was arithmetic and the sink was his own hands.</p>
+                    <p>Inspector Basu read out two lines from a laboratory report at Belgachhia: the trap of the ground-floor kitchen sink; blood; grouping; the deceased.</p>
+                    <p>And Devraj Kapoor, who had fetched a torch with fresh batteries for the constable on the landing, looked at the carpet and said: "I told her the sink."</p>
+                    <p>"Devraj," said Meera.</p>
+                    <p>"I told her," he said. "I said there is a pipe. I said it in the car on the way to the club, I said, there is a pipe under that sink, and she said—"</p>
+                    <div class="dialogue">"Devraj."</div>
+                    <div class="dialogue">"—she said nobody in the world takes a sink apart."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>She did not break at all. I want that on the record, because for eleven days I had been getting her wrong in the way I had been meant to, and in the next four minutes I got her right.</p>
+                    <p>Meera Sen-Kapoor sat in that cane chair with her hands in her lap and said, in a perfectly level voice, that her husband was unwell, that he had been unwell since the death, that he had been on medication for depression for two years, which was true and which her doctor confirmed, and that she wished to telephone Mr Talukdar's son, who practised on the criminal side.</p>
+                    <p>She said she had sent Gopal for her medicine because she needed her medicine.</p>
+                    <p>She said she had been dressing.</p>
+                    <p>She said she had never written a letter to anybody in Puri in her life, and that the printer in her bedroom had been used by four people and stood on a table in a room that had no lock, and that it had printed, in the last week alone, documents for the police at the request of the police.</p>
+                    <p>That last one was a good answer. It was such a good answer that I saw Basu look at Ashani, because in a courtroom in four years' time it is quite possibly good enough.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>The almirah in that bedroom was opened at twenty past eleven in front of two witnesses and Mr Talukdar, who insisted on standing beside it with his hands behind his back and objecting on the record, which is exactly what he should have done.</p>
+                    <p>In the second drawer down, under a tin of hairpins and two cheque books, in a plain brown envelope that had not been sealed, there was a sheet of A4 paper.</p>
+                    <p>It is typed. It is printed from a computer, in a common typeface, eleven lines, unsigned, with no address and no date, slightly crooked on the page, with a pale line down the left-hand third of it an inch and a half in from the edge.</p>
+                    <p><em>Sir,</em></p>
+                    <p><em>I write to the police because I cannot come forward and because I have children.</em></p>
+                    <p><em>I live in the lane behind Sen Bari and on the night of Friday the 22nd of September at a few minutes before nine o'clock I saw a man come down the iron stairs at the back of that house from the second floor. Not a thief. He was not hurrying and he was not carrying anything. He was in dark clothes and he went in at the kitchen door of the first floor like a man going into his own house, and twenty minutes later I saw the same man drive away out of that gate in a good car with a lady.</em></p>
+                    <p><em>The man was the son-in-law. I have seen him for nine years.</em></p>
+                    <p><em>I say nothing against the lady. She came down the front stairs.</em></p>
+                    <p><em>You are looking for a burglar and I am telling you that I saw the son-in-law come out of that window hours before your burglar ever came.</em></p>
+                    <p><em>A neighbour who is afraid.</em></p>
+                    <p>With it in the envelope there was a prepaid SIM card, still in its plastic, of the same series as the one used to book a courier consignment on Waterloo Street on the twenty-first of September.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Nobody said anything for a long time. I could hear the printing press start up below us, because it was twenty past eleven in the morning and the world was going on.</p>
+                    <p>Then Devraj Kapoor turned his head and looked at his wife, and he looked at her for perhaps six seconds, and then he began to laugh, which was the worst sound I have ever heard in a room.</p>
+                    <p>"She came down the front stairs," he said.</p>
+                    <div class="dialogue">"Devraj—"</div>
+                    <p>"She came down the front stairs." He was not laughing by the end of the sentence. "Meera. You wrote it on the Thursday. You wrote both of them on the Thursday, didn't you. Before. On the same evening. One to fetch him home and one to—"</p>
+                    <p>He stopped.</p>
+                    <p>Inspector Basu said, very quietly, "To use if Rohan Sen was acquitted."</p>
+                    <p>And Meera Sen-Kapoor said the only true thing she said in that room, which she said to nobody in particular, in the voice of a woman explaining a household arrangement.</p>
+                    <p>"I wrote two letters," she said. "One of them worked."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>It was Rohan Sen who had to be taken out of that room, in the end, by two constables, shouting at his sister in Bengali from the doorway and then from the landing and then from the stairs, and what he was shouting was not about the money.</p>
+                    <p>Gopal Haldar sat down on the floor against the wall by the piano. He was still sitting there twenty minutes later, and Kriti sat down on the floor beside him and stayed there, which was the correct thing to do and which nobody else in that room thought of.</p>
+                    <p>Dr Arindam Bose went and stood by the window with his back to all of us for a while. Then he picked up his cloth bag and came past me to the door and stopped.</p>
+                    <p>"Fifty years," he said. "He telephoned me about those mohurs two days before he went to Puri. Two days. I would not speak to him."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Kiran Das was charged with housebreaking by night with intent and was granted bail on the nineteenth of October. He pleaded guilty to that and got eleven months, of which he had served three on remand.</p>
+                    <p>Inspector Basu gave evidence at the sentencing herself, which she did not have to do, about a man who had told the whole truth about nine seconds of his life, five days after the fact, from inside a lie that would have hanged him, and about a sill that was wiped clean. He had four convictions. He now has five. He also has, I am told, a letter from the Calcutta Police that he has had laminated.</p>
+                    <p>Rohan Sen was charged with conspiracy to commit housebreaking and with abetment, and Mr Talukdar — who continued, with complete propriety, to act for the estate against everybody in it — litigated the forfeiture question for nine months and won part of it and lost part of it, and it is still going.</p>
+                    <p>Meera Sen-Kapoor and Devraj Kapoor were charged with murder on the fourth of October. He made a statement that runs to sixty pages and she has never made one at all. Her defence, which she has conducted through three counsel and which I have followed in the newspapers for two years, is that her husband is a depressive who killed her father in a rage over money and then staged the cupboard and the letter himself, and that the printer in her bedroom was used by everybody, including the police.</p>
+                    <p>It is a better defence than it sounds. It has taken Mr Talukdar's son and the Public Prosecutor two years to answer it and they are not finished.</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>Nobody has ever been able to prove which of them held the paper knife, and nobody ever will, and both of them know it, and that is the thing I think about when I think about that house.</p>
+                    <h3 class="part-title">Part 11</h3>
+                    <p>The collection is in a bank locker on Bidhan Sarani.</p>
+                    <p>With both heirs charged, nothing could be sold or divided or moved, and so two hundred and sixty-one objects that a man had spent fifty years establishing the history of went into a steel drawer in the branch he had used all his life, three hundred yards from the house, and the brother from Burdwan arrived in November to say that he owned a third of the building and had always said so.</p>
+                    <p>Dr Bose wrote to the court in December and asked to be permitted to catalogue the collection properly, for the record, for nothing, in the presence of a court officer, at his own expense, so that whatever happened to it afterwards the provenance would be in order.</p>
+                    <p>Permission was granted in February. He finished the work in eight months. In the published catalogue, which is a slim grey book that sells to about four hundred people in the world, the two mohurs of 1835 are entered with the Hooghly provenance that he had argued against for eleven years, with a footnote giving the argument against it and the initials A.B., and a second footnote that reads: <em>The compiler is satisfied that H.S. was right.</em></p>
+                    <h3 class="part-title">Part 12</h3>
+                    <p>Gopal Haldar still lives in that house. He is paid out of the estate by order of the court, and he looks after a second floor that nobody is allowed to enter and a first floor that nobody wants to.</p>
+                    <p>When we went back in January to sign something, he gave us tea, and Kriti asked him how he was managing, and he took us into the kitchen to show us that everything in it was in its place.</p>
+                    <p>The nail is still on the inside of the door frame at shoulder height. The cloth is on the nail.</p>
+                    <h3 class="part-title">Part 13</h3>
+                    <p>Three weeks after it ended, in the club room of our hostel in Kolkata, Kriti came in with a small frame she had had made at a shop on Rashbehari Avenue, and hung it on the wall beside the door, below the wooden sign that Abhik had painted as a joke.</p>
+                    <p>It is a page torn out of my notebook, in Ashani's handwriting, with four questions on it.</p>
+                    <p>Ashani looked at it for a while and said that it was ridiculous and that he would take it down, and then he sat down under it and did not take it down for two years.</p>
+                    <p>"The first three are the case," he said. "The fourth one is the only one that mattered."</p>
+                    <p>"How many coins did you take?" said Kriti.</p>
+                    <p>"None," said Ashani. "Inspector Basu had nine days of a murder weapon with one fingerprint on it, and in all that time nobody in the Calcutta Police asked the man whose fingerprint it was what he had come for and whether he had got it. He came for two hundred and sixty-one gold and silver coins, and he went out of that window with seven hundred and ten rupees of his own money and one glove, and nobody asked him why."</p>
+                    <p>Midnight was asleep on the arm of the chair.</p>
+                    <p>"Write it up properly," Ashani said to me. "All of it. The dust, the shelf, the nail, the printer, the cat in the cupboard. And then put it somewhere safe, Ritwik, because we are going to need it."</p>
+                    <div class="dialogue">"Why?"</div>
+                    <p>"Because Inspector Basu telephoned me this morning," said Ashani, "and asked whether we are going to make a habit of this."</p>
+                    <p>And I said that we probably were.</p>
+                    <h3 class="part-title">Part 14</h3>
+                    <p>I am writing this up in the last week of November, which means that I already know what came next, and I am going to put one line of it here and no more, because it belongs in its own account.</p>
+                    <p>Seven weeks after Meghna Basu asked that question, a second-year medical student in north Kolkata wrote us a letter about a ghost.</p>
+                    <p>She wrote it at two in the morning on paper torn out of a clinical casebook, and she addressed it to MIDNIGHT &amp; CO. because she did not know any of our surnames, and she put the most important sentence in it underneath her own signature because she thought it was the weakest thing she had.</p>
+                    <p>Eleven hundred people in that college believed in that ghost by then. It turned out to have been invented in November, three weeks before it was needed, by the three people who needed it.</p>
+                    <p>And when Ashani read her letter out loud in the club room, standing under the wooden sign that Abhik painted as a joke, the first thing he said was: <em>I have done this before.</em></p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-9">&larr; Chapter 9</a><a href="#top">Back to top &uarr;</a></div>
+            </div>
+            <p class="the-end">THE END</p>
+<p style="text-align:center;margin-top:1.5rem"><a style="color:#00ff88" href="midnightCo-3-a-ghost.html">Next: Book 3 &mdash; A Ghost &rarr;</a></p>
+        </div>
+    </section>
+</body>
+</html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Midnight &amp; Co. - Diganta Bhattacharya</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../src/styles/main.css">
+    
+    <style>
+        .fiction-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .fiction-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .fiction-title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .fiction-subtitle {
+            color: #888;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fiction-content {
+            background: rgba(0, 255, 136, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .chapter {
+            margin-bottom: 3rem;
+        }
+        
+        .chapter-title {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 0.5rem;
+        }
+        
+        .chapter-content {
+            color: #ddd;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+        
+        .chapter-content p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .dialogue {
+            font-style: italic;
+            color: #00ff88;
+            margin: 1rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid #00ff88;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 255, 136, 0.9);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 255, 136, 1);
+            transform: translateY(-2px);
+        }
+        
+        .work-in-progress {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .work-in-progress i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-intro {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #00ff88;
+        }
+        
+        .narrator-note {
+            font-style: italic;
+            color: #aaa;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .fiction-header { padding-top: 3.5rem; }
+        .story-meta { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; color:#00ff88; margin-bottom:2rem; font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+        .toc { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:2.5rem; }
+        .toc h3 { color:#00ff88; font-size:1rem; margin-bottom:.75rem; font-family:'Orbitron',sans-serif; letter-spacing:.1em; }
+        .toc ol { margin:0; padding-left:1.4rem; color:#ccc; }
+        .toc li { margin:.3rem 0; }
+        .toc a { color:#ddd; text-decoration:none; } .toc a:hover { color:#00ff88; }
+        .part-title { color:#00cc6a; font-size:1rem; font-family:'Orbitron',sans-serif; letter-spacing:.15em; text-transform:uppercase; margin:2.2rem 0 1rem; opacity:.85; }
+        .chapter-content .sign { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.25em; color:#00ff88; margin:1.8rem 0; font-size:1.05rem; }
+        .chapter { scroll-margin-top: 80px; }
+        .chapter-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; font-size:.95rem; }
+        .chapter-nav a { color:#00ff88; text-decoration:none; } .chapter-nav a:hover { text-decoration:underline; }
+        .the-end { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.4em; color:#00ff88; margin-top:3rem; }
+        @media (max-width:600px){ .fiction-container{padding:1rem} .fiction-content{padding:1.1rem} .chapter-content{text-align:left} .back-btn{top:10px;left:10px;padding:8px 14px} .fiction-header{padding-top:3rem} .fiction-title{font-size:1.8rem} }
+    
+        .series-nav { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1rem 1.5rem; margin:0 0 2rem; display:flex; flex-direction:column; gap:.35rem; }
+        .series-nav h3 { color:#00ff88; font-size:.85rem; margin:0 0 .4rem; font-family:'Orbitron',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+        .series-nav a { color:#ccc; text-decoration:none; font-size:.95rem; } .series-nav a:hover { color:#00ff88; }
+        .book-card { display:block; text-decoration:none; background: rgba(0,255,136,.05); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1rem; transition:transform .15s, border-color .15s; }
+        .book-card:hover { transform:translateY(-2px); border-color:#00ff88; }
+        .book-card .bk-n { color:#00cc6a; font-family:'Orbitron',sans-serif; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+        .book-card h2 { color:#00ff88; margin:.3rem 0 .4rem; font-size:1.35rem; }
+        .book-card p { color:#ccc; margin:0; line-height:1.5; }
+        .book-card .bk-meta { color:#888; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body id="top">
+    <a href="../index.html#art-travel" class="back-btn"><i class="fas fa-arrow-left"></i><span>Back to Portfolio</span></a>
+
+<section class="fiction-container">
+        <div class="fiction-header">
+            <h1 class="fiction-title">Midnight &amp; Co.</h1>
+            <p class="fiction-subtitle">A statistician, a mathematician, a notebook and a cat</p>
+            <div class="story-meta"><span><i class="fas fa-book"></i> 5 books</span></div>
+        </div>
+        <div class="narrator-note">Ashani counts. Kriti reads people. Ritwik writes it down. Midnight is always right and always ignored the first time.</div>
+<a class="book-card" href="aBadAttAtMurder.html"><div class="bk-n">Book 1</div><h2>A Bad Attempt at A Murder?</h2><p>Kolkata, July. A storm, a party on a terrace, and a man behind a bolted door.</p><div class="bk-meta">7 chapters · ~115 min</div></a>
+<a class="book-card" href="midnightCo-2-sen-bari.html"><div class="bk-n">Book 2</div><h2>The Locked Room at Sen Bari</h2><p>North Kolkata, September. A coin collector dead in a bolted study, and a window with no grille.</p><div class="bk-meta">10 chapters · ~125 min read</div></a>
+<a class="book-card" href="midnightCo-3-a-ghost.html"><div class="bk-n">Book 3</div><h2>A Ghost</h2><p>A medical college, a hostel legend, and ten witnesses who heard a dead man scream.</p><div class="bk-meta">10 chapters · ~125 min read</div></a>
+<a class="book-card" href="midnightCo-4-the-man-who-did-not-speak.html"><div class="bk-n">Book 4</div><h2>The Man Who Did Not Speak</h2><p>Salt Lake, January. Two hundred and six people saw him on Monday. Not one heard his voice.</p><div class="bk-meta">10 chapters · ~125 min read</div></a>
+<a class="book-card" href="midnightCo-5-goregaon.html"><div class="bk-n">Book 5</div><h2>The Goregaon Serial Killings</h2><p>Mumbai, August. A soda in a sealed bottle, and a city that stopped drinking.</p><div class="bk-meta">10 chapters · ~130 min read</div></a>
+    </section>
+</body>
+</html>

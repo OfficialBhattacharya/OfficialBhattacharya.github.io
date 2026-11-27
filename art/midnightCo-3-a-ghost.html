@@ -1,0 +1,1158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Ghost - Midnight &amp; Co. - Diganta Bhattacharya</title>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="../src/styles/main.css">
+    
+    <style>
+        .fiction-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            line-height: 1.8;
+        }
+        
+        .fiction-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .fiction-title {
+            font-size: 2.5rem;
+            background: linear-gradient(45deg, #00ff88, #00cc6a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+        
+        .fiction-subtitle {
+            color: #888;
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .fiction-content {
+            background: rgba(0, 255, 136, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+        }
+        
+        .chapter {
+            margin-bottom: 3rem;
+        }
+        
+        .chapter-title {
+            color: #00ff88;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 0.5rem;
+        }
+        
+        .chapter-content {
+            color: #ddd;
+            text-align: justify;
+            font-size: 1.1rem;
+        }
+        
+        .chapter-content p {
+            margin-bottom: 1.2rem;
+        }
+        
+        .dialogue {
+            font-style: italic;
+            color: #00ff88;
+            margin: 1rem 0;
+            padding-left: 2rem;
+            border-left: 3px solid #00ff88;
+        }
+        
+        .back-btn {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background: rgba(0, 255, 136, 0.9);
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            z-index: 1000;
+        }
+        
+        .back-btn:hover {
+            background: rgba(0, 255, 136, 1);
+            transform: translateY(-2px);
+        }
+        
+        .work-in-progress {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid #00ff88;
+            color: #00ff88;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .work-in-progress i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-intro {
+            background: rgba(0, 255, 136, 0.1);
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 5px;
+            border-left: 4px solid #00ff88;
+        }
+        
+        .narrator-note {
+            font-style: italic;
+            color: #aaa;
+            text-align: center;
+            margin: 2rem 0;
+            padding: 1rem;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+        }
+
+        .fiction-header { padding-top: 3.5rem; }
+        .story-meta { display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; color:#00ff88; margin-bottom:2rem; font-family:'Orbitron',sans-serif; font-size:.8rem; letter-spacing:.12em; text-transform:uppercase; }
+        .toc { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:2.5rem; }
+        .toc h3 { color:#00ff88; font-size:1rem; margin-bottom:.75rem; font-family:'Orbitron',sans-serif; letter-spacing:.1em; }
+        .toc ol { margin:0; padding-left:1.4rem; color:#ccc; }
+        .toc li { margin:.3rem 0; }
+        .toc a { color:#ddd; text-decoration:none; } .toc a:hover { color:#00ff88; }
+        .part-title { color:#00cc6a; font-size:1rem; font-family:'Orbitron',sans-serif; letter-spacing:.15em; text-transform:uppercase; margin:2.2rem 0 1rem; opacity:.85; }
+        .chapter-content .sign { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.25em; color:#00ff88; margin:1.8rem 0; font-size:1.05rem; }
+        .chapter { scroll-margin-top: 80px; }
+        .chapter-nav { display:flex; justify-content:space-between; gap:1rem; margin-top:1.5rem; font-size:.95rem; }
+        .chapter-nav a { color:#00ff88; text-decoration:none; } .chapter-nav a:hover { text-decoration:underline; }
+        .the-end { text-align:center; font-family:'Orbitron',sans-serif; letter-spacing:.4em; color:#00ff88; margin-top:3rem; }
+        @media (max-width:600px){ .fiction-container{padding:1rem} .fiction-content{padding:1.1rem} .chapter-content{text-align:left} .back-btn{top:10px;left:10px;padding:8px 14px} .fiction-header{padding-top:3rem} .fiction-title{font-size:1.8rem} }
+    
+        .series-nav { background: rgba(0,0,0,.35); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1rem 1.5rem; margin:0 0 2rem; display:flex; flex-direction:column; gap:.35rem; }
+        .series-nav h3 { color:#00ff88; font-size:.85rem; margin:0 0 .4rem; font-family:'Orbitron',sans-serif; letter-spacing:.12em; text-transform:uppercase; }
+        .series-nav a { color:#ccc; text-decoration:none; font-size:.95rem; } .series-nav a:hover { color:#00ff88; }
+        .book-card { display:block; text-decoration:none; background: rgba(0,255,136,.05); border:1px solid rgba(0,255,136,.25); border-radius:10px; padding:1.25rem 1.5rem; margin-bottom:1rem; transition:transform .15s, border-color .15s; }
+        .book-card:hover { transform:translateY(-2px); border-color:#00ff88; }
+        .book-card .bk-n { color:#00cc6a; font-family:'Orbitron',sans-serif; font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; }
+        .book-card h2 { color:#00ff88; margin:.3rem 0 .4rem; font-size:1.35rem; }
+        .book-card p { color:#ccc; margin:0; line-height:1.5; }
+        .book-card .bk-meta { color:#888; font-size:.85rem; margin-top:.6rem; }
+    </style>
+</head>
+<body id="top">
+    <a href="midnightAndCo.html" class="back-btn"><i class="fas fa-arrow-left"></i><span>All Books</span></a>
+
+<section class="fiction-container">
+        <div class="fiction-header">
+            <h1 class="fiction-title">A Ghost</h1>
+            <p class="fiction-subtitle">Midnight &amp; Co. · Book Three</p>
+            <div class="story-meta"><span><i class="fas fa-book"></i> 10 chapters</span><span><i class="fas fa-clock"></i> ~125 min read</span></div>
+        </div>
+<nav class="series-nav" aria-label="Midnight &amp; Co. series"><h3>The Midnight &amp; Co. series</h3><a href="aBadAttAtMurder.html">Book 1: A Bad Attempt at A Murder?</a><a href="midnightCo-2-sen-bari.html">Book 2: The Locked Room at Sen Bari</a><a href="midnightCo-3-a-ghost.html" style="color:#00ff88;font-weight:600">Book 3: A Ghost</a><a href="midnightCo-4-the-man-who-did-not-speak.html">Book 4: The Man Who Did Not Speak</a><a href="midnightCo-5-goregaon.html">Book 5: The Goregaon Serial Killings</a></nav>
+        <nav class="toc" aria-label="Chapters"><h3>Contents</h3><ol><li><a href="#chapter-1">The Letter in the Second Post</a></li><li><a href="#chapter-2">Ten Witnesses</a></li><li><a href="#chapter-3">What He Could Not Have Said</a></li><li><a href="#chapter-4">The Twin Scalpels</a></li><li><a href="#chapter-5">High Quantity, Low Quality</a></li><li><a href="#chapter-6">Thirteen Seconds</a></li><li><a href="#chapter-7">The Ledge</a></li><li><a href="#chapter-8">What He Had On People</a></li><li><a href="#chapter-9">Four Seconds of Tape</a></li><li><a href="#chapter-10">The Common Room</a></li></ol></nav>
+        <div class="fiction-content">
+            <div class="chapter" id="chapter-1">
+                <h2 class="chapter-title">Chapter 1: The Letter in the Second Post</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The letter came in the second post on Monday the twenty-seventh of November, and Inspector Basu telephoned at twelve minutes past twelve the same day, and in nineteen months of this I have never had another morning like it.</p>
+                    <p>I want to put the letter first, because the letter came first by about three hours, and because of what it said.</p>
+                    <p>It was addressed in blue ballpoint, in the handwriting of somebody who had been taught to write in a convent and had then gone to medical college and had the whole of it beaten out of her by three years of taking notes at speed:</p>
+                    <p class="sign">MIDNIGHT &amp; CO.</p>
+                    <p>c/o THE BOYS' HOSTEL CLUB ROOM</p>
+                    <p>(Please — I do not know anybody's surname)</p>
+                    <p>Our hostel clerk had carried it up himself, because a letter addressed to a cat's company is the most interesting thing that had happened in his office since the floods.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Inside there were two sheets of lined paper torn out of a clinical casebook, with the ruled margin still printed down the left-hand side, and the handwriting got worse as it went on, which is how I know she wrote the whole of it in one sitting.</p>
+                    <p><em>Dear sir or madam,</em></p>
+                    <p><em>My name is Ipshita Dutta. I am a second-year MBBS student at Rajendra Nath Medical College in north Kolkata, and on Friday night I was standing in the corridor of Block C when the door of room C-204 was broken down.</em></p>
+                    <p><em>Siddharth Verma, final year, was dead inside it. He had been stabbed a great many times. The door was bolted on the inside and the window was latched on the inside, and there were ten of us in that corridor, and every single one of us heard him shouting for help ten seconds before the door went in.</em></p>
+                    <p><em>I have told four people the thing I am going to tell you and all four of them have explained to me, very kindly, that I am in my second year.</em></p>
+                    <p><em>One of the wounds in that man's chest has gone in above the second rib on the left and downward, and it has opened his windpipe. I saw it before they moved him. I saw the air bubbling. Sir, a man whose trachea is open does not shout. He cannot. There is no column of air to shout with. He can make a sound like a tap running in another room and nothing else at all, and he certainly cannot make a sound that ten people hear through a two-inch wooden door at the far end of a corridor.</em></p>
+                    <p><em>Also: the edge of the blood around him had already dried and gone brown and begun to separate. I am in my second year, as everybody keeps telling me, but we spent all of August on that in forensic medicine, and I know what fresh blood on a stone floor looks like at one minute old, because I have seen a great deal of it this year.</em></p>
+                    <p><em>I believe Siddharth Verma was dead before eleven o'clock. I believe the voice we all heard at five to twelve was not him. I do not know what it was. I have thought about nothing else for three days and I am not sleeping.</em></p>
+                    <p><em>A senior in my batch says that two months ago a hostel murder in this city was solved by a Masters student and a cat. I did not entirely believe him but I have no better idea than this letter.</em></p>
+                    <p><em>Please come. I will be in the dissection hall from nine. Ask the attendant Haripada for me, everybody does.</em></p>
+                    <p><em>Yours faithfully,</em></p>
+                    <p><em>Ipshita Dutta (II MBBS, Roll 47)</em></p>
+                    <p><em>P.S. — The ten of us also all heard it twice. The same three shouts, twice over. I have been trying to remember whether a frightened man repeats himself in exactly the same way and I do not think he does.</em></p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Kriti read it twice and put it down on the table and said one word.</p>
+                    <div class="dialogue">"Oh."</div>
+                    <div class="dialogue">"What?"</div>
+                    <p>"Ritwik, she has done the whole thing in a page and a half and she has apologised four times for doing it." Kriti picked it up again. "And look at the postscript. She has put the single most important sentence in that letter in a postscript, underneath her own name, because she thinks it is the weakest thing she has."</p>
+                    <p>Ashani had not said anything. He had been holding the first sheet for about four minutes and he had been holding it, I noticed, by the very edges.</p>
+                    <p>"Is she right?" I asked. "Medically?"</p>
+                    <p>"I have no idea. I cannot tell you one thing about a trachea." He put the sheet down. "She is right about the other thing. Ritwik, if ten people in a corridor hear a man shout for help three times, and then hear the same man shout for help three times again, in the same order, with the same gaps — then whatever they heard, they did not hear a man."</p>
+                    <p>Midnight had got up onto the table and was sitting on the envelope. She has sat on every envelope that has ever come into that club room.</p>
+                    <p>"Then we are going to a medical college," said Kriti.</p>
+                    <p>"We are not going anywhere," said Ashani. "We have no standing, no permission and no reason. We have a letter from a second-year student who has been told four times to be quiet, and the correct thing to do is to write back and tell her to take it to the police."</p>
+                    <p>He said that at ten past nine in the morning.</p>
+                    <p>At twelve minutes past twelve, my phone rang.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>"Mr Mitra." Basu never says hello. "Is your statistician in the building?"</p>
+                    <div class="dialogue">"He's in the mess."</div>
+                    <p>"Then go and get him out of the mess, and get Kriti, and be at the Lalbazar gate at three o'clock, and ask for me and not for anybody else." A pause, and papers. "And Mr Mitra — bring the notebook you keep, and not the one you show people."</p>
+                    <div class="dialogue">"They're the same notebook, Inspector."</div>
+                    <p>"That is what I am counting on," said Meghna Basu.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Lalbazar in the last week of November smells of wet stone and old files and the particular dust that comes off the kind of ledger that is bound in red cloth. We were put in a room on the second floor with four chairs and a table and a window that looked out onto a courtyard full of impounded motorcycles, and Basu came in eleven minutes later with a file under her arm and a sub-inspector behind her.</p>
+                    <p>"This is Sub-Inspector Bhowmick. He has had it since Saturday morning and he is not going to enjoy the next hour." She put the file down. "Sit."</p>
+                    <p>Then she did the thing that she does, which I have come to think of as the gift of her generation of officers, which is to lay out a case in order without one word of opinion in it.</p>
+                    <p>"Friday the twenty-fourth of November. Rajendra Nath Medical College and Hospital, north Kolkata. Block C of the hostel, which is the senior and intern annexe and is co-educational, because the seniors and the interns are posted on hospital duty at all hours and the college gave up pretending otherwise in 2019. Last week was the preparation week for the college festival, which means that at eleven o'clock at night that corridor had about thirty people in it, of both sexes, carrying paint and cable and thermocol, with the superintendent's written permission.</p>
+                    <p>"Room C-204, second floor, east end. Siddharth Verma, twenty-four, final year, from Patna, single room because he had been in that hostel for five and a half years and seniority is seniority.</p>
+                    <p>"At five minutes to twelve, ten people in that corridor heard a man shouting <em>help, help, help</em> from inside C-204. Twice over, in two bursts, a few seconds apart. They went to the door. It was bolted. Three of them put their shoulders to it and at the second attempt the iron tower bolt came out of the wood and they went in.</p>
+                    <p>"The ceiling light was off. For somewhere between ten and fifteen seconds there was nothing in that room but a dozen people in the dark and whatever came in through the window from the courtyard, which is nothing, because the Old Anatomy Block has no lights on that side. Then somebody found the switch.</p>
+                    <p>"Siddharth Verma was on the floor between the bed and the desk with eleven wounds in him. One of them is a deep downward wound in the upper left chest which the post-mortem says went through the top of the lung and the wall of the trachea. The other ten are shallow, fast, mostly lateral, mostly in the forearms, shoulders and flank. There was no weapon in that room. There is no weapon anywhere in that college.</p>
+                    <p>"The main door was bolted from the inside — Bhowmick has three independent statements and the bolt itself, which is bent, and the splintered frame. The rear window was latched from the inside: the latch is a flat iron bar on a pivot, the kind you push sideways into a stirrup, and it was in the stirrup, and a witness was standing at that window within seconds of the door going in and says so.</p>
+                    <p>"There are no fingerprints in that room except the dead man's own. None. Not on the bolt, not on the latch, not on the desk, not on his clothes.</p>
+                    <div class="dialogue">"And there are ten witnesses, Mr Ashani, who will all swear in front of a magistrate that at five minutes to twelve that man was alive and screaming inside a sealed room."</div>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Nobody said anything for a moment, and then Sub-Inspector Bhowmick said, in the flat voice of a man who has been made to say a thing eleven times:</p>
+                    <div class="dialogue">"Madam, they are not lying. I have taken all ten of those statements myself. They are frightened children and they are saying what they heard."</div>
+                    <p>"I know," said Basu.</p>
+                    <div class="dialogue">"And the college is saying—"</div>
+                    <p>"The college is saying nothing, which is its right. The hostel is saying <em>Twin Scalpels</em>, which is a story about two medical students who were lovers forty years ago and who, I am told, come for anybody in Block C who hears three cries for help at midnight." Basu's face did not move at all. "There are eleven hundred students on that campus and by Sunday evening about nine hundred of them believed it. The superintendent has had forty applications to change hostels."</p>
+                    <p>"And your own theory?" said Ashani.</p>
+                    <p>"My own theory is that somebody in that corridor is standing in the middle of ten witnesses." She opened the file. "Which is why I have spent two days on the two people in that building who had the best reasons to want Siddharth Verma dead, and who were both standing in that corridor at five to twelve in front of everybody."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>She gave us the two of them in four minutes.</p>
+                    <p>Anjali Bose, final year, three doors down. His girlfriend for two years and not since September. A fortnight before he died she had held a dissection scalpel in his face in the anatomy hall in front of nine people and told him what she would do with it. And at half past nine on Friday night she had been seen, by a first-year on the stairs, pushing a folded piece of paper under the door of C-204 — which she had denied twice and then admitted on Sunday, and which has not been found.</p>
+                    <p>Soumyadeep Roy, known as Deep, senior intern, room C-205, which shares a wall with the dead man's. Siddharth Verma had taken a year and a half of his data and submitted it to a journal with one name on it. He says he was asleep from half past ten. He was not asleep from half past ten. Bhowmick has a sweeper who saw him come down from the terrace at a quarter past eleven, and Deep Roy has gone on saying he was asleep, in the way that only a man protecting something much smaller than a murder goes on saying a thing.</p>
+                    <p>"The deep wound and the shallow wounds," said Bhowmick, and he said it unhappily. "Madam, the doctor says the deep one took a man's weight behind it, and the shallow ones are quick and light and there are ten of them. Everyone in that hostel has worked out that it is one strong person and one angry person."</p>
+                    <p>"Which is the curse," said Kriti.</p>
+                    <p>"Which is the curse, madam," said Bhowmick. "Two scalpels. One man, one woman. It fits."</p>
+                    <p>"It fits so well," said Ashani, "that somebody has been telling that story in that building for a week."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Then Kriti took out the letter, and put it on the table, and turned it round.</p>
+                    <p>Basu read the whole of it without a word, both sheets, and then went back and read the postscript again, and then sat back.</p>
+                    <p>"Dutta," she said. "Second year. Yes. She is in the list as the eleventh person in that corridor, and Bhowmick has her down as <em>arrived after</em>, because she told him she arrived after."</p>
+                    <div class="dialogue">"Did she tell you about the trachea?"</div>
+                    <p>"She told me about the trachea on Saturday morning, standing in a corridor, while I had a dead student, a hysterical hostel, a superintendent, a Press photographer on the roof of the Old Anatomy Block and a Deputy Commissioner on the telephone." Basu looked up. "I wrote it in my book. I wrote <em>2nd yr student says V could not have shouted</em>. And then I did nothing about it for two days, because I am one officer and there were forty things in front of it, and because a part of me thought exactly what the four people she talks about thought."</p>
+                    <p>She tapped the letter.</p>
+                    <div class="dialogue">"That is my error and it is in my own handwriting and I am telling you about it before you find it. Now tell me what you want."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Ashani asked for four things.</p>
+                    <p>The body, before it went to the family. The room, exactly as it had been sealed, and nobody in it before him. Dr Nandy, who had done the post-mortem on Saturday and who had, Basu said drily, already asked twice why nobody had sent him the voice.</p>
+                    <p>And the ten statements — not read out, not summarised, but the originals, with the order in which they were taken written on each one.</p>
+                    <p>"Why the order?" said Bhowmick.</p>
+                    <p>"Because ten people who are telling the truth drift apart as the day goes on," said Ashani, "and ten people who have agreed something drift together."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>We came out of Lalbazar at half past five into the dark and the smoke and the beginning of the winter, and walked up towards the tram stop, and Ashani stopped under a street light and took out the letter and read the postscript for about the sixth time.</p>
+                    <p>"Say it," said Kriti.</p>
+                    <p>"There is a thing that has not been asked yet and it is the only question I want the answer to tonight." He folded the letter along its own creases and put it inside his jacket, which is where it stayed for the next five days. "Ten people went into a pitch-dark room through a door they had just broken, and for between ten and fifteen seconds not one of them could see anything at all.</p>
+                    <p>"Somebody found the light switch at the end of those seconds.</p>
+                    <div class="dialogue">"I would like to know who was standing next to it."</div>
+                </div>
+                <div class="chapter-nav"><span></span><a href="#top">Back to top &uarr;</a><a href="#chapter-2">Chapter 2 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-2">
+                <h2 class="chapter-title">Chapter 2: Ten Witnesses</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Rajendra Nath Medical College was founded in 1887 and has been added to by every generation since, in the manner of a family that keeps building rooms onto a house without ever once drawing a plan. The result is eleven buildings of five different centuries and no two floor levels that agree.</p>
+                    <p>Block C is the newest of the hostel buildings, which means 1974. Four floors, two staircases, a flat roof with a water tank, and a long corridor on each floor with eleven rooms along the north side, a common washroom at the west end, and a stairwell at the east.</p>
+                    <p>Before anything else I should explain the years, because Ashani had to have them explained to him twice and I had to write them on the back of a page, and because almost everybody in this account is identified by a number that means nothing outside a medical college.</p>
+                    <p>MBBS is four and a half years and then a year of internship, and the people in it are described entirely by which year they are in, for ever, even by each other. A <em>first-year</em> is a seventeen-or-eighteen-year-old who has just arrived and is still frightened of the dissection hall. A <em>second-year</em> has stopped being frightened of the dissection hall and has started being frightened of pharmacology. A <em>third-year</em> is a person who has discovered that there is such a thing as a ward and that patients are not in the textbook. A <em>final-year</em> is three examinations away from being allowed to put his hands on the public. An <em>intern</em> is a doctor who is not yet a doctor, works a hundred hours a week for about as much as a bus conductor, and is the person who will actually be looking after you if you are admitted to a government hospital in this country at two o'clock in the morning.</p>
+                    <p>A <em>demonstrator</em> is a young postgraduate who teaches the dissection hall. A <em>house staff</em> is the one who signs the logbook. And <em>senior</em> means anybody at all who arrived before you, up to and including a man eleven months older, who will remind you of it.</p>
+                    <p>The reason this matters is that every single thing in this case — who could speak to whom, who could ask whom a question, who could be made to be quiet — runs along those numbers and nothing else.</p>
+                    <p>It is the senior and intern annexe, and it is co-educational, and the three people I asked about it all explained why in the same slightly defensive sentence: the interns are on hospital duty at all hours, and nobody was going to run two separate buildings and two separate night registers for forty-one people who are in the wards until two in the morning anyway. Rooms C-201 to C-206 are the men's end. C-207 to C-211, past the washroom, are the women's. There is no door between them and there has not been since 2019, and until Friday night nobody in that college had thought about it for years.</p>
+                    <p>Room C-204 is the fourth door from the stairwell.</p>
+                    <p>And the window of room C-204 looks out, across sixty feet of unlit courtyard, at the back of the Old Anatomy Block.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>We went on Tuesday the twenty-eighth, at nine in the morning, with a letter from Basu and a constable who had been told to stay with us and say nothing, which he did beautifully for three days.</p>
+                    <p>The thing I noticed first, and wrote down, and did not understand for another four days, was the ledge.</p>
+                    <p>Every window on the courtyard side of Block C has a concrete sunshade over it — a <em>chhajja</em>, cast with the building, projecting about two feet, running in one unbroken line along the whole length of the floor, past every window, from the stairwell at one end to the washroom at the other. They do that so the monsoon does not come in at the glass. There are eleven thousand buildings in Calcutta with exactly the same thing on them and nobody has looked at one since 1974.</p>
+                    <p>Midnight saw it before any of us.</p>
+                    <p>I had her on my shoulder in the courtyard while Ashani was being shown where the Press photographer had stood, and she went rigid, exactly the way she had gone rigid at a chaat cart in Goregaon a year later, and I followed where she was looking, and she was looking at a two-foot concrete shelf running along the second floor of that building like a road.</p>
+                    <p>"She wants to walk on it," I said.</p>
+                    <p>"She would," said Ashani, without looking up. "They always do. My aunt had a cat in Jamshedpur that lived on one."</p>
+                    <p>And that was the whole of it. That was all either of us said about the ledge on Tuesday the twenty-eighth of November, and I have had to live with it since.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The superintendent of Block C was Dr Amal Guin, of the department of physiology, a tired and decent man of about sixty who had held the post for nine years because nobody else would take it and who had spent four days telling eleven hundred students that there was no curse.</p>
+                    <p>He gave us his office, the keys, and eleven minutes of the most useful kind of talk there is, which is a man describing his own building without being asked anything clever.</p>
+                    <p>The night of the twenty-fourth was the fourth night of festival preparation week. Written permission to work in the corridors until one in the morning. Paint, cable, thermocol, a borrowed soldering iron, about thirty people in and out of that floor between nine and midnight, of whom eleven were from other blocks entirely.</p>
+                    <p>"Doctor," said Ashani, "on an ordinary Friday, how many people are in that corridor at eleven at night?"</p>
+                    <p>"Four. Five." Dr Guin shrugged. "They are final-year and interns, Mr Ashani. They sleep when they can."</p>
+                    <div class="dialogue">"And on Friday the twenty-fourth?"</div>
+                    <p>"Thirty, perhaps. It is in my own permission letter. I signed it myself on the Tuesday." He stopped, and looked at Ashani, and for the first time in that conversation he looked frightened rather than tired. "You are going to tell me that is not a coincidence."</p>
+                    <p>"Not yet," said Ashani.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>The legend, since it matters, and since it took Kriti two days to find out where it came from.</p>
+                    <p>The Twin Scalpels are supposed to have been two students of this college in the early nineteen-eighties, a man and a woman, who were in love, and who were found out, and who were expelled on the same morning — and who went into the Old Anatomy Block that night and were never seen again. The story says they come for anybody in Block C who cries for help three times at midnight. The story says you hear it twice: once for each of them. The story says one of them cuts deep and the other one cuts fast.</p>
+                    <p>I have written that out as a paragraph and it looks like nothing. On Tuesday the twenty-eighth of November, in that building, it was the single most powerful fact in the case.</p>
+                    <p>Eleven hundred students believed it. Forty-one applications to change hostel. Two girls in C-209 had moved onto the floor of a friend's room in another block and would not go back. The sweeper would not sweep that corridor after four in the afternoon. And a first-year I spoke to outside the canteen told me the story in the voice of somebody reciting a multiplication table, with no fear in it at all, which was worse, because it meant the thing had already stopped being a story and become a fact about the world.</p>
+                    <p>"How long have you known it?" Kriti asked him.</p>
+                    <div class="dialogue">"Always, didi."</div>
+                    <div class="dialogue">"How long is always?"</div>
+                    <p>He thought about it, and said: "Since the beginning of this month, I think."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>The statements came up from Lalbazar at noon in a cloth-tied bundle, ten of them, in Bhowmick's hand and three constables' hands, each with a number on the corner showing the order they had been taken in, between one and five o'clock on the Saturday morning.</p>
+                    <p>We read them in Dr Guin's office, all three of us, twice.</p>
+                    <p>I am going to set down the names in the order the police took them, because that order is the case:</p>
+                    <p>1. Raghav Menon, third year, C-202. Athletics captain.</p>
+                    <p>2. Nandini Rao, third year, C-208.</p>
+                    <p>3. Sayan Ghosh, third year, C-206. Head of the festival sound team.</p>
+                    <p>4. Soumyadeep Roy, intern, C-205.</p>
+                    <p>5. Anjali Bose, final year, C-203.</p>
+                    <p>6. Nilay Das, first year — not a resident of Block C at all; he had been painting a board in the corridor.</p>
+                    <p>7. Farhan Qureshi, final year, C-201.</p>
+                    <p>8. Ritoja Sen, third year, C-209.</p>
+                    <p>9. Dev Pradhan, second year — a visitor, also painting.</p>
+                    <p>10. Shruti Adhikari, intern, C-210.</p>
+                    <p>And an eleventh sheet, numbered 11, half a page long, in a constable's hand: <em>Dutta Ipshita, 2nd yr, says reached after door opened, no useful information.</em></p>
+                    <p>I am going to stay on that eleventh sheet for a moment.</p>
+                    <p>It is thirty-one words long. It records her name, her year, her roll number, the fact that she arrived after the door was opened, and the fact that she had nothing useful to say. It is signed by her. It was taken at twenty-five minutes past two in the morning by a constable who had taken four others that night and who had been told to get the names of everybody in the corridor.</p>
+                    <p>Four days later that girl wrote two sheets of a clinical casebook at two o'clock in the morning and posted them to a cat, and nine days after that the Twin Scalpels were finished for ever in that college.</p>
+                    <p>And the thing I want to put down is not that the constable was careless, because he was not. He asked her what she had seen, and she told him the truth, which was that she had seen nothing, because she had arrived after the light came on.</p>
+                    <p>Nobody asked her what she <em>knew</em>. There is no line on that form for it. There are eleven hundred students in that college and about four hundred of them can tell you what the inside of a neck looks like, and on the night of the twenty-fourth of November exactly one of them was standing in that corridor, and the form asked her what she saw.</p>
+                    <h3 class="part-title">Part 5a</h3>
+                    <p>The other thing in that bundle was the hostel's own night register, which Bhowmick had very properly taken on the Saturday morning and which nobody had opened since.</p>
+                    <p>Block C's gate is not manned at night. What it has is a register on a shelf inside the door, in which residents are supposed to write their names and the time when they come in after eleven, and which, Dr Guin said, with the tiredness of nine years, is filled in by about one person in four.</p>
+                    <p>It has eleven entries for the night of the twenty-fourth of November.</p>
+                    <p>Nine of them are between eleven and twenty past, which is a group coming back from a restaurant in Hatibagan.</p>
+                    <p>One is at twenty to one in the morning, in a hand so bad that Bhowmick had to have it read out to him, and is an intern coming off a ward.</p>
+                    <p>And one is at fourteen minutes past eleven: <em>R. Menon, 11.14</em>.</p>
+                    <p>"He signed the register," I said.</p>
+                    <p>"One person in four signs that book," said Kriti, "and on the one night of his life that it mattered he was the one in four."</p>
+                    <p>I did not understand it that afternoon and I said so, and she did not understand it either, and it was the only thing out of that bundle that Ashani took away with him and kept.</p>
+                    <p>What it says, if you believe the file as the file stood on the twenty-eighth of November, is that Raghav Menon was outside Block C until a quarter past eleven on the night of the twenty-fourth and came in and wrote it down like a good resident — which is forty minutes before a man was murdered in C-204 at five minutes to twelve.</p>
+                    <p>What it says, if you believe the file as it stood a fortnight later, is that at fourteen minutes past eleven he was coming back into that building from the bay on the north side of the Old Anatomy Block, where the bins are, four hundred feet away.</p>
+                    <p>"Both of those are true at once," said Ashani, on the Saturday, when it finally mattered. "That is the whole of what these three did, over and over. They did not forge anything. Every single object they left behind is genuine, and every one of them means one thing if the man died at five to twelve and something else entirely if he died at half past ten.</p>
+                    <div class="dialogue">"He really was outside the building at a quarter past eleven, and he really did write it down. There is not one false word in that register."</div>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Here is what the ten of them said, compressed, with the words that recurred left exactly as they were written.</p>
+                    <p>Every one of them heard <em>help, help, help</em>, twice, from inside C-204, between five minutes and two minutes to twelve.</p>
+                    <p>Every one of them says the corridor was full of people who had been working on festival boards.</p>
+                    <p>Nine of them say the door would not open and that three men broke it in at the second attempt, and the three men were Raghav Menon, Soumyadeep Roy and Farhan Qureshi. Deep Roy, who hates the dead man, who lied about being asleep, who has a motive as good as anybody's in that building, is in nine statements as one of the two honest shoulders that put that door in.</p>
+                    <p>Eight of them say that the room was dark when the door went in, and that it stayed dark for a little while, and that they could not see anything.</p>
+                    <p>And then there are three sentences that appear again and again, and I noticed them on Tuesday only because I am the one who writes things down and because I had read all ten in a row in the same hour:</p>
+                    <p><em>The window was locked from inside — nobody got out.</em></p>
+                    <p><em>Don't touch anything.</em></p>
+                    <p><em>Something went past the wall.</em></p>
+                    <p>Six of the ten statements contain the first sentence. Five contain the second. Four contain the third, and two of those four attribute it to somebody else in the dark.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"Ritwik," said Kriti, at about two o'clock, with the ten sheets spread across a physiology professor's desk. "Who says the window was locked?"</p>
+                    <p>I went through them. "Statement two says it first. Nandini Rao. 'I ran to the window and it was latched from inside and I shouted that nobody could have gone out.'"</p>
+                    <div class="dialogue">"And the others?"</div>
+                    <p>"Statements six, seven, eight, nine and ten all say some version of it. But—" I went back through them, and then went back again, and I remember that my hand was flat on the desk. "Kriti, five of them say they <em>heard somebody say</em> the window was locked. Only one of them says they looked at it."</p>
+                    <div class="dialogue">"Which one?"</div>
+                    <div class="dialogue">"Statement two. Nandini Rao."</div>
+                    <p>Kriti did not say anything. She wrote something in her own notebook, which she almost never does in front of me, and shut it.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>At four o'clock Ashani got the answer to the question he had asked under a street light on Monday night, and he got it from statement number seven, Farhan Qureshi, final year, C-201, who was one of the men who put that door in and who had written a page and a half of very clear prose in English about it.</p>
+                    <p><em>When the door gave way we all went in together and I nearly fell. It was completely dark. I could not see my own hands. Somebody was shouting at us to watch the floor. Raghav was on my left and he was shouting where is the switch, where is the switch, and then he found it and the light came on and then I saw Siddharth.</em></p>
+                    <p>Ashani read that out twice, and then he laid three sheets side by side, and the three sheets were statements one, two and three.</p>
+                    <p>"Raghav Menon found the light switch," he said. "He was next to it and he was the one shouting about it.</p>
+                    <p>"Nandini Rao went straight to the window in the dark, in a room she does not live in, and she is the only human being in this file who claims to have seen that latch before the light came on.</p>
+                    <p>"And Sayan Ghosh" — he turned the third sheet round — "fell over a chair beside the desk."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>I want to be honest about how that felt on Tuesday afternoon, because the whole of the next three days turned on it, and because when I read those three sheets in that order I felt nothing at all.</p>
+                    <p>Three third-year students had run at a locked door in the middle of the night, in a building where eleven hundred people believed in a curse, and had gone into a pitch-dark room where a man was screaming. One of them had the sense to go for the light. One of them had the sense to check the window. One of them fell over a chair in the dark, which is what any of us would have done.</p>
+                    <p>They were not suspicious. They were the only three people in that corridor who had behaved well.</p>
+                    <p>"They are the bravest people in this file," I said.</p>
+                    <p>"Yes," said Ashani. "That is exactly what they are."</p>
+                    <p>He was looking at the three sheets and he had his hands flat on either side of them.</p>
+                    <div class="dialogue">"Ritwik, when a thing is designed, the design is always invisible for the first two days, because a design is a thing that looks like the obvious way for the world to be. On Friday night, in that corridor, the obvious way for the world to be was that three young people did the right thing in the dark."</div>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>We went up to the second floor at half past four, as the light was going, and stood in the corridor outside the padlock on C-204, and the sweeper was at the far end by the washroom with her broom, not coming any nearer, exactly as we had been told.</p>
+                    <p>Midnight went down that corridor the whole way, from the stairwell to the washroom door, with her nose an inch off the floor.</p>
+                    <p>She did not stop at C-204.</p>
+                    <p>She stopped at the washroom at the end — the common washroom, which is eight doors and about forty feet west of the dead man's room — and sat down in front of its door and looked back at us over her shoulder.</p>
+                    <p>"She wants the washroom," I said.</p>
+                    <p>"Mm," said Kriti.</p>
+                    <p>I wrote it in the notebook, under the ten names, because Ashani had told me on a balcony in July to write down everything, and because I had stopped deciding in advance what mattered.</p>
+                    <p><em>Cat at the washroom door, 16:40. Does not care about C-204.</em></p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-1">&larr; Chapter 1</a><a href="#top">Back to top &uarr;</a><a href="#chapter-3">Chapter 3 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-3">
+                <h2 class="chapter-title">Chapter 3: What He Could Not Have Said</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>The dissection hall of the Old Anatomy Block is a long room with a north light, eleven tables of grey stone, a smell that gets into your clothes and stays there for two days, and an attendant called Haripada who has worked in it for thirty-one years.</p>
+                    <p>I am going to introduce Haripada properly, because he is the man who finished this case and nobody in that college has ever thanked him for it.</p>
+                    <p>He is about fifty-five. He wears a khaki coat and rubber slippers and a towel over one shoulder, and he keeps the hall. He lays out the tables, he manages the tanks, he knows which specimen is in which jar and why, and he keeps the stock — a grey steel almirah by the door with a hasp and a padlock, and inside it, in order, with the quantities written in chalk on the inside of the door: blades, probes, sutures, aprons, masks, and gloves.</p>
+                    <p>He writes the chalk numbers himself at the end of every week. He has done it since 1994.</p>
+                    <p>Nobody asked him anything for five days.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Ipshita Dutta was at the fourth table from the door with two of her batchmates and a half-dissected upper limb, and she came over the moment Haripada said my name, and the first thing she did was apologise.</p>
+                    <p>She was nineteen or twenty. Spectacles, hair tied back hard, the sleeves of her apron rolled to the elbow, and that particular grey around the eyes of a person who has not slept properly in four nights and has gone on going to class.</p>
+                    <p>"You came," she said.</p>
+                    <div class="dialogue">"We came."</div>
+                    <div class="dialogue">"I am sorry about the letter. The handwriting gets very bad at the end. I wrote it at two in the morning, and then I nearly did not post it."</div>
+                    <p>"Why did you post it?" said Kriti.</p>
+                    <p>"Because on Sunday a senior told me, to be kind, that I should let the police do their work and concentrate on my own." Ipshita Dutta took off her spectacles and cleaned them on her apron in exactly the way my grandfather used to. "And I went back to my room and I thought: I am the only person in this college who stood in that corridor and also knows what the inside of a neck looks like. There are four hundred of us who know what the inside of a neck looks like and I am the only one who was standing there."</p>
+                    <p>"Show me," said Ashani.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>She took us to the chart on the wall first, and then — having asked Haripada, who nodded — to the specimen jars at the end of the hall, and she did it in about six minutes with a pencil as a pointer, and I have never had anything explained to me so clearly before or since.</p>
+                    <p>A man shouts with his vocal cords. The cords sit in the larynx at the top of the windpipe, and to make a sound at all you must drive a column of air up through them from the lungs, and to make a loud sound you must drive it hard. That is all a shout is: pressure, from below.</p>
+                    <p>Make a hole in the pipe below the cords and the pressure goes out of the hole.</p>
+                    <p>"There is no column," she said. "The air goes out of the wound. You can hear it — it makes a sound like a small tap running, and it bubbles, and that is what I saw on Friday. There was blood on his shirt at the top of the chest and it was moving. Not spreading. <em>Moving</em>, in and out, with a froth on it. That is air coming out of a hole in a windpipe through blood."</p>
+                    <div class="dialogue">"How loud can a man be, with that?"</div>
+                    <p>"Hoarse. Breathy. Two feet away you would hear him and be frightened." She put the pencil down. "Sir, that corridor is about seventy feet long and that door is solid <em>sal</em> wood and two inches thick and it was shut. Ten people at the far end of it heard a man shout three times and then three times again, and they heard it well enough that every single one of them knew the words."</p>
+                    <div class="dialogue">"And how long after that wound could he have made any sound at all?"</div>
+                    <p>"Minutes. Not many." She hesitated, and then said the thing she had plainly been turning over for four days. "And he was not making any sound at all when I got to that door, because I was the eleventh person into that room and there were already lights on, and he was dead and he had been dead long enough that the blood at the edge had gone brown."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Dr Nandy did the post-mortem on Saturday at a quarter past ten in the morning, and he gave us an hour and twenty minutes of his Tuesday evening in a room at the Medical College with a steel table in it and four of us round it, and he began by being extremely rude to Inspector Basu, which I had been looking forward to since Monday.</p>
+                    <p>"Three days," he said. "Inspector, my report has been in your building since Sunday noon. Did anybody read past the cause of death?"</p>
+                    <div class="dialogue">"I read all of it."</div>
+                    <div class="dialogue">"Then you read paragraph nine."</div>
+                    <p>"I read paragraph nine on Sunday," said Basu, "and I did not understand what it was telling me, and I am here at seven o'clock in the evening because a second-year student wrote a letter to a cat."</p>
+                    <p>Dr Nandy looked at Ipshita Dutta for the first time, and then he pulled out a chair for her, which from that man was roughly the same as being given the Bharat Ratna, and she sat down on it and did not say one word for the next hour.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>There were eleven wounds. He took them in two groups, because, he said, they are two different events and a pathologist who mixes them up should be struck off.</p>
+                    <p>THE FIRST GROUP is one wound. It enters at the top of the left chest, just above the second rib, close to the junction with the breastbone. It travels downward and slightly inward. It is five and a half inches deep. It has opened the apex of the left lung and gone through the front wall of the trachea, and there is air in the tissues of the neck and the upper chest — which, Dr Nandy explained, with his hand flat on the table, is what happens when a punctured airway pumps air into a man's body instead of out of his mouth.</p>
+                    <p>The weapon was heavy, single-edged, about an inch and a quarter across the back, not a scalpel, not a kitchen knife — the wound track has a square shoulder at one end and a bruised crush at the surface, which means force, and means a thick blade driven in to the hilt by somebody who was not being careful.</p>
+                    <p>"That is a downward thrust," he said, "into the top of a chest, from in front and above, by somebody taller than him or standing over him, with weight behind it. He was five feet nine."</p>
+                    <p>THE SECOND GROUP is the other ten. Shallow — the deepest is an inch and a quarter. Fast. A narrow, very sharp, flat-ground blade: a surgical scalpel, and almost certainly a number ten or a twenty-two on a handle, which is what two thousand people on that campus carry in a tin.</p>
+                    <p>Four on the outer side of the left forearm. Two on the right. Two on the left shoulder. Two in the flank. Several of them parallel, in sets of two and three, through the shirt.</p>
+                    <p>"Those were not delivered by somebody trying to kill a man," said Dr Nandy. "Those were delivered at somebody who was already going down or already down, by a person who was swinging. There is no hesitation and no aim. I have seen that pattern perhaps nine times and in eight of them the person holding the blade was not in control of themselves."</p>
+                    <p>"Defensive wounds?" said Basu.</p>
+                    <p>"Not one. Not a single cut on either palm. Not on the web of either thumb. Nothing on the fingers." Dr Nandy turned the page round. "Which, Inspector, with ten slashing wounds on the outside of both forearms, is a contradiction, and it is the contradiction that paragraph nine is about."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Paragraph nine.</p>
+                    <p><em>Bruising of the lower face: a broad area of pressure bruising across the left cheek and the angle of the jaw and the upper lip, approximately the span of an adult hand, with a corresponding small laceration of the inner surface of the upper lip against the teeth. No injury to the nose. No petechiae of the conjunctivae.</em></p>
+                    <p>Nobody said anything, so he said it himself.</p>
+                    <p>"Somebody put a hand over that man's mouth. Hard, and from behind and to the left, and before he was bleeding, because there is no blood under the pressure mark. It is not smothering — I have been careful about that, there is nothing in the eyes and the nostrils are clear; he was breathing through his nose the whole time. It is a hand clamped on a mouth to stop a noise.</p>
+                    <div class="dialogue">"And then, while that hand was on his mouth and his arms were pinned against somebody's body, the heavy blade came down into the top of his chest. That is why there are no defensive wounds and ten cuts on the outside of his forearms. He never got a hand free. His arms were held in front of him, outward, and the scalpel went across them."</div>
+                    <p>"Two people," said Basu.</p>
+                    <div class="dialogue">"Two people at the very least, Inspector, and I will say that in any court in this state. One of them strong enough to hold a man of five feet nine and sixty-eight kilos still with one arm and drive a blade with the other. And one of them going at him with a scalpel in a way I would call frantic if I were allowed to use that word in a report, which I am not."</div>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Then the clock.</p>
+                    <p>He had taken the temperature at twenty-five minutes past one in the morning, in that room, with the ceiling fan off and the window shut and the ambient at nineteen degrees, which in November in Calcutta is a kind present to a pathologist. Rigor was established in the jaw and the neck and beginning in the upper limbs. The stomach held a meal eaten about three hours before.</p>
+                    <p>And the blood.</p>
+                    <div class="dialogue">"A man with that wound bleeds into himself as much as out of himself, so the pool is not large. But there was a pool, between the bed and the desk, on a stone floor. And by the time your photographer got to it, the margin of that pool — the outer two centimetres all the way round — was dry, brown and retracted, and the serum had separated at the edge and dried in a ring."</div>
+                    <div class="dialogue">"How long?"</div>
+                    <div class="dialogue">"On a cold stone floor in November? The edge begins to go in fifteen minutes. That ring takes an hour. I will give you a range and I will defend it: he was dead by eleven o'clock, and he was attacked, in my opinion, between a quarter past ten and three quarters past ten."</div>
+                    <p>Basu said: "The door was broken at four minutes to twelve."</p>
+                    <p>"I know," said Dr Nandy. "I have known since Saturday. I wrote the time of death in paragraph twelve and nobody telephoned me about it, because everybody in this city had ten witnesses and a ghost story and the one thing that nobody needed was a doctor's range."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>We sat in that room for a while without anybody saying anything, and then Ipshita Dutta spoke for the first time in an hour, to the table rather than to any of us.</p>
+                    <div class="dialogue">"So I was right."</div>
+                    <p>"You were right on Saturday morning," said Dr Nandy, "in a corridor, out loud, to a police officer, with no instruments and no file and no post-mortem, at the age of nineteen. I was right on Saturday at noon with a body open in front of me. There is a difference, and it is in your favour, and I am going to write a letter to your dean about it whether you like it or not."</p>
+                    <p>She did not like it. She said so for about four minutes. He wrote the letter on the Thursday.</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>It was Basu who put it together, out loud, in that room, and she did it in the voice of a woman watching a wall she has been leaning on for four days come down in sections.</p>
+                    <div class="dialogue">"Then at five minutes to twelve on Friday night, when ten people in that corridor heard a man shouting for help inside C-204, that man had been dead for about an hour and a quarter."</div>
+                    <p>"Yes," said Ashani.</p>
+                    <p>"Which means the three men who broke that door down did not interrupt anything.</p>
+                    <p>"Which means the window being latched at four minutes to twelve tells me nothing whatsoever about how anybody left that room at a quarter to eleven.</p>
+                    <p>"Which means the bolt on that door tells me nothing either, because anybody can bolt a door at eleven o'clock and leave by some other way at two minutes past.</p>
+                    <p>"And it means" — and here she stopped, and I watched her do the arithmetic that she had been carrying backwards for four days — "that the alibi I have been treating as the floor of this case is an alibi for the wrong hour. I have ten people accounted for at five to twelve. I have nobody accounted for at half past ten. Mr Ashani, I have not asked one single person in that building where they were at half past ten on Friday night."</p>
+                    <p>"No," said Ashani. "And neither has anybody else, and that is not an accident either."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>"Then what did ten people hear?" said Bhowmick.</p>
+                    <p>He had been quiet all evening. He asked it reasonably, as a man asking about the one thing that still did not work, and it is the right question and it was the whole of the next three days.</p>
+                    <p>"Sub-Inspector," said Ashani, "I do not know yet. But I know two things about it.</p>
+                    <p>"The first is that it was not a man with a hole in his windpipe, because Miss Dutta is correct and Dr Nandy has now said so twice.</p>
+                    <div class="dialogue">"And the second is in the postscript of a letter that a nineteen-year-old put underneath her own signature because she thought it was the weakest thing she had."</div>
+                    <p>He took it out of his jacket, where it had been since Monday, and read it out.</p>
+                    <p><em>The ten of us also all heard it twice. The same three shouts, twice over. I have been trying to remember whether a frightened man repeats himself in exactly the same way and I do not think he does.</em></p>
+                    <p>"Ten people heard a thing that said the same three words, in the same order, with the same gaps, twice," said Ashani. "A frightened man does not do that. A frightened man gets quieter, or louder, or he says a name, or he stops.</p>
+                    <div class="dialogue">"Whatever those ten people heard in that corridor on Friday night, Sub-Inspector, it was something that can say the same thing twice."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-2">&larr; Chapter 2</a><a href="#top">Back to top &uarr;</a><a href="#chapter-4">Chapter 4 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-4">
+                <h2 class="chapter-title">Chapter 4: The Twin Scalpels</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>"I have done this before," said Ashani, on Wednesday morning, in the corridor of Block C, and he said it with something close to distaste.</p>
+                    <div class="dialogue">"Done what?"</div>
+                    <p>"Looked for the person who invented a ghost." He had his hands in his pockets. "Ritwik, in July I asked a junior where he had first heard a story about a dragging sound, and that one question took me the rest of the way, and ever since then I have been unable to look at a hostel ghost without asking the same thing. Which means that this morning I am the most predictable man in this building, and anybody who has read a newspaper from July knows exactly what I am going to do first."</p>
+                    <div class="dialogue">"You think somebody planned for that?"</div>
+                    <p>"No," he said. "I think it does not matter whether anybody planned for it. A tool that everybody knows you own is not a tool, it is a signpost."</p>
+                    <p>Nevertheless, he spent two days on it, and it gave us the most important thing in the case, and it did not give it to us in the shape he expected.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The Twin Scalpels, as eleven hundred people believed it in November, had four features.</p>
+                    <p>One. Two students of this college, a man and a woman, in love, found out, and expelled on the same morning in the early eighties, who walked into the Old Anatomy Block that night and were never seen again.</p>
+                    <p>Two. They come for anybody in Block C who cries for help three times at midnight.</p>
+                    <p>Three. You hear it twice. Once for each of them.</p>
+                    <p>Four. One of them cuts deep and the other one cuts fast.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Dr Amal Guin was an undergraduate of that college from 1981 to 1986 and had lived in the hostel for all five years, and when Kriti asked him on Wednesday afternoon whether the story was old, he laughed for the first time in five days.</p>
+                    <div class="dialogue">"Old? I heard it in my first week. From a third-year who wanted my dinner."</div>
+                    <div class="dialogue">"Tell it to me as you heard it."</div>
+                    <p>"There is not much to tell." He leaned back. "Two students were expelled for being — well. In 1981 it did not take very much. They went into the old block at night and nobody saw them again, and the story is that they are still in it, and that if you hear somebody cry out in Block C after midnight you should not open your door, because the thing crying out is not the one you should be worried about."</p>
+                    <div class="dialogue">"And the three cries?"</div>
+                    <p>Dr Guin thought about it. "No."</p>
+                    <div class="dialogue">"And the twice over?"</div>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"And one cutting deep and one cutting fast?"</div>
+                    <p>Dr Guin sat up.</p>
+                    <p>"No," he said. "No. Madam, in five years in that building and nine years as its superintendent I have never heard anybody say that. There are no — there is nothing about <em>cutting</em> in it at all. It is a story about not opening your door."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Kriti spent Wednesday evening and the whole of Thursday morning on that, and I went with her, and it was the dullest and best work anybody did on this case.</p>
+                    <p>She found the old version four times, independently, in four places.</p>
+                    <p>In the bound volumes of the college magazine in the library — a jokey half-page in the 1991 Fresher's Number, under the heading WHAT THEY WILL TELL YOU IN YOUR FIRST WEEK, which gives it in six lines, with no cries, no count and no blades.</p>
+                    <p>I am going to copy out that half-page, because Kriti photographed it and because it is the whole case in sixty-one words written by a student thirty-three years ago who thought he was being funny.</p>
+                    <p><em>3. THE TWIN SCALPELS. Two of our illustrious predecessors were sent down in '81 for the crime of being fond of each other, walked into the Old Anatomy Block that same night and have not been seen since. If you hear anybody calling out in Block C after midnight, our seniors advise that you keep your door shut, on the grounds that whoever is doing the calling is not the one to worry about.</em></p>
+                    <p>No three. No twice. No deep and no fast.</p>
+                    <p>The library has those bound volumes from 1963 and they are catalogued and nobody had opened the 1991 volume since 2009, which is in the issue slip pasted inside the back cover, and which is the only piece of paper in this entire case that anybody enjoyed finding.</p>
+                    <p>Kriti spent four hours in that library and she did it the way she does everything, which is forwards: 1979 to 1999, every Fresher's Number, every annual issue, looking for any mention at all. There are three. The 1991 half-page; a line in a 1986 editorial complaining that the hostel's ghost stories were being used to frighten first-years, which is as close as that college ever came to an official position on the matter; and, in 1997, a poem.</p>
+                    <p>I am not going to reproduce the poem.</p>
+                    <p>From a retired laboratory technician in the physiology department who had been a hostel cook's assistant in 1984, who told it to her in Bengali, in a version in which the two of them are not even murderers, only sad.</p>
+                    <p>From Haripada in the dissection hall, who said he had heard it since he joined, and who said, with enormous contempt, "Dada, in those days the story was about love. Now these children have put knives in it."</p>
+                    <p>And from an alumnus in Durgapur, whom she telephoned on Thursday morning out of a 1998 directory and who talked to her for forty minutes and remembered it exactly as Dr Guin did, and who said, at the end, the sentence Kriti wrote down and underlined:</p>
+                    <div class="dialogue">"The whole point of it was that you must not open your door. If you open your door you are in it."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Then she did the other half, which was to find how many cries and how many times and how many kinds of cutting had got into it, and when.</p>
+                    <p>She got that from the hostel's own group on the telephone — a WhatsApp group of sixty-one members called BLOCK C FEST 24, which Dr Guin had been added to in the first week of November and had never once read, and which he gave her access to in about four seconds flat.</p>
+                    <p>The story is in that group eleven times between the sixth and the twenty-third of November.</p>
+                    <p>On the sixth it appears in its old form, in one line, as a joke about the washroom light.</p>
+                    <p>On the eleventh somebody says <em>three times, they say — three cries and then it comes</em>.</p>
+                    <p>On the fourteenth somebody says <em>and you hear it twice, na? Once for each of them.</em></p>
+                    <p>On the eighteenth somebody says, in Bengali, <em>one of them cuts deep and one cuts fast, that is how you know which one got you.</em></p>
+                    <p>By the twenty-second there are forty-one messages about it in four days, and two of them are from people asking, seriously, whether they should move out of the block.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>"So somebody built it," said Basu, on Thursday evening.</p>
+                    <p>"Somebody added three features to a forty-year-old story in three weeks," said Ashani, "and the three features are: that it comes after three cries, that you hear it twice, and that one of them cuts deep and the other cuts fast."</p>
+                    <p>He put three fingers down on the table one at a time.</p>
+                    <p>"Three cries. The thing ten people heard was <em>help, help, help</em>.</p>
+                    <p>"Twice over. They heard it twice.</p>
+                    <p>"One deep and one fast. There is one deep wound and ten fast ones, by two different blades, in two different hands.</p>
+                    <div class="dialogue">"Inspector, that is not a rumour. A rumour grows in the direction of being frightening. This has grown in the direction of a particular Friday night in a particular room. Somebody wrote the specification of this murder into a ghost story three weeks before committing it, so that when it happened, eleven hundred people would already know what it meant."</div>
+                    <p>Nobody said anything for a while.</p>
+                    <p>"Then whoever put those messages in that group—" said Bhowmick.</p>
+                    <p>"Yes," said Ashani. "And that is the part that will not work, and you should hear it from me now rather than in a month."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>The eleven messages were sent by nine different people.</p>
+                    <p>The <em>three cries</em> line on the eleventh came from Ritoja Sen of C-209, who is in the file as statement number eight, who got it, she said, from a conversation at the canteen counter in which four people were talking at once, and who could not say which of them had said it.</p>
+                    <p>The <em>twice over</em> line on the fourteenth came from Nilay Das — the first-year, statement number six, the boy who had been painting a board in the corridor and had no more to do with this than the paint — who said he had heard it from "a senior, I think Sayan-da".</p>
+                    <p>And the <em>one cuts deep and one cuts fast</em> line on the eighteenth came from a second-year in another block entirely, a girl who had never met the dead man, who said she had heard two girls saying it in the queue at the dispensary and had thought it was "a nice detail".</p>
+                    <p>"That is what they look like," said Ashani, "and it is beautifully done, and I want you to see how it is done, because it is the same method as the crowd in that corridor. Nobody wrote any of those three lines into that group. Somebody <em>said</em> them, out loud, two or three times each, at a canteen counter and in a queue and in a corridor at midnight, to people who would pass them on — and then those people wrote them down, in their own words, in their own names, from their own memories, and the record now shows nine students inventing a ghost story between them."</p>
+                    <p>"Then there is nothing in it," said Bhowmick.</p>
+                    <p>"There is one thing in it," said Kriti.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>She had been quiet for most of that meeting, and she had her own notebook open, and she read out of it.</p>
+                    <p>"Nilay Das, first year, said he heard <em>you hear it twice</em> from Sayan-da. I went and asked Sayan Ghosh about it on Thursday afternoon, in the corridor, with two of his friends there, very casually, because I wanted to see what he would do with it.</p>
+                    <p>"He laughed. He said yes, probably, he had heard it from Dipanjan-da, who was a final-year last year and has gone to a hospital in Bangalore.</p>
+                    <div class="dialogue">"I telephoned Dipanjan in Bangalore at six o'clock this evening."</div>
+                    <p>She turned the page.</p>
+                    <div class="dialogue">"He has never heard the story in his life. He is from Siliguri, he lived in Block A for five years, and he had to ask me twice what the Twin Scalpels were."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>I want to put down what that did and did not mean, because Basu made Kriti say it out loud, which was the correct thing to do.</p>
+                    <p>"It means he told a lie about where a rumour came from," said Kriti.</p>
+                    <div class="dialogue">"To you, in a corridor, on a Thursday, with his friends listening, four days after his hostel-mate was murdered and nine hundred people had decided it was a curse."</div>
+                    <div class="dialogue">"Yes."</div>
+                    <div class="dialogue">"If I put that in front of a magistrate he will say that a young man was asked an awkward question and gave the first name that came into his head to look less foolish, and the magistrate will be right."</div>
+                    <p>"Yes," said Kriti. "That is why I am not putting it in front of a magistrate. I am putting it in front of you, and then I am going to go and do the thing I told you about last night."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>The two red herrings came apart on the Thursday, and I am setting them down here, because both of them have been in this account since Monday and because both of them are the reason this case took five days instead of two.</p>
+                    <p>ANJALI BOSE had pushed a folded sheet of paper under the door of C-204 at half past nine on Friday night, and had denied it twice, and had admitted it on Sunday, and the paper has never been found.</p>
+                    <p>On Thursday she told Basu what was in it, in a room with a lady constable and the door shut, and then wrote it out again from memory and signed it. It was four lines long. It said that she had copies of everything he had sent her in April, that she had put them with a lawyer, and that if he came near her in a corridor one more time she would take them to the Principal and to the police and not to him.</p>
+                    <p>"It is not a threat to kill a man," said Basu, afterwards. "It is a woman putting a fence up. And she lied to me twice about it for the reason that every one of them lies to me about everything, which is that she was frightened of what the college would do to her for having been in his room in April."</p>
+                    <p>She was in the corridor at five to twelve in front of nine people. She has no account at all of half past ten, because she was alone in her room with headphones on, which is where that whole hostel was.</p>
+                    <p>DEEP ROY was on the roof of Block C from about twenty to eleven until a quarter past eleven, with two interns from Block A, smoking something that would have had all three of them out of that college in a week, which is why he had said he was asleep, and had gone on saying it for five days while the entire college decided he was a murderer.</p>
+                    <p>He gave it up on Thursday afternoon in about eleven seconds when Bhowmick told him, kindly, that he was not interested in the smoking.</p>
+                    <p>Both of the other two confirmed it. The sweeper who had seen him come down at a quarter past eleven confirmed it. And Deep Roy sat in that room with his head in his hands and said the thing that I have thought about more than almost anything else in this case.</p>
+                    <p>"I was on the roof. I was <em>on the roof</em>, right above him, for forty minutes." He looked up. "What time did it happen?"</p>
+                    <p>"About half past ten," said Bhowmick.</p>
+                    <p>"I was on the roof," said Deep Roy, "and I did not hear one single thing. Not a shout. Nothing. How can that be?"</p>
+                    <p>"Because somebody had his hand over his mouth," said Ashani, "and because that is the whole of what this is about. Mr Roy, three weeks ago a story went round this hostel telling eleven hundred people that when they heard a man cry for help in this building, they must not open their doors.</p>
+                    <div class="dialogue">"And at half past ten on Friday night, nobody in this building heard anything at all. And at five minutes to twelve, when they heard three cries, twice over, exactly as the story said they would, every single one of them came out and ran at a door."</div>
+                    <p>He looked at the ceiling of that small room, and at the floor above it.</p>
+                    <div class="dialogue">"They got the story the wrong way round on purpose. It was never about not opening your door. It was about making absolutely certain that this time, everybody would."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-3">&larr; Chapter 3</a><a href="#top">Back to top &uarr;</a><a href="#chapter-5">Chapter 5 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-5">
+                <h2 class="chapter-title">Chapter 5: High Quantity, Low Quality</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>On Wednesday evening Kriti telephoned her father and asked whether she could come to dinner, and whether she could bring the two of us, and whether he would mind talking about work at the table.</p>
+                    <p>I had been to that flat in Ballygunge once before, in September, a week after the hostel. I knew the stairs, and the smell of the stairwell, and the grille door, and the framed photograph of Kriti's mother in the passage with a fresh sandalwood garland on it, which is changed every Thursday and which nobody in that house mentions.</p>
+                    <p>What was different was that this time it was Kriti who had asked.</p>
+                    <p>She told us so herself, on the tram, in the flat voice she uses when she has decided something and does not intend to be discussed.</p>
+                    <div class="dialogue">"I want to say this once and then not again. In July I telephoned him in the middle of a case and did not tell anybody, and I have been ashamed of it for four months. In September I would not telephone him at all, and I was proud of that, and it was stupid, and a man with four convictions nearly went down for a murder he did not do while I was being proud."</div>
+                    <div class="dialogue">"Kriti—"</div>
+                    <p>"So tonight I am going to ask my father for something, in front of both of you, with my own mouth, because that is the difference between using a thing and hiding behind it." She looked out of the window. "And because he is the best interrogator in this city and I do not have four days."</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Deputy Commissioner Pradip Sanyal is a thin, quiet man with grey hair and reading glasses who speaks so softly that you lean forward to hear him. He ate very little. He let Ashani describe the whole of it — the corridor, the ten, the trachea, the clotted ring, the three cries and the twice over — without interrupting once, for about twenty minutes, exactly as he had in September.</p>
+                    <p>Then he put down his glasses and said: "What do you want, Kriti?"</p>
+                    <p>"Ten witnesses," she said. "Three of whom I think are lying and seven of whom I think are honest, and I cannot tell which is which, and if I get it wrong I will have called seven frightened children liars."</p>
+                    <p>"Then you do not want ten witnesses. You want to know how to take a crowd apart." He thought about it for a moment. "All right. You will not like the first part."</p>
+                    <div class="dialogue">"Go on."</div>
+                    <div class="dialogue">"The first part is that there is no such thing as ten witnesses. There never has been. In thirty-one years I have never once had ten witnesses to anything. I have had one witness and nine people who have heard him."</div>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>I wrote the rest of it down at that table, on the back of my hand first and then properly in the tram, and I am going to set it out as he said it, because Kriti used it two days later almost word for word and it is the reason this case closed.</p>
+                    <p>"Ten people who have seen a thing disagree about every detail and agree about the event. They will give you four different colours for one shirt and they will all tell you a man fell down. That is what truth looks like from the outside: a shapeless agreement about the middle and nonsense at the edges.</p>
+                    <p>"Ten people who have been <em>told</em> a thing are the other way round. They agree about the details — they agree too well, they use the same words, often in the same order — and underneath the details there is nothing at all, because there is nothing underneath a sentence you have been handed.</p>
+                    <p>"So never ask a crowd what happened. A crowd will give you its best story and it will be sincere.</p>
+                    <p>"Ask each one, separately, three things, and ask them in this order.</p>
+                    <p>"One. What did you do with your own hands? Not what did you see. What did your hands do, where did they go, what did they touch, who was next to you. Nobody rehearses that, because nobody thinks it is evidence.</p>
+                    <p>"Two. What could you not see? Give him permission not to have seen anything. An honest man will take that permission with both hands and tell you he was behind four people and saw nothing at all. A man who has been given a line will not be able to let go of it, because he has been given it precisely in order to say it.</p>
+                    <div class="dialogue">"Three. What have you got wrong? Ask him to correct himself. An honest man will correct one or two small things and feel better. The other kind will correct nothing, because he does not know which parts he is allowed to lose."</div>
+                    <p>He put his glasses back on.</p>
+                    <div class="dialogue">"And then write down, for every single one of them, where he was standing. Kriti, a man will lie to you about what he saw and tell you the truth about where he was standing, because he does not know that where he was standing is the evidence."</div>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Ashani did not say anything for about a minute, and then he said, to the tablecloth: "That is a better method than mine."</p>
+                    <p>"No," said Pradip Sanyal. "It is the other half of yours. You go at the room, which cannot lie but will not speak. I go at the people, who speak continuously and lie all the time." He began, slowly, to peel an orange. "The two halves have been shouting at each other across police stations for a hundred years and it is extremely tiresome. My daughter has the advantage of having been made to listen to both of them since she was nine."</p>
+                    <p>Kriti looked at her plate.</p>
+                    <p>At the door, as we were leaving, he held on to Ashani's hand for a moment, the way he had in September.</p>
+                    <p>"Three weeks of a ghost story and then a voice in a corridor," he said. "Mr Ashani. Whoever did this does not want anybody to be frightened. Frightened people lock their doors and stay in them. This one wanted a crowd, at one particular door, at one particular minute, and he knew exactly how to get one." A pause. "I have met four men in my service who understood crowds like that. Three of them were politicians."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>The audit was on Friday the first of December, in Dr Guin's office, from nine in the morning until twenty minutes past four, and Kriti did all of it. Ashani sat in the corner and said nothing, which cost him something. Basu came in at eleven and stayed.</p>
+                    <p>Seven interviews. One at a time. Nobody waiting in the corridor outside, because Kriti had asked for them to be sent for one by one from four different places so that nobody could compare notes on a bench.</p>
+                    <p>Three questions, in Pradip Sanyal's order, and then: where were you standing.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Here is the whole of it, in the order she took them, compressed to what mattered.</p>
+                    <p>FARHAN QURESHI, final year, C-201. One of the two honest shoulders on that door.</p>
+                    <p>Hands: on the door, then on the frame, then on the wall. "I was feeling along the wall for the switch, and so was Raghav, and he found it."</p>
+                    <p>Could not see: "Nothing. Nothing at all for — I don't know. Ten seconds? I had my hands out like a blind man."</p>
+                    <p>Got wrong: "I have been saying the window was locked. I did not look at the window. I have never looked at that window in my life."</p>
+                    <p>Standing: just inside the door, left-hand side.</p>
+                    <p>SHRUTI ADHIKARI, intern, C-210.</p>
+                    <p>Hands: "On the shoulders of the boy in front of me. I never went into the room."</p>
+                    <p>Could not see: "Anything. I was in the corridor the whole time. I saw the room when the light came on, over three people's heads."</p>
+                    <p>Got wrong: "That I saw a shadow. I did not see a shadow. Somebody beside me said something about a shadow and by the morning I had it in my head as something I had seen. I am sorry. I have been saying it for a week."</p>
+                    <p>Standing: corridor, behind four people.</p>
+                    <p>RITOJA SEN, third year, C-209.</p>
+                    <p>Hands: "I had my phone. I was trying to put the torch on and I could not find it, and then the light came on."</p>
+                    <p>Could not see: "Everything was black."</p>
+                    <p>Got wrong: "Nothing — no. Yes. I said in my statement that Siddharth was still moving. He was not moving. When the light came on I looked for one second and then I was sick in the corridor, and what I remember is a sound, and I think the sound was somebody else."</p>
+                    <p>Standing: doorway, right-hand side.</p>
+                    <p>DEV PRADHAN, second year, visitor, painting boards.</p>
+                    <p>Hands: "A paintbrush. I had a paintbrush in my hand the whole time and I put it down on the floor in the corridor, and in the morning it was still there and it had dried."</p>
+                    <p>Could not see: "I never got past the door."</p>
+                    <p>Got wrong: "I don't think I got anything wrong. I don't know anything."</p>
+                    <p>Standing: six feet down the corridor.</p>
+                    <p>And one line at the end, which Kriti wrote down because she writes everything down and not because either of us understood it that afternoon: "Didi, my phone was on the floor the whole time, propped against the paint tin. I was making one of those speeded-up videos of the board for the fest page. I never picked it up. It must have been on for an hour."</p>
+                    <p>ANJALI BOSE, final year, C-203.</p>
+                    <p>Hands: "On my own face, I think."</p>
+                    <p>Could not see: "I was at the back. I did not want to go in. When the light came on I did not look."</p>
+                    <p>Got wrong: "Everything I said about Friday until Sunday." She said that and then sat perfectly still and let it stand, which took more than most of them had.</p>
+                    <p>Standing: her own doorway, three doors away.</p>
+                    <p>SOUMYADEEP ROY, intern, C-205.</p>
+                    <p>Hands: "On that door, and then I fell over somebody's leg, and then I was on the floor on my hands and knees in the dark for about ten seconds, and I put my hand in it."</p>
+                    <p>Could not see: "I was on the floor. I did not see one thing in that room until the light came on, and then I was looking at my own hands."</p>
+                    <p>Got wrong: "I lied about the roof for five days and you know about the roof."</p>
+                    <p>Standing: on the floor, inside the door.</p>
+                    <p>NILAY DAS, first year, visitor, painting boards.</p>
+                    <p>Kriti kept him until last, on purpose, and gave him twenty-five minutes, and he is the reason this chapter exists.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>He was seventeen. He had been in that corridor because the first-years get the lettering, and he had a shirt with white paint on it which he had kept, unwashed, for a week, because somebody had told him it might be evidence.</p>
+                    <p>Hands: "A ruler and a pencil. I was doing the straight edge of the O."</p>
+                    <p>Could not see: "Nothing, didi. I was at the back and everyone is taller than me."</p>
+                    <p>Got wrong: and here he went red and said: "The shadow. Raghav-da said <em>did you see that thing go past the wall</em> and I said yes. I said yes because he said it to me." He looked at the table. "I have been telling everybody for a week that I saw it. My mother has told my aunt."</p>
+                    <p>And then Kriti asked him the fourth question, which was not on her father's list and which she asked, she told me afterwards, only because he had been so frightened of the third one.</p>
+                    <div class="dialogue">"Nilay. You were at the back with a ruler in your hand, which means you were the only person in that corridor who was not trying to get to the door. What did you hear?"</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>"The screams," he said. "Help, help, help. And then again, help, help, help."</p>
+                    <div class="dialogue">"Anything else?"</div>
+                    <div class="dialogue">"No."</div>
+                    <div class="dialogue">"Before them?"</div>
+                    <p>He opened his mouth to say no, and then stopped, and did the thing that nobody in that room had done all day, which was to go back inside his own memory and look at it properly, with a pencil still in his hand.</p>
+                    <p>"There was a — " He moved his fingers. "A little sound. Before. Like a <em>pop</em>. Like when the sound system comes on in the hall and there is that small noise before anything happens." He looked up. "A click and a bit of a hum. I noticed it because I thought somebody had plugged something in and the fuse was going to go again, because the fuse went on Wednesday when we were using the soldering iron."</p>
+                    <p>Nobody in that office moved.</p>
+                    <p>"How long before the screams?" said Kriti.</p>
+                    <div class="dialogue">"Not long. A second. Less."</div>
+                    <div class="dialogue">"From where?"</div>
+                    <p>"From the door," said Nilay Das. "From Siddharth-da's door. I was looking at the O."</p>
+                    <p>And then, because he had been asked three questions about being wrong and had got used to it, he said the other thing, all by himself, with no prompting at all, and it is in the file in his own handwriting with his own correction marks on it.</p>
+                    <div class="dialogue">"Didi, and the second time was the same as the first time. Exactly the same. I have thought about it because of my mother asking me, and I did not want to say it because it sounds stupid, but it was like the recording of the <em>Spandan</em> skit when we used to run it twice to check the levels. Same, same. Same gaps."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>Kriti thanked him, and told him that his shirt was not evidence and that he should let his mother wash it, and sent him out, and then she sat with her hands flat on Dr Guin's desk for a while.</p>
+                    <p>"Seven," she said.</p>
+                    <p>Basu said: "Say it in the order you will say it upstairs."</p>
+                    <p>"Seven honest witnesses. Of the seven, five never went into the room at all. Six of the seven could see nothing whatever between the door going in and the light coming on, and the seventh was on his hands and knees in the dark with his palm in a dead man's blood.</p>
+                    <p>"Not one of the seven looked at that window. Six of them have been saying for a week that it was latched from inside, and every one of the six got it from somebody shouting it in the dark.</p>
+                    <p>"Three of the seven have been describing a shadow on the wall, and all three of them got it from the same whisper, and one of them has been telling his mother about it.</p>
+                    <div class="dialogue">"And the only thing any of the seven contributed to this case that did not come out of somebody else's mouth is a seventeen-year-old at the back of the crowd with a ruler in his hand, who heard an electrical pop at that door one second before the first cry, and who says the second cry was identical to the first, and who did not want to tell me either of those things because they sounded stupid."</div>
+                    <p>She looked up.</p>
+                    <div class="dialogue">"The ten witnesses are three witnesses. Everything this case has been built on since Saturday morning — the sealed window, the untouched desk, the shadow, the man alive at five to twelve — comes from Raghav Menon, Nandini Rao and Sayan Ghosh. Nobody else in that corridor saw anything at all."</div>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>Ashani got up out of his chair in the corner, where he had not spoken for seven hours.</p>
+                    <p>"Inspector," he said, "I would like the room now. Tonight, with the light off."</p>
+                    <div class="dialogue">"It is a sealed scene and it is nine days old and it has had a photographer in it."</div>
+                    <div class="dialogue">"I know. I do not want the body or the blood or the bolt. There are only two things in that room that I want and both of them are about those thirteen seconds in the dark."</div>
+                    <div class="dialogue">"Which two?"</div>
+                    <p>"I want to look at the desk," said Ashani, "and I want to look at the rust on that window latch."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-4">&larr; Chapter 4</a><a href="#top">Back to top &uarr;</a><a href="#chapter-6">Chapter 6 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-6">
+                <h2 class="chapter-title">Chapter 6: Thirteen Seconds</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>They took the padlock off room C-204 at twenty past eight on Friday night, nine days after Siddharth Verma died in it, and Bhowmick stood in the doorway with a list and made us sign for every single thing we touched, which was correct of him and which I am glad is in the record.</p>
+                    <p>It is a small room. Nine feet by fourteen. A bed against the long wall, a desk under the window at the far end, a chair, a steel almirah, a shelf, a wooden peg behind the door, and a two-inch <em>sal</em> wood door with a bent iron tower bolt hanging off it by one screw.</p>
+                    <p>The floor between the bed and the desk had been washed by the police photographer's people after the body went, which is normal and which everybody always regrets. The outline of the pool was still there in the stone as a faint brown map that will be there until that building comes down.</p>
+                    <p>Midnight came in with us and went straight past all of it to the window.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Ashani began with the desk, and he spent eleven minutes on it before he said anything at all.</p>
+                    <p>It is a plywood table about four feet wide with a drawer and a raised shelf at the back, and on it, when the room was sealed, there had been: a lamp, a pen stand, a mug with pens in it, a plate with the remains of something, two notebooks, a laptop charger with no laptop, and — stacked along the back of the desk against the raised shelf, in two piles, spines out — eleven textbooks.</p>
+                    <p>The two piles are photographed in frames 31 and 32 of the police set, taken at about one in the morning, before anything was moved. <em>Gray's</em>, two volumes of <em>Harrison's</em>, a <em>Robbins</em>, a <em>Ganong</em>, four small clinical handbooks and two bound volumes of notes.</p>
+                    <p>The desk had not been dusted in a long time. That hostel is next to a courtyard and a main road, and in Calcutta in November the dust comes in grey and fine and lies on everything, and in nine days of a sealed room it had gone on lying there.</p>
+                    <p>Behind the second pile, in the gap between the back of the books and the raised shelf, there was a rectangle where there was no dust at all.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>"Ritwik," he said. "Photograph it before I put anything near it. Four frames, and then four with the torch along the surface."</p>
+                    <p>I did. I have those eight photographs. The rectangle is as clear as a stamp on an envelope: a clean grey-brown patch of plywood, with the fine dust lying thick and even all round it and a hard edge on all four sides.</p>
+                    <p>Then he measured it, three times, with the cloth tape out of his pocket.</p>
+                    <p>Three and a half inches by one and three-quarter inches.</p>
+                    <p>And then he found, inside the clean rectangle, four smaller marks: four small dust-free circles, one near each corner, about a quarter of an inch across, where something had stood with its weight on four little feet.</p>
+                    <p>"Four feet," said Kriti.</p>
+                    <p>"Four rubber feet, and a body three and a half by one and three-quarters, and perhaps two inches high, because the gap between the books and the shelf is two and a quarter and a thing that high will not go in on its side." Ashani sat back on his heels. "It was put down there at some point after that dust began to settle, and it was taken away again, and nothing has been put back in its place."</p>
+                    <p>"A clock," said Bhowmick, from the door. "A small clock. A travelling clock, a radio, a — these boys have all sorts of things."</p>
+                    <p>"Yes," said Ashani. "And when you have the family's inventory of what left this room and what the hostel register says he owned, we will be able to say whether anything that size is missing. I will tell you now that nothing of that size is on the list of what was in this room when it was sealed, because I read that list on the bus."</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>He did not say the word that evening. I want that noted, because at the time it irritated me beyond description, and because he was right not to say it.</p>
+                    <p>What he said was this, standing with his back to the window:</p>
+                    <p>"I am not going to name it. If I name it tonight, in front of four of us, then tomorrow morning we will all be looking for the thing I named and we will stop looking for anything else. So this is what the desk says and nothing more.</p>
+                    <p>"A small object, three and a half inches by one and three-quarters, standing on four rubber feet, was on that desk behind a stack of textbooks, where nobody sitting at the desk could see it and nobody standing in the doorway could see it. It was there long enough for the dust to settle round it. And it is not there now, and it is not in the police inventory, and it did not walk out of a sealed room.</p>
+                    <div class="dialogue">"And a seventeen-year-old boy standing at the back of a crowd with a ruler in his hand heard an electrical click and a hum from this doorway, one second before the first cry."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Then the window.</p>
+                    <p>The rear window of C-204 is an iron-framed casement, two leaves, opening inwards, with a flat stone sill about eight inches deep. The fastening is not a modern latch. It is the thing that building was given in 1974: a flat iron bar, about seven inches long and three-quarters of an inch wide, on a pivot screwed to the left-hand leaf, which you swing across horizontally so that its free end goes into an iron stirrup — a U-shaped loop — screwed to the right-hand leaf.</p>
+                    <p>That fastening had not been opened or closed, by the look of it, in years. It was orange with rust along the whole of its length, and the stirrup was orange, and the screws were orange, and the sill under it had the same fine grey dust as everything else in the room.</p>
+                    <p>Ashani lay down on the desk. I am not going to dress that up: he moved the mug and the pen stand, put a cloth down, and lay on his side on a dead man's desk with a torch in his hand and his face about four inches from that latch, and he stayed there for nine minutes.</p>
+                    <p>Then he said: "Bhowmick. Come and look at this, because you are going to have to tell a court that you looked at it yourself."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>There were three things on that window and I photographed all three from four angles.</p>
+                    <p>THE FIRST. Along the top surface of the iron bar, for about five inches of its length — from the pivot end towards the free end — the rust was <em>gone</em>. Not flaked; wiped. Scraped down to a dull grey-brown metal, in a band the width of the bar, with the orange scale still standing up in a ridge along both edges of the band, exactly the way the skin of a mango stands up on either side of a knife.</p>
+                    <p>THE SECOND. At the mouth of the stirrup, on the stone sill directly beneath it, there was a small heap of orange powder. A ridge of it, perhaps an inch and a half long, lying in a crescent, and — this is the part that matters, and it is why nine days of sealed room was a gift and not a problem — that powder was lying ON TOP of the fine grey dust of the sill, not under it.</p>
+                    <p>THE THIRD. On the sill, in the dust, under the arc that the free end of the bar sweeps through, there was a clean curved track, swept bare, with the dust pushed up into a little crescent at the end of it nearest the stirrup.</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>"Explain it," said Basu.</p>
+                    <p>"That bar was moved once, recently, and in one direction, and the direction is written on the sill." Ashani got down off the desk. "Inspector, pick up any rusted bolt in this building and push it home. The scale on the top of it is scraped off by its own travel through the stirrup and by the mouth of the stirrup, and the scale it loses falls directly under the stirrup, and the end of the bar sweeps a track through whatever dust is on the sill and heaps that dust up at the end of its travel.</p>
+                    <p>"Now pull one open. The same scraping happens, but the heap of rust is at the other end, where the bar comes out of the stirrup — and the dust crescent is at the other end of the arc, because the sweep is the other way.</p>
+                    <div class="dialogue">"And if you merely take hold of a bolt that is already closed and rattle it to check it — which is what statement number two says happened, and what six other statements repeat from statement number two — then you leave your hand's polish on the grip end, you leave the scale on the top surface alone, because the bar does not travel, and you leave no heap and no crescent at all, because nothing has moved through anything."</div>
+                    <p>He pointed at the sill.</p>
+                    <p>"There is a band of wiped scale along five inches of the top of that bar, a heap of its own rust on the sill under the mouth of the stirrup, and a swept crescent in the dust at the closed end of the arc. All three of those say the same thing and they can only say one thing.</p>
+                    <div class="dialogue">"That bar was pushed SHUT. Once. Recently. By somebody who was not wearing gloves on the part of the hand that touched it, because there is grease transfer on the grip end, and who did not grip it with their fingers, because there is no fingerprint on it anywhere — which means the heel of a palm, or a sleeve."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Sub-Inspector Bhowmick stood looking at that window for quite a long time.</p>
+                    <p>"Madam," he said at last, "I have had this case for nine days and I have written in my own report, three times, that the window was secured from the inside."</p>
+                    <p>"It was," said Ashani.</p>
+                    <div class="dialogue">"Sir?"</div>
+                    <p>"It was secured from the inside, Sub-Inspector. That is the thing that has been true all week and has told you nothing. Every word in your report is accurate." He put the tape back in his pocket. "It was secured from the inside at four minutes to twelve on Friday night, in the dark, by one of the ten people who had just come through that door."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>We did the thirteen seconds at about half past ten that night, and it was Basu's idea, and I think it is the only time I have seen her enjoy herself.</p>
+                    <p>She put Bhowmick and the constable and the three of us outside the door. She stood inside with a stopwatch and the light off, and told us to come in at the shout and do what the file says was done: Farhan along the wall feeling for the switch, Deep Roy down on his hands and knees over somebody's leg, Ritoja in the doorway with her phone, and the rest of us in the corridor behind.</p>
+                    <p>And then she said: "Thirteen seconds. Go."</p>
+                    <p>Thirteen seconds is a very long time.</p>
+                    <p>I will put that down as the finding, because it is the finding. A thing you cannot know from a file and can only know by standing in a dark room for it: thirteen seconds in a room where six people are shouting and one of them is on the floor is enormous. It is long enough to walk nine feet, put your palm on an iron bar and push it four inches. It is long enough to trip over a chair, reach behind a stack of textbooks, close your hand on something three and a half inches long, and put it in a pocket. It is long enough to do both of those things and still be standing in the middle of the floor saying <em>don't touch anything</em> when the light comes on.</p>
+                    <p>Kriti did the window in four seconds with the heel of her hand and her sleeve, in the dark, in a room she had been in twice, while four people shouted.</p>
+                    <p>Bhowmick did the desk, because he insisted on doing it himself, and he is a heavy man of twenty-eight and he did it in six seconds: two steps, down on one knee beside the chair as though he had tripped, right arm behind the stack of textbooks, hand closed, up, pocket. Then he stood in the middle of that floor with his hand in his pocket and said <em>don't touch anything</em> in a voice that carried out into the corridor, and one of the constables outside laughed and then stopped laughing.</p>
+                    <p>And the most useful thing in that whole experiment was not either of those. It was that when the four of us came through that door in the dark at a run, every single one of us did exactly what the seven honest statements say.</p>
+                    <p>I put my hands out in front of me like a blind man and stopped after four feet, which is Farhan Qureshi's statement.</p>
+                    <p>The constable went down over somebody's leg — mine — and was on his hands and knees for most of it, which is Deep Roy's.</p>
+                    <p>Ashani got two feet into the room and stood perfectly still, which is nobody's statement, and when I asked him afterwards why he had stopped he said: "Because I could not see the floor and I knew there was a body on it," which is the one thing none of the ten of them had the luxury of knowing.</p>
+                    <p>And Basu, who had the stopwatch and was already inside, said afterwards that from where she stood by the window she could not see a single one of us until the light came on. Not an outline. Not a movement. Four people in a nine-by-fourteen room at a distance of eleven feet.</p>
+                    <p>"That is the finding," she said, on the landing, writing it in her book. "Thirteen seconds, no light, six people, two of them shouting, one of them on the floor. I had my eyes open the whole time and I will say in any court that I could not have told you what the other five were doing with their hands."</p>
+                    <p>"And she lives in this corridor," she said afterwards, pulling her sleeve back down. "She has been in and out of this room for two years. She did not need to find anything. She knew where the window was and she knew that bar had not been moved in years, which is why nobody on earth would expect it to have been."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>Midnight had spent the whole evening on that desk, and twice I had taken her off it, and twice she had got back on.</p>
+                    <p>She was not interested in the clean rectangle. She was sitting on the sill, with her nose against the glass of the right-hand leaf, and when Ashani came back to the window at eleven o'clock she stood up and put one paw on the frame.</p>
+                    <p>He opened the casement.</p>
+                    <p>It swung inwards. The night came in, cold and smelling of the courtyard and the Old Anatomy Block, and sixty feet away there was nothing at all to see, because there is not one light on that side of that building and there has not been for years.</p>
+                    <p>And Midnight stepped up onto the sill, out of the window, and onto the concrete.</p>
+                    <p>"Ritwik," said Ashani, in a voice I did not recognise. "The torch."</p>
+                    <p>She was standing on the <em>chhajja</em> — the two-foot sunshade that runs in one unbroken concrete line along the whole of that floor, past every window of Block C, from the stairwell at the east end to the washroom at the west — with her tail up, entirely at home, looking back at us over her shoulder exactly as she had looked back at us from the washroom door on Tuesday afternoon.</p>
+                    <p>Then she walked eight feet west along it and sat down under the next window and waited for us to catch up.</p>
+                    <p>"She did that on Tuesday," I said. "In the courtyard. She went rigid and I told you she wanted to walk on it and you told me about your aunt's cat in Jamshedpur."</p>
+                    <p>"Yes," said Ashani. "I remember exactly what I said."</p>
+                    <p>He was leaning out of a dead man's window with a torch, following a cat along a two-foot road that went past eight bedroom windows to an unlocked washroom.</p>
+                    <p>"Four days," he said. "It has been lying along the outside of this building in a straight line for four days with a cat pointing at it."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-5">&larr; Chapter 5</a><a href="#top">Back to top &uarr;</a><a href="#chapter-7">Chapter 7 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-7">
+                <h2 class="chapter-title">Chapter 7: The Ledge</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>In daylight, on Saturday the second of December, the <em>chhajja</em> of the second floor of Block C is the dullest object in the world.</p>
+                    <p>Two feet wide. Cast with the building. Concrete, with the aggregate showing through where fifty monsoons have been at it, sloping very slightly outward so that the water runs off, and carrying along its whole length the particular grey-black crust that horizontal concrete gets in that city — soot, dust, moss in the corners, and, on the wall side, a thin unbroken strip of lighter grime where the rain never reaches.</p>
+                    <p>Eighteen feet above a flagged courtyard. Twelve windows along it. Eight feet from the window of C-204 to the window of C-205; forty-two feet from C-204 to the washroom at the west end.</p>
+                    <p>Four men from the Lalbazar photographic section and a fingerprint team spent the whole of Saturday on it, from a ladder and from the roof, and Bhowmick would not let any of us go out onto it, which was right.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>They found, in order from the east:</p>
+                    <p>Outside the window of C-204 — on the thin lighter strip of grime against the wall, which has nothing on it at any other point along that whole floor — three separate smears about nine or ten inches long, where somebody's foot had come down against the wall and dragged.</p>
+                    <p>A fourth smear directly below the sill, where somebody had sat on the ledge and shifted.</p>
+                    <p>Along the whole eight feet between C-204 and C-205, in the soft black crust — four partial impressions, flat-soled, with no tread pattern at all. Not a shoe print. Not a bare foot. A flat smooth sole, slightly textured, like the mark a polythene bag leaves if you stand on it on a dusty floor.</p>
+                    <p>Outside C-205 — Deep Roy's window, which was shut and curtained all that night — nothing on the sill.</p>
+                    <p>Along the next thirty feet, in a line, more of the same flat partials, nine of them, and in one of them the ghost of a seam running diagonally across the ball of the foot.</p>
+                    <p>And at the west end, on the stone sill of the common washroom window, which is the only window on that floor that nobody latches and nobody can latch because the stirrup was broken off before any of those students was born — a clean patch about fourteen inches wide in the middle of the sill, swept bare of its crust, with the crust pushed up into two ridges on either side.</p>
+                    <p>"That is where they came in," said Bhowmick.</p>
+                    <p>"That is where three of them came in," said Ashani, "one after the other, through the same fourteen inches."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>The nail is on the outer frame of the window of room C-204, on the right-hand leaf, about four inches up from the hinge.</p>
+                    <p>It is a wire nail, perhaps an inch and a half long, driven in at an angle and bent over, and it has been there long enough to have rusted into the iron around it. Haripada told us afterwards what every nail like that in that college is for: they knock them in to hang a wire, or a bag, or a bulb-holder, and then the thing goes, and the nail stays for forty years.</p>
+                    <p>Caught on the underside of the bend of that nail, when the photographers got to it at eleven o'clock on Saturday morning, there was a piece of blue material about four millimetres across.</p>
+                    <p>The laboratory had it on Monday. It is nitrile. It is the particular blue of the examination gloves that every medical college in this country buys by the carton, and the tear along one edge of it is a tear and not a cut, and on the inside surface of it there was sufficient material for a profile, and that profile is not Siddharth Verma's.</p>
+                    <p>I am going to leave what the laboratory eventually did with that four-millimetre scrap for the end of this account, because it took eleven weeks and because by then it only confirmed what a cat, a stopwatch and a chalk mark had already settled.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Deep Roy was on that roof from twenty to eleven until a quarter past eleven, which is to say that for the whole of the eight minutes in which three people walked forty-two feet along that ledge, he was eighteen feet above them.</p>
+                    <p>Bhowmick went up there on Saturday afternoon with him and the two interns from Block A and made all three of them sit exactly where they had sat.</p>
+                    <p>They had been on the far side of the water tank, in the lee of it, out of the wind, facing north over the parapet towards the main road and the lights of the tram depot — which is where you sit on that roof if you do not want to be seen from the hospital side, and where every student who has ever smoked anything on that roof has sat since 1974.</p>
+                    <p>The ledge they were sitting with their backs to.</p>
+                    <p>"Could you have heard them?" said Bhowmick.</p>
+                    <p>"On concrete? In slippers?" Deep Roy said, and then stopped, because he had been about to say something defensive and had heard it coming. "I don't know, sir. There is a pump on that roof and it runs at night. And we were talking." He put his hand over his eyes. "Forty feet. I was forty feet away and I was talking about the Mohun Bagan match."</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Haripada, in the dissection hall, keeps the stock in a grey steel almirah by the door with a hasp and a padlock, and writes the quantities in chalk on the inside of the door at the end of every week, and has done it since 1994.</p>
+                    <p>Two keys. One on a string round his own neck. One in the department office in a drawer that is not locked, and which the demonstrators and the senior students take when he is not there, because that is how every medical college in this country has always worked and nobody is going to change it now.</p>
+                    <p>Kriti asked him on Saturday evening, in Bengali, with me standing there like furniture, exactly one question: <em>Dada, when you counted on the twenty-fifth, was everything there?</em></p>
+                    <p>And Haripada took us to the almirah, and opened it, and showed us the inside of the door.</p>
+                    <p>He writes in two columns. The last Saturday's figure, and this Saturday's. In chalk, in Bengali numerals, in a hand that has been doing it for thirty years.</p>
+                    <p>Gloves, boxes of 100, blue nitrile: 18th November — 14. 25th November — 11.</p>
+                    <p>Overshoes, polythene, bags of 50: 18th November — 6. 25th November — 4.</p>
+                    <p>"Three boxes and two bags," said Kriti.</p>
+                    <p>"Three boxes of gloves and two packets of shoe-cover," said Haripada. "In one week."</p>
+                    <div class="dialogue">"Does that happen?"</div>
+                    <p>"Didi, it happens. One box, two boxes. The students take them for the wards, for the dog bites, for the chemistry, for everything. Who will I complain to?" He shrugged, and then he said the sentence, and he said it without any idea that he was handing anybody anything. "But I wrote it. On Saturday I wrote a note to the office, because three is too many, and in thirty-one years I have never once not written it when it was three."</p>
+                    <p>Kriti asked him two more questions, and because they were the right two I am putting them down with his answers.</p>
+                    <div class="dialogue">"Dada, who came into this hall that week?"</div>
+                    <p>And he told her, from memory, and then checked himself against nothing at all, because there is no register of who comes into a dissection hall: the second-year batch on the Monday and the Thursday; a demonstrator on the Tuesday with a visiting examiner; the sweeper every morning; a man from the central store on the Wednesday about a tank; three final-years who came to look at a specimen on the Thursday evening and whose names he did not know.</p>
+                    <p>And the festival sound boys on the Tuesday the twenty-first, for the seminar.</p>
+                    <div class="dialogue">"Which seminar?"</div>
+                    <p>"Department seminar, the monthly one, in the small theatre at the back of this block." Haripada waved his hand at the wall. "They came with the microphone and the stand and the wires. Two boys. They were setting up from four o'clock and the seminar was at five and they came back at seven to take the things away."</p>
+                    <div class="dialogue">"Do you know their names?"</div>
+                    <p>"Dada," said Haripada, with enormous patience, "do I know the names of the sound boys?"</p>
+                    <p>He knew one of them by sight. When Bhowmick brought him four photographs on the Monday he picked Sayan Ghosh out of them in about two seconds, and said what he had said to Kriti, which is that the boy had been in and out of that block all that week with a cable over his shoulder, exactly as he had been in and out of every block in that college all that month, because that is what the head of the festival sound team does in November.</p>
+                    <p>"Which is the whole of it," said Ashani afterwards, outside, in the dark. "He had the only completely innocent reason in that college to be anywhere, at any hour, carrying a bag. He has had it since the first week of November and he will have it until February. Nobody looks at a boy with a cable."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>He had. It is in the departmental correspondence register of the Department of Anatomy, Rajendra Nath Medical College, dated the twenty-fifth of November, the day after the murder, in Haripada's own hand, in Bengali.</p>
+                    <p><em>To the office. Stock short this week: gloves 3 boxes, shoe-cover 2 packets. Last week also 1 box short. Kindly instruct. — Haripada Sardar, hall attendant.</em></p>
+                    <p>Nobody had read it. It had been initialled by a clerk on the twenty-seventh and filed.</p>
+                    <p>Basu sat and looked at that register for a while on Monday morning. Then she said, to nobody in particular: "Nine days. Four officers. A hundred and ten statements. And the only written record in this entire college of anything being taken out of that anatomy block in the week of the murder was made the next morning by the man who sweeps the hall, because he has done it every Saturday since 1994."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>And then we lost the whole of it, and I want to set that down properly, because every account of this kind pretends that evidence accumulates, and it does not: there is always a morning on which you find out what was destroyed while you were asleep.</p>
+                    <p>The Old Anatomy Block has, on its north side, a bay with a roller shutter and four wheeled bins in it, yellow and red, with the biohazard trefoil on them. That is where the anatomy block and the dissection hall put their sharps boxes and their soiled disposables and their gloves and their gowns and everything else that a medical college is not allowed to put anywhere else.</p>
+                    <p>It is not locked. It cannot usefully be locked, because people come to it at all hours with things in their hands.</p>
+                    <p>It is cleared by a contractor's van between five and six o'clock in the morning, every morning except Sunday, and it goes twenty-two kilometres to an incinerator at Dhapa and is burned at eleven hundred degrees the same day, and the contractor's paperwork is in excellent order.</p>
+                    <p>The bins were cleared at ten minutes past five on the morning of Saturday the twenty-fifth of November, five and a half hours after Siddharth Verma died, by a van that had been doing it six days a week for four years.</p>
+                    <p>Two weapons. Three pairs of gloves. Three pairs of polythene overshoes. Three dark hoodies, if they were in there. Everything in this case that could have had a name on it went into a furnace at Dhapa on Saturday morning while twelve students sat in a common room in Block C telling a lady constable about a curse.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Basu took that very badly, and she took it badly in the way that good officers do, which is silently and entirely about herself.</p>
+                    <p>"The bins were four hundred feet from that room," she said. "I was in that building at half past one in the morning. If I had walked round the north side of the anatomy block at two o'clock on Saturday morning with a torch, I would have had all of it in my hands."</p>
+                    <p>"On Saturday morning at two o'clock," said Ashani, "you had a dead student, a hysterical hostel and ten witnesses telling you that he was alive and screaming at five minutes to twelve in a sealed room. There was no reason on earth to look at a waste bin in another building. That is what the ghost story was for, Inspector. Not for frightening anybody. For pointing you at a locked room for forty-eight hours while a van came at five o'clock."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>So on Monday the fourth of December, eleven days after the murder, this is what we had.</p>
+                    <p>We had a time of death that made the whole of the eleven-fifty-five story irrelevant, and therefore no alibi for anybody for half past ten.</p>
+                    <p>We had a corridor of ten witnesses that was really three witnesses and seven honest children.</p>
+                    <p>We had an iron bar whose own rust said it had been pushed shut once, recently, in one direction, and a dust rectangle on a desk where something three and a half inches long had stood on four rubber feet and was now gone.</p>
+                    <p>We had a two-foot road along the outside of that building, with three foot-smears against the wall below a dead man's window, nine flat polythene partials along forty-two feet of soot, a swept patch on the sill of a washroom nobody can lock, and four millimetres of blue nitrile on a forty-year-old nail.</p>
+                    <p>We had three boxes of gloves and two packets of overshoes missing out of a padlocked almirah, written down the next morning in chalk and in a register by a man nobody had asked.</p>
+                    <p>And we had an electrical click and a hum, one second before a voice that said the same three words twice.</p>
+                    <p>What we did not have was one single object with a name on it, or one single thing to put in front of three third-year students who had been the bravest people in that corridor.</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>"Three things," said Ashani.</p>
+                    <p>We were in the canteen of that college at nine o'clock on Monday night, which was the only place that was warm, with the shutters half down and the boy stacking chairs around us.</p>
+                    <p>"Inspector, everything they made has been burned, and everything they said has been repeated by seven honest people who will go into a witness box and repeat it again. So there are exactly three things left, and all three of them are still inside that college tonight.</p>
+                    <div class="dialogue">"The first is four seconds of sound, because whatever said <em>help, help, help</em> twice did not invent those words. It got them from somewhere, and in this college, in the week of a festival, there is only one place a four-second recording of a man shouting for help can have come from."</div>
+                    <div class="dialogue">"And the second?"</div>
+                    <div class="dialogue">"The second is the object off that desk. It left that room in somebody's hand at four minutes to twelve on the twenty-fourth of November, and a van came at ten past five the next morning and took away everything in a bin — but a thing you have just used, in the dark, with ten people round you and a warden coming up the stairs, does not go into a bin four hundred feet away in another building. It goes into a pocket. And at eleven fifty-nine that night the superintendent of Block C put all ten of those people into one room and shut the door and kept them there until twenty past one in the morning."</div>
+                    <p>Basu put her cup down.</p>
+                    <div class="dialogue">"And the third?"</div>
+                    <p>"The third," said Ashani, "is the rust."</p>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-6">&larr; Chapter 6</a><a href="#top">Back to top &uarr;</a><a href="#chapter-8">Chapter 8 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-8">
+                <h2 class="chapter-title">Chapter 8: What He Had On People</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Siddharth Verma had been in that college for five and a half years and in that hostel for all of them, and he had built, out of nothing but other people's fear, the most efficient small business I have ever had described to me.</p>
+                    <p>It had three parts, and Kriti took four days to get the whole of it, almost entirely by sitting down with people one at a time and saying very little.</p>
+                    <p>The first part was examinations. He sold question papers, or what he said were question papers, for the internal assessments and for two of the university papers. Some of them were real. The ones that were real came out of the academic section of that college, from a clerk of twenty-two years' standing named Bijoy Sarkar, who had a daughter's wedding in 2021 and a loan, and who was arrested on the eleventh of December and who wept in a police station for two hours and then wrote out eleven pages.</p>
+                    <p>The second part was the first-years. There is a word for what he did to them and the college's own committee has since used it, and I am not going to go through it here except to say that two of the three people who killed him had been first-years in Block C in 2019 and 2020.</p>
+                    <p>And the third part was the one that mattered, and it was not about money at all. It was collection. He gathered things about people — a photograph, a certificate, a signature, a sentence said in a ward round — and he kept them, in the way that other people keep stamps, against the day when a particular person might be worth something to him.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>What he had on NANDINI RAO was eleven pages of a clinical logbook.</p>
+                    <p>A clinical logbook is the record a medical student keeps of every case she has seen and every procedure she has assisted at, signed off by the house staff, and it is the thing on which she is allowed to sit her final examinations. Hers was genuine. Every case in it was a case she had actually seen; three of the house staff have since said so in writing.</p>
+                    <p>What Siddharth Verma had was eleven photographed pages of it with four signatures on them that he had got Bijoy Sarkar to tell him were being questioned, and a typed complaint, unsigned and unsent, alleging that she had fabricated nine of her cases — and the thing about such a complaint, as the Principal explained to Basu with his head in his hands, is that it does not have to be true. It has to be received. An allegation of logbook fraud against a final-professional candidate suspends her from the examination while it is enquired into, and the enquiry takes a year, and in that year the batch goes on without her.</p>
+                    <p>She was the topper of her year. She had been the topper of every year since she was eleven. Her father is a schoolteacher in Rourkela.</p>
+                    <p>In October he asked her for sixty thousand rupees. In November he asked her for the same again, and then, on the nineteenth of November, for something that she wrote down afterwards in three words in a letter she never sent either, and which Basu read out once in a closed room and never again.</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>What he had on SAYAN GHOSH was forty-one photographs of Sayan Ghosh's sister, who is nineteen and in the second year of a college in Kalyani, and which he had got out of a hacked account in September in a way that had nothing to do with either of them.</p>
+                    <p>He wanted the pharmacology paper. Sayan Ghosh ran the festival sound team and knew everybody and could get into any room in that college with a cable over his shoulder, and what Siddharth Verma wanted from him was access to a particular office on a particular evening in December.</p>
+                    <p>Sayan Ghosh had said no twice. The second time, on the twenty-first of November, Siddharth Verma sent four of the photographs to Sayan's own telephone at two o'clock in the morning with no message at all.</p>
+                    <p>That is on Sayan Ghosh's telephone. It is the only piece of this that was never in any doubt from the first week, and it is the reason that when the three of them were finally charged, the newspapers in that city ran the story the way they did, and the reason that I have had to think very carefully about every sentence in this chapter.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>And what he had done to RAGHAV MENON was not to Raghav Menon at all.</p>
+                    <p>Ishaan Pillai was Raghav's roommate from his first day in that college. They came from the same school in Kochi. In their second year Siddharth Verma decided that Ishaan Pillai was worth collecting, and over fourteen months he took about ninety thousand rupees off him, in instalments, and then a signature on a blank sheet, and then, in July, something else.</p>
+                    <p>In September Ishaan Pillai was suspended from the college for two terms, on a complaint about a forged attendance sheet, which he had not forged.</p>
+                    <p>On the twenty-ninth of September he took forty-one tablets of something he had taken out of a ward trolley, in a room in Block C, and Raghav Menon came back from athletics practice at nine o'clock at night and found him, and carried him down two flights of stairs himself because the lift in that block has never worked, and across the courtyard to the emergency, and he is alive, and he is at home in Kochi, and he has not come back.</p>
+                    <p>Raghav Menon telephoned his friend's mother that night from a corridor outside an emergency room. Bhowmick, who had to take that statement, said afterwards that it was the only interview in his nine years in which he had asked for a break himself.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>So that was what Siddharth Verma had, and the trouble with it — and Basu said this on the Tuesday, flatly, the way she says the things that are about to cost her a week — was that he had it on nineteen people.</p>
+                    <p>Nineteen. Kriti's list, when she finished it on the Monday, had nineteen names on it and she was not confident that it was complete. Four of them had paid him money in the last six weeks. Two had left the college. One had been to the Principal in July and had been told to be careful about what she said.</p>
+                    <p>I sat in on four of those nineteen interviews and I am going to put down one of them, with the name taken out at her own request, because the file compresses it to eleven lines and because it is the reason I have never been able to think about this case as a puzzle.</p>
+                    <p>She was a third-year. She came in, sat down, and said: "Is this about the money or the photographs?"</p>
+                    <p>Kriti said that it was about whatever she wanted it to be about.</p>
+                    <p>"Then it is about neither, because he never got anything off me." She put her bag on the floor. "I went to the Principal in July. I had the messages and I took printouts because I knew he would ask for proof, and I sat in that office for forty minutes.</p>
+                    <div class="dialogue">"He was kind. I want to be fair; he was kind and he gave me tea. He said that these are serious allegations against a final-year student, and that if I wished to make them formally there would be an enquiry, and that the enquiry would call me and would call him, and that both our names would be in it, and that it would take some months. And then he said: <em>think carefully about what this will look like for you.</em>"</div>
+                    <div class="dialogue">"And what did you do?"</div>
+                    <p>"I said thank you and I went back to the hostel and I deleted the printouts." She looked at the table. "And in November a girl in my batch asked me whether I had ever gone to the Principal about him, and I said no."</p>
+                    <div class="dialogue">"Why did you say no?"</div>
+                    <p>"Because by then I had understood what going to the Principal was," she said, "and I did not want her to waste July the way I had."</p>
+                    <p>Kriti asked her, at the end, whether she knew which girl in her batch it had been.</p>
+                    <p>"Nandini," she said. "It was Nandini. She asked me in the queue at the canteen. I thought she was asking because she was frightened of him."</p>
+                    <h3 class="part-title">Part 5a</h3>
+                    <p>"Nineteen people with a motive," said Bhowmick, "in one hostel."</p>
+                    <p>"Which is why nobody has got anywhere for eleven days," said Basu. "It is the same problem I had in July with a man everybody in a hostel hated, Mr Ashani, and you solved that one by shortening the list. Shorten this one."</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>He did it on a sheet of paper on the canteen table, and it took him about six minutes, and it is the only piece of arithmetic in this entire case.</p>
+                    <p>"Four conditions," he said. "Not one of them is a motive, because the motives are the one thing we have too many of.</p>
+                    <p>"One. The person knew Siddharth Verma well enough to be let into that room at half past ten at night with the door shut. He opened it himself; there is no forcing anywhere on it, and he was on his feet by the desk when he was taken from behind.</p>
+                    <p>"Two. The person was inside Block C, on that floor, between a quarter past ten and eleven o'clock, and can reach the second-floor washroom window along that ledge — which, Inspector, is a two-foot concrete shelf eighteen feet up, and you and I would do it and so would most of the people in that hostel, but not all of them, and I want the names of the ones who could.</p>
+                    <p>"Three. The person was in that corridor at five minutes to twelve, visibly, in front of witnesses. Not nearby. In it, and seen in it, because the whole purpose of the thing was to be seen in it.</p>
+                    <p>"And four — " he put the pencil down — "the person was in the front three into that room in the dark, because everything this case has believed since Saturday morning came out of the mouths of the people who got there first, and a thing that was designed to be believed by a crowd had to have somebody standing in the middle of the crowd saying it."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>The nineteen names went through those four conditions on a single sheet of foolscap in a canteen with the shutters half down.</p>
+                    <p>Condition one took out eleven of them straight away, because the dead man did not open his door at half past ten at night to a first-year he was bleeding or to a girl he had frightened in July; and on that night, with sixty thousand rupees of somebody's money expected, he opened it to people who were bringing him something.</p>
+                    <p>Condition two took out three more, including both of the two who had left the college and one who is in a plaster cast.</p>
+                    <p>Condition three — in the corridor, seen, at five to twelve — left four.</p>
+                    <p>And condition four left three.</p>
+                    <p>Raghav Menon. Nandini Rao. Sayan Ghosh.</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Nobody said anything for a while. The boy stacking chairs went on stacking chairs.</p>
+                    <p>"That is not evidence," said Basu at last.</p>
+                    <p>"No," said Ashani. "It is a list of three names arrived at by four conditions, all four of which are sound, and any defence counsel in this city will take that sheet of paper away from me in nine minutes, because the fourth condition is circular — I have said that whoever did it must be the person who was in front, and then concluded that the people who were in front did it."</p>
+                    <div class="dialogue">"Then why have you written it?"</div>
+                    <p>"Because it is the same three names that Kriti reached on Friday from seven interviews about hands, and the same three names on statements one, two and three, and the same three who between them found a light switch, a window latch and a chair to fall over." He folded the sheet. "Inspector, four independent methods have now produced the same three people. That is not proof. But in my experience it means you have stopped looking for them and started looking at them."</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>There were two more things that week and I am putting them both here, because both of them are about the room and neither of them is about those three.</p>
+                    <p>THE LAPTOP. Siddharth Verma owned a laptop. There is a charger on that desk with nothing on the end of it; the hostel register has the make and the serial; it last authenticated on the college network at thirty-one minutes past ten on the night of the twenty-fourth, which is within the hour he died; and it has never been seen since.</p>
+                    <p>The police read that for eleven days as a robbery — somebody came in, killed him, took the laptop, and the ghost story grew up round it afterwards.</p>
+                    <p>"It is the opposite," said Ashani. "Nothing else in that room was touched. His wallet was on the shelf with four thousand rupees in it and his watch was on the desk. One object left that room, and it was the one object in the world that had a photograph of a nineteen-year-old girl in Kalyani on it, and eleven pages of somebody's clinical logbook, and the account of what was done to a boy from Kochi.</p>
+                    <div class="dialogue">"Inspector, that is not a thief. That is three people taking back the only part of him that could still hurt them."</div>
+                    <p>THE PRETEXT. And on the Tuesday evening, Kriti found in Nandini Rao's own bank statements — which she had provided herself, voluntarily, in the first week, because she had nothing to hide and had been very helpful — a cash withdrawal of sixty thousand rupees on the twenty-third of November, the day before the murder.</p>
+                    <p>That money has never been found. It was not in that room.</p>
+                    <p>"She withdrew it," said Kriti. "Of course she withdrew it. He had asked for it and she had to be able to stand in that doorway at half past ten at night with it in her hand, because that is the only reason on earth that a man like that opens his door to the three of them at once."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>"So we know the whole of it," I said, walking back across that courtyard at about eleven o'clock that night. The Old Anatomy Block was completely black, as it had been every night of that week, and the ledge ran along the second floor of Block C above us with a single light burning in the washroom at the end of it.</p>
+                    <p>"We know all of it and we can prove none of it," said Ashani. "Which is exactly where I was on the fourth day in September, and I want to say out loud that I have noticed that, because it is the second time in three months that I have had an entire case in my head and nothing in my hands."</p>
+                    <div class="dialogue">"And in September what fixed it?"</div>
+                    <p>"A floor-cloth on the wrong nail," said Ashani. "Which Kriti found, as a joke, while I was measuring dust."</p>
+                    <p>He stopped in the middle of that courtyard and looked up at the washroom light.</p>
+                    <div class="dialogue">"Three things, Ritwik. Four seconds of sound, a thing with four rubber feet, and the rust. Tomorrow we do the sound, because the sound is the only one of the three that four hundred people have a copy of and nobody has listened to."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-7">&larr; Chapter 7</a><a href="#top">Back to top &uarr;</a><a href="#chapter-9">Chapter 9 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-9">
+                <h2 class="chapter-title">Chapter 9: Four Seconds of Tape</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p><em>Spandan</em> is the annual festival of Rajendra Nath Medical College and has been held every February since 1979, and the preparation for it begins in the first week of November, which is why there were thirty people in a corridor at eleven o'clock at night on the twenty-fourth.</p>
+                    <p>One of its events is the inter-year drama competition, and one of the entries that year was a thriller written by a final-year student and rehearsed in the physiology lecture theatre on the evenings of the first, the third and the eighth of November.</p>
+                    <p>Siddharth Verma was in it. He had been in it every year. He was, four people told us without being asked, rather good.</p>
+                    <p>In the second scene of that play, his character is attacked in the dark, and the line in the script — I have seen the script, it is eleven pages long and typed in a font that somebody chose to be frightening — is:</p>
+                    <p><em>(screaming) Help! Help! Help!</em></p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>The festival's audio-visual team records everything, because every committee of every college festival in this country records everything and then loses it.</p>
+                    <p>I want to spend a paragraph on a college festival committee, because I have been on one, and because the entire machinery of this murder was built out of one and nobody who has not been on one will believe it.</p>
+                    <p>A festival committee is a government. It has a convenor, who is a final-year and does nothing, and a joint convenor, who is a third-year and does everything, and eleven sub-committees, of which the four that matter are food, sound, decoration and sponsorship. It has a budget of about a lakh and a half, of which forty thousand is unaccounted for by February in a manner that everybody agrees not to discuss. It has a group on the telephone with sixty-one members in which nobody ever answers the question that was asked. It issues passes. It has a rule about passes that is broken by the person who wrote it.</p>
+                    <p>And it is, for three months, the only organisation in that college in which a third-year can walk into any room in any building at any hour of the night carrying a cable, and be nodded at by a security guard, and be asked for nothing.</p>
+                    <p>Sayan Ghosh had been the head of its sound team for two years. In the first week of November he had been given, by that institution, a key to the whole campus — and the key was not a key. It was a bag with wires in it and an expression of mild hurry.</p>
+                    <p>They had three sources from the rehearsal of the third of November. A master mix of the whole run-through, which went into a shared folder. Two separate raw microphone feeds, which also went into the shared folder, in a subfolder called RAW DO NOT DELETE. And the committee's own promotional video of the rehearsals, two minutes and eleven seconds long, cut by the AV team, which had been on the festival's public page since the ninth of November and which on the day we watched it had been seen four hundred and eleven times.</p>
+                    <p>On the nineteenth of November, the two raw microphone feeds were deleted out of the shared folder.</p>
+                    <p>The folder's own activity log — which nobody had looked at, because for eleven days there had been no reason on earth to look at the activity log of a college festival's drive — says that the raw files were deleted on the nineteenth of November at 11.42 at night by the AV account, and that eleven days earlier, on the eighth, one of those two files had been downloaded once, by the same account.</p>
+                    <p>The AV account belonged to the head of the sound team, which is to say to Sayan Ghosh, and five other people had the password, which Sayan Ghosh told us himself, immediately, helpfully, with the names.</p>
+                    <p>"That is a dead end and he has already closed it," said Basu.</p>
+                    <p>"It would be," said Ashani, "except that the promotional video is still on the internet, and nobody deleted that, because deleting that would have been the one noticeable thing."</p>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>Then Kriti found the other half, on Wednesday the sixth of December, by doing the single most boring thing anybody did in this case.</p>
+                    <p>She went to the festival's social media convenor, a third-year girl called Mitul, and asked her for everything that had been shot in Block C in the week before the twenty-fourth — not about the murder, not about that night, just everything. Photographs, clips, reels, anything anybody had sent in for the page.</p>
+                    <p>Mitul had a folder of a hundred and sixty-one files.</p>
+                    <p>Eleven of them were from the night of the twenty-fourth. Nine were photographs of half-painted boards. One was a video of two boys dancing in the corridor at about ten o'clock. And the eleventh was a time-lapse, four seconds long in its finished form, which had been made out of a recording forty-one minutes long.</p>
+                    <p>Dev Pradhan, second year, who was in that corridor painting the straight edge of a letter O, had propped his telephone against a paint tin on the floor at twenty-two minutes past eleven and had never picked it up again.</p>
+                    <p>The camera is pointing at a board. The corridor is behind it. The microphone was running the whole time.</p>
+                    <p>It recorded the whole of it.</p>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>I am going to describe what is on that recording, because it was played twice in a courtroom in the following year and because the whole of this case rests on four seconds of it.</p>
+                    <p>At 23 hours 54 minutes and 51 seconds, by the telephone's own clock, which was synchronised to the network, there is a sound.</p>
+                    <p>It is a short double tone, rising, about four-tenths of a second long, followed by a faint hiss that continues underneath everything that comes afterwards. It is not loud. On the recording it is well below the sound of thirty people talking in a corridor, and in the room itself nobody heard it at all except a seventeen-year-old sitting on the floor six feet from that door with a pencil in his hand, who had heard exactly that sound at every festival rehearsal of his short life.</p>
+                    <p>Nine-tenths of a second later, through a two-inch wooden door:</p>
+                    <p><em>Help! Help! Help!</em></p>
+                    <p>Then four and a half seconds of nothing but the corridor beginning to understand.</p>
+                    <p>Then:</p>
+                    <p><em>Help! Help! Help!</em></p>
+                    <p>And then the hiss cuts off, in the middle of the shouting that had started by then, and after that there is forty seconds of the worst noise I have ever listened to, which is thirty young people running at a door and then breaking it.</p>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Ashani did the work on Thursday the seventh and Friday the eighth of December in a room in the physiology department with a borrowed computer and an undergraduate's pair of headphones, and he did it in the one way that he has ever been genuinely formidable, which is that he treats a sound as a column of numbers and nothing else.</p>
+                    <p>He found three things and he wrote them on a single sheet for Basu, and I have copied it out exactly, because the lawyers made him expand it to nine pages later and the nine pages are much worse.</p>
+                    <p>ONE. The two bursts on the corridor recording are not similar. They are the same.</p>
+                    <p>"Inspector, two bursts of a man shouting the same word three times will have the same words and nothing else the same — the gaps will differ by tenths of a second, the pitch will drift, the third shout will be weaker than the first because he is out of breath. Measure any two and you will get a correlation of perhaps point four.</p>
+                    <p>"These two, aligned at one single offset of four point five one seconds, correlate at better than point nine nine, which is the figure you get when you compare a recording with itself. Every gap is identical to the millisecond. The decay on the third <em>help</em> is identical. The noise floor underneath them is identical.</p>
+                    <div class="dialogue">"It is one four-second recording, played twice."</div>
+                    <p>TWO. Underneath the second <em>help</em> of each burst, at a level about thirty decibels down, there is a cough.</p>
+                    <p>It is not in the corridor. It is in the recording. It is the same cough in both bursts, at the same place, and it belongs to somebody who was sitting in a lecture theatre three weeks earlier watching a rehearsal — because it is also present, in the same place, under the same word, in the two minutes and eleven seconds of promotional video that had been sitting on the internet since the ninth of November and had been watched four hundred and eleven times.</p>
+                    <p>"Somebody in that theatre coughed on the third of November," said Ashani, "while Siddharth Verma was shouting a line in a play. And that cough came down a corridor in Block C at five minutes to twelve on the twenty-fourth, twice, and ten people stood in front of a door and heard a man dying."</p>
+                    <p>THREE. The double tone at 23:54:51 is a two-note rising interval of the kind that a small battery device plays when it is switched on and finds a telephone, and the hiss that follows it is the noise floor of an amplifier with nothing coming through it, and both of them stop at the moment the thing was switched off, which was eleven seconds after the door went in.</p>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>Basu listened to the whole of it twice with the headphones on and her eyes shut, and then took them off and sat with them in her lap.</p>
+                    <p>"The cough," she said.</p>
+                    <div class="dialogue">"Yes."</div>
+                    <div class="dialogue">"There is a man in this college who coughed in a lecture theatre on the third of November, and he has no idea at all that he is the reason this case will close."</div>
+                    <p>"There is," said Ashani. "And I would rather like to know who he is, and we never will, because there were about sixty people in that theatre."</p>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>Then he told her where the speaker was, and he did it the way he does everything, by narrowing a thing until there is only one place left.</p>
+                    <p>"It was in that room at four minutes to twelve. It was switched off eleven seconds after the door went in, which means a hand went to it in the dark, which means it came off that desk and into a pocket.</p>
+                    <p>"At one minute to twelve the warden reached that floor. At eleven fifty-nine he put ten people into the common room at the other end of the corridor and shut the door and stayed with them. Bhowmick's constables arrived at twelve twenty and the first thing they did, correctly, was to take the names of everybody in that room and keep them in it.</p>
+                    <p>"Those ten people were in that one room, together, with a warden and then two constables, from eleven fifty-nine until twenty past one in the morning. Not one of them left. The register says so and the constable says so and all ten statements say so, because for eleven days that has been the reason nobody looked at any of them.</p>
+                    <p>"So for eighty-one minutes, a man sat in a room full of police officers with the thing in his pocket.</p>
+                    <div class="dialogue">"He could not take it out of that building. He could not put it in a bin four hundred feet away in another block. And he could not be found with it when the police began, as they were certainly about to begin, going through the pockets of ten students in a hostel where a man had been stabbed eleven times."</div>
+                    <p>"So he left it in the common room," said Basu.</p>
+                    <p>"He left it in the common room," said Ashani, "in the dark, at some point in eighty-one minutes, in the one kind of place that a person leaves a thing he fully intends to come back for in the morning. And then the Press came, and your photographer came, and the superintendent locked that common room on the Saturday afternoon and has kept it locked for a fortnight because of the newspapers."</p>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>They searched it on Friday evening, the eighth of December, with the superintendent, Bhowmick, two constables, the three of us and Ipshita Dutta, who had asked to be allowed to stand at the door and had been allowed.</p>
+                    <p>It is a long room with a table-tennis table nobody plays on, eleven plastic chairs, a notice board, a television on a bracket, a water cooler, two almirahs of old magazines, and, on the wall beside the door, a red steel box with a glass front holding a fire hose that has been in it since 1974.</p>
+                    <p>It took nineteen minutes.</p>
+                    <p>Midnight found it in eleven, which I am obliged to record and which everybody in that room agreed afterwards to describe as a coincidence.</p>
+                    <p>She got up onto the water cooler, which is next to the fire-hose box, and from there onto the top of the box, and she put her head down into the four-inch gap between the back of the box and the wall and stayed there, and when I lifted her off she went straight back up.</p>
+                    <p>The constable put his torch into the gap and said, in Bengali, a word that is not in my notebook.</p>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>It is matte black and it is three and a half inches long by one and three-quarter inches by two, with four small rubber feet and a rubberised shell and a single rocker switch and a charging socket, and it is the sort of thing that is sold in every market in India for about eleven hundred rupees and is given as a present to people who are going on a holiday.</p>
+                    <p>It was lying on its side on a crossbeam of the bracket, four inches behind a fire-hose box, in a room that had been locked for a fortnight, eleven feet from where ten witnesses had sat.</p>
+                    <p>It was flat. It had been flat for eleven days.</p>
+                    <p>Bhowmick put it in a bag. The laboratory charged it on Monday the eleventh in the presence of a magistrate's representative, which was Basu being more careful than she has ever had to be in her life, and switched it on.</p>
+                    <p>It made a short double rising tone, which four of us in that room recognised instantly and none of us enjoyed.</p>
+                    <p>Then it announced, in the way those things do, that it was connected, and the name of the device it had connected to was in the laboratory's own list of what was in the room, because Sayan Ghosh's telephone had been seized on the Saturday and was in a bag on the same table.</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>The pairing record in that speaker held one device, and the device was his, and had been the only one since the thing was first switched on in a shop in September.</p>
+                    <p>His telephone held, in the Bluetooth log, eleven connections to it, of which the last was at 23:54:50 on the twenty-fourth of November.</p>
+                    <p>And in a folder on that telephone, not deleted, because by the time he understood what was coming he had been in a room full of police officers for an hour and had not touched it, there was an audio file four point one seconds long, and underneath the second <em>help</em> there was a cough.</p>
+                    <p>"He deleted it from the drive on the nineteenth," said Basu, "and kept it on his own phone."</p>
+                    <p>"He had to," said Ashani. "He had to play it off something at five minutes to twelve on the twenty-fourth, standing in that corridor with his hands in his pockets, and he could not do that off a drive he had deleted it from. He deleted the copy that eleven thousand people could reach and kept the copy that only he could reach, which is exactly what any of us would have done, and which is the whole of it."</p>
+                    <p>He looked at the bag on the table for a while.</p>
+                    <p>"Inspector, I want to say one thing about these three people before tomorrow, because tomorrow I am going to stand in that common room and take them apart in front of thirty of their classmates and I would like to have said it once.</p>
+                    <p>"They were nineteen and twenty when that man started on them. They tried the Principal. One of them tried a letter to a Deputy Commissioner and did not send it, which is a thing I have now seen twice in two cases and which I am not going to be able to forget. And on the twenty-fourth of November they did a thing that no one of them could have done alone, and the part of it that frightens me is not the knife.</p>
+                    <div class="dialogue">"It is that they understood, better than anybody I have met, that the way to make four hundred people certain of something is not to tell them. It is to let them hear it from each other."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-8">&larr; Chapter 8</a><a href="#top">Back to top &uarr;</a><a href="#chapter-10">Chapter 10 &rarr;</a></div>
+            </div>
+            <div class="chapter" id="chapter-10">
+                <h2 class="chapter-title">Chapter 10: The Common Room</h2>
+                <div class="chapter-content">
+                    <h3 class="part-title">Part 1</h3>
+                    <p>Inspector Basu did it in the common room of Block C at eleven o'clock in the morning on Saturday the ninth of December, with thirty-one people in the room, and she did it that way on purpose and against advice, and I have never been entirely sure that she was right.</p>
+                    <p>Her reason, which she gave to her Deputy Commissioner in writing on the Friday night and which I have read, was this: that the lie told in that building on the twenty-fourth of November had been installed in four hundred people by letting them hear it from each other, that it was still in them, and that it would be in them for the rest of their lives if it was taken out of them one at a time in a police station.</p>
+                    <p>So she put them back in the room.</p>
+                    <p>The ten. Dr Guin. Haripada, who had been fetched from the dissection hall and who stood at the back with his towel over his shoulder and would not sit down. Ipshita Dutta. Twelve more residents of the floor. Two constables on the door, two more outside it. Bhowmick with a box. The three of us.</p>
+                    <p>And on the table at the front: a laptop, a pair of speakers borrowed from the festival committee, a newspaper, and two paper evidence bags.</p>
+                    <h3 class="part-title">Part 2</h3>
+                    <p>Ashani talked for about twenty minutes and he did not once raise his voice, and for the first eleven of those minutes he did not look at any of the three of them.</p>
+                    <p>He began where it had begun, which was with Ipshita Dutta's postscript, and he read it out, and I watched a nineteen-year-old in the third row go the colour of brick and stare at the floor.</p>
+                    <p>Then he did the medicine: the second rib, the downward track, the opened windpipe, the air in the tissues of the neck, and Dr Nandy's range. He did it in about four sentences and then said the thing plainly.</p>
+                    <div class="dialogue">"Siddharth Verma was attacked in this building at about half past ten on the night of the twenty-fourth of November, and he was dead by eleven o'clock. At five minutes to twelve, when every one of you heard him shout for help, he had been dead for about an hour and a quarter. A man whose trachea has been opened cannot shout. Not through a door. Not down a corridor. Not at all."</div>
+                    <p>Somebody at the back said, "Then what did we hear?" — and it was not a challenge, it was a boy asking to be told, and Ashani answered him as if they were alone.</p>
+                    <div class="dialogue">"You heard a recording of your friend acting in a play, played twice, out of a speaker that was standing on his desk behind his own textbooks."</div>
+                    <h3 class="part-title">Part 3</h3>
+                    <p>He did the whole of it then, in order: the bolt shot from inside at about eleven; the window pulled shut from outside and left unlatched; the ledge; forty-two feet of concrete; the washroom window that has had no stirrup on it since before any of them was born; the hoodies and the gloves and the overshoes out of a padlocked almirah; the bins at the north side of the anatomy block and the van at ten minutes past five.</p>
+                    <p>And then the thirteen seconds.</p>
+                    <p>"When that door came in, this room — that room — was pitch dark, and it stayed dark for between ten and fifteen seconds, and six of the seven honest people who went in have told Kriti that they could not see their own hands.</p>
+                    <p>"In those seconds, three things happened in that room that had nothing to do with grief or panic or courage.</p>
+                    <p>"Somebody crossed nine feet of floor in the dark, in a room she does not live in, and pushed an iron bar four inches into a stirrup, and then rattled it and shouted that the window was locked from the inside and that nobody could have got out. Six of you have been repeating that sentence for a fortnight. One person in this building has ever looked at that window, and she is the person who closed it.</p>
+                    <p>"Somebody tripped over a chair beside the desk, put his hand behind a stack of textbooks, closed it on a thing three and a half inches long, switched it off and put it in his pocket, and then told all of you not to touch anything.</p>
+                    <div class="dialogue">"And somebody stood beside the light switch for thirteen seconds shouting <em>where is the switch</em>, and then put the light on at the moment the room was ready, and leaned over to a seventeen-year-old boy and asked him whether he had seen something go past the wall. And that boy has been telling his mother about a shadow for a fortnight."</div>
+                    <h3 class="part-title">Part 4</h3>
+                    <p>Raghav Menon said: "This is a story."</p>
+                    <p>He said it quite reasonably. He was a big, handsome, well-liked young man of twenty-one sitting with his forearms on his knees, and he said it the way the captain of an athletics team says a thing in a room full of people who are used to agreeing with him, and I watched eleven heads move.</p>
+                    <p>"It is," said Ashani. "So far it is exactly a story, and that is a fair thing to say, and I am going to stop telling it now."</p>
+                    <p>He stood away from the table.</p>
+                    <div class="dialogue">"Inspector."</div>
+                    <h3 class="part-title">Part 5</h3>
+                    <p>Basu did the three of them herself, in the order they had been written down on the first night, and she did it without any pleasure at all.</p>
+                    <p>ONE. She picked up the newspaper.</p>
+                    <p>It was a Bengali daily of Saturday the twenty-fifth of November, eleven days old, and it had been on sale that morning on every corner in north Kolkata, and about a hundred thousand people had looked at it.</p>
+                    <p>The photographer had been on the roof of the Old Anatomy Block — there is a photograph of him in another paper, being made to come down — and at about half past twelve that night he had got four frames through the window of this common room with a long lens, over the heads of two constables, of ten students sitting on plastic chairs.</p>
+                    <p>The third of those four frames was printed across three columns on page one under the word ATANKA, which means terror.</p>
+                    <p>In it, eleven faces. In the middle of it, a girl of twenty in a dark kurta with her right hand flat on the table in front of her, looking at the door.</p>
+                    <p>Across the heel of that right palm, and across the cuff of the right sleeve, there is a broad orange-brown smear.</p>
+                    <p>"Miss Rao," said Basu, "I have had the enlargement since Thursday night. It is your hand."</p>
+                    <p>"I had my hand on a dirty window," said Nandini Rao.</p>
+                    <p>"You had your hand on a rusted iron bar which, according to your own statement — number two, taken at a quarter past one that morning, signed on every page — was already closed, and which you took hold of and rattled to check." Basu put the second bag on the table. "That is the bar. It came off that window on the fifth of December.</p>
+                    <p>"A rusted bar that is already shut and is rattled by a hand does not come apart, Miss Rao. It does not travel. Nothing moves. It leaves a little polish where the hand grips it and nothing anywhere else.</p>
+                    <p>"A rusted bar that is pushed four inches into a stirrup for the first time in years sheds its own scale off the top of itself in a band exactly the width of the bar, drops that scale in a heap on the sill under the mouth of the stirrup, sweeps a crescent in the dust with its own free end — all three of which are on that window and all three of which are photographed and all three of which point the same way — and it puts a great deal of itself onto whatever pushed it.</p>
+                    <div class="dialogue">"Your own hand, in a newspaper photograph taken thirty-six minutes afterwards, is the proof of the direction."</div>
+                    <h3 class="part-title">Part 6</h3>
+                    <p>TWO. She nodded at Ashani, and he turned the laptop round and pressed a key, and the festival committee's own speakers filled that room with two minutes and eleven seconds of the promotional video that had been on the internet since the ninth of November.</p>
+                    <p>Half of that room had seen it before. Three people were in it.</p>
+                    <p>At fifty-one seconds, in a lecture theatre on the third of November, in a dark scene in a play, Siddharth Verma shouted <em>Help! Help! Help!</em></p>
+                    <p>I was watching the room and not the screen. I will not describe what thirty-one people's faces did, because it is the one thing in this account that I do not have the right to put down.</p>
+                    <p>Then Ashani played Dev Pradhan's recording, from the floor of their own corridor, at four minutes to midnight on the twenty-fourth. The double tone. The hiss. The same four seconds. Four and a half seconds of silence. The same four seconds again.</p>
+                    <p>Then he played them together, one in each ear of a pair of headphones that he put on the table so that anybody could pick them up, and then he put the two waveforms on the screen, one above the other, and said the only technical sentence he used all morning.</p>
+                    <div class="dialogue">"These are the same recording. Not a similar recording. The same one, to the millisecond, including a cough belonging to somebody who was sitting in a lecture theatre three weeks earlier, which is underneath the second <em>help</em> in both of them and in the video on the internet."</div>
+                    <h3 class="part-title">Part 7</h3>
+                    <p>THREE. Bhowmick opened the first paper bag and took out a small matte-black object and put it in the middle of the table, and the whole room looked at it.</p>
+                    <p>"This was behind the fire-hose box in this room," said Basu. "Four feet from where you are sitting, Mr Ghosh, and eleven feet from where you sat for eighty-one minutes on the night of the twenty-fourth of November with two constables in the doorway. It is the only object in this case that was never destroyed, and the reason it was never destroyed is that you could not get it out of this room and could not be found with it in your pocket, and the superintendent locked the door on the Saturday afternoon.</p>
+                    <div class="dialogue">"It has been charged in the presence of a magistrate's representative. It holds one paired device. The device is your telephone. Your telephone holds a four-second audio file with that cough in it, and a Bluetooth log whose last entry is twenty-three fifty-four and fifty seconds on the twenty-fourth of November, and the deletion of the raw file from your committee's drive on the nineteenth of November at eleven forty-two at night."</div>
+                    <h3 class="part-title">Part 8</h3>
+                    <p>Sayan Ghosh had been sitting with his hands between his knees for ten minutes, and he did not confess and he did not deny anything. He said one sentence, to Dr Guin, who had taught him physiology in his first year.</p>
+                    <div class="dialogue">"Sir, he sent them to my sister's phone as well."</div>
+                    <p>Then he put his head down on the table.</p>
+                    <p>Nandini Rao said nothing at all. She has said nothing at all from that morning to this. She sat quite straight with her hands in her lap, and when the constable asked her to stand up she stood up, and when her advocate arrived at two o'clock she spoke to him for eleven minutes and has conducted her defence through him ever since, and in a year and a half of a trial she has never once given the court a single word of her own.</p>
+                    <p>And Raghav Menon stood up before anybody asked him to and said, loudly, to the room and not to Basu:</p>
+                    <div class="dialogue">"I did it. I did all of it. They were in the corridor."</div>
+                    <h3 class="part-title">Part 9</h3>
+                    <p>It did not work, and he must have known in his first sentence that it would not work, and he went on for four more anyway.</p>
+                    <p>He said he had done the ledge alone, and Ashani asked him who had closed the window from inside at four minutes to twelve while he was standing by the light switch in front of nine witnesses, and he had no answer to that at all, because there is none.</p>
+                    <p>He said he had held the recording himself, and Bhowmick said the name of the paired device out loud.</p>
+                    <p>He said Nandini Rao had never been in that room, and Basu put the newspaper photograph in front of him, and he looked at it for a long time and then put it down very carefully, the way you put down something belonging to somebody else.</p>
+                    <p>What he said last, he said sitting down, in the ordinary voice of a boy of twenty-one, and it is the last thing in my notebook from that room.</p>
+                    <p>"He wasn't going to stop. You understand that nobody was going to make him stop. Ishaan is in Kochi. He is twenty-two and he is in Kochi in his mother's house and he does not come to the phone." He looked up at Basu. "We went to the Principal. Nandini went to the Principal in July. He told her to be careful what she said."</p>
+                    <h3 class="part-title">Part 10</h3>
+                    <p>The three of them were charged on the eleventh of December.</p>
+                    <p>Bijoy Sarkar, clerk of the academic section, was arrested the same day and has been convicted since of offences relating to the examination papers and is out on bail pending appeal. Nineteen students made statements about what Siddharth Verma had taken from them; eleven of them agreed to give evidence; four of them have since been named in newspapers in spite of an order, and two of those four have left the profession.</p>
+                    <p>The college constituted a committee on the fourteenth of December. It sat for nine months. Its report runs to a hundred and forty pages and uses the word <em>ragging</em> eighty-one times and the word <em>extortion</em> four. The Principal took voluntary retirement in March. The hostel's complaints procedure now requires a written acknowledgement within three days, which is both a very small thing and the only concrete thing in a hundred and forty pages.</p>
+                    <p>Deep Roy was never charged with anything and was given a letter of warning about the roof, which he framed.</p>
+                    <p>Anjali Bose sat her final examinations in February and passed, and has written to me twice.</p>
+                    <p>Nilay Das's mother washed the shirt.</p>
+                    <p>Dr Nandy wrote his letter to the dean of students about Ipshita Dutta on the Thursday, as he had threatened to, and sent a copy to the head of forensic medicine, and the result of it was that a second-year student was invited to present the case at the departmental seminar in January, which she did, in a room with sixty people in it, for forty minutes, and I was there and she did it beautifully and did not apologise once.</p>
+                    <p>And Haripada Sardar's note of the twenty-fifth of November — three boxes of gloves, two packets of shoe-cover, <em>kindly instruct</em> — is Exhibit 41.</p>
+                    <p>Basu went and found him in the dissection hall on the afternoon of the arrests, in front of two of his own students, and shook his hand and thanked him, and he told us afterwards, with enormous satisfaction, that she had asked him how he kept the stock, and that he had explained the chalk to her, and that she had written it down.</p>
+                    <h3 class="part-title">Part 11</h3>
+                    <p>On the last evening, while the constables were loading the boxes, Ipshita Dutta asked Kriti a question in the corridor outside that common room.</p>
+                    <div class="dialogue">"How did you know which of them to believe?"</div>
+                    <p>"I didn't," said Kriti. "I asked all seven of them what they did with their hands, and what they could not see, and what they had got wrong. The honest ones took the third question like a glass of water."</p>
+                    <div class="dialogue">"Who taught you that?"</div>
+                    <p>"My father," said Kriti, and then, because Ipshita Dutta was nineteen and had written to a cat and deserved better than a half answer: "He is a policeman. I spent four years pretending that was nothing to do with me and it cost a man five days in a cell in September. I asked him in November, at his own table, with my friends there. It took him four minutes to teach me and I will use it for the rest of my life."</p>
+                    <h3 class="part-title">Part 12</h3>
+                    <p>We went back on the tram, the four of us, at about eight o'clock, and Ashani did not say anything for most of it, and then he said:</p>
+                    <p>"Four methods. The medicine was a second-year's. The witnesses were Kriti's, and her father's. The sound was mine, and it took me two days with a borrowed computer, and it would have been worth nothing on its own, because without the audit there would have been no reason to listen to a time-lapse of a painted board.</p>
+                    <div class="dialogue">"And the first and the last thing in this case — a two-foot ledge along the outside of a building and a speaker behind a fire-hose box — was a cat."</div>
+                    <p>"You counted the desk," I said. "Three and a half inches by one and three-quarters, and four feet. You had the thing described before anybody knew it existed."</p>
+                    <p>"Yes," he said. "I did do that." And he almost smiled, and then he looked out of the window at the Maniktala crossing, and said the other thing, which I have thought about a great deal since.</p>
+                    <p>"Ritwik, in September I said that I could count anything and could not count my way to stopping something. I have stopped saying that, because it is self-pity and because it is not even true. A man went into a locked room eleven days after the event and measured dust, and that is what the dust was for.</p>
+                    <p>"But I want you to write down that in this case the thing that broke it was a nineteen-year-old who knew what the inside of a neck looks like, and who wrote to us because four people had told her to be quiet.</p>
+                    <div class="dialogue">"If she had taken that advice we would never have come. The ten of them would be the truth, and the Twin Scalpels would be in that hostel for fifty years, and three people would be doctors, and nobody would ever have asked Haripada about his chalk."</div>
+                    <h3 class="part-title">Part 13</h3>
+                    <p>The letters began about a week later.</p>
+                    <p>The first was from a boy in a college of engineering in Shibpur, about a laboratory fire, and it was four pages long and there was nothing in it at all. The second was from a woman in Barrackpore about her brother's motorcycle. The third was from a hostel in Asansol and we are still not sure it was not a joke.</p>
+                    <p>By the end of January there were nine of them, and by the end of the following year there were a hundred and sixty, and Kriti bought a box file for them, and the box file sat under the chessboard in the club room with a label on it in Abhik's handwriting, because Abhik labels things.</p>
+                    <p class="sign">MIDNIGHT &amp; CO. — IN.</p>
+                    <p>I have thought about why they started coming, and it is not the newspapers, because the newspapers never printed our names and Basu made very sure of that.</p>
+                    <p>It is Ipshita Dutta, who told the story of that letter to about four hundred medical students in nine months, always in the same way, always with the same sentence at the end of it, which she used at the departmental seminar in January in front of sixty people, with the slide of the second rib still up on the screen behind her:</p>
+                    <div class="dialogue">"I was in my second year and I knew one thing that nobody else in that corridor knew, and four people told me to be quiet, and I wrote it down and posted it to a cat."</div>
+                </div>
+                <div class="chapter-nav"><a href="#chapter-9">&larr; Chapter 9</a><a href="#top">Back to top &uarr;</a></div>
+            </div>
+            <p class="the-end">THE END</p>
+<p style="text-align:center;margin-top:1.5rem"><a style="color:#00ff88" href="midnightCo-4-the-man-who-did-not-speak.html">Next: Book 4 &mdash; The Man Who Did Not Speak &rarr;</a></p>
+        </div>
+    </section>
+</body>
+</html>
