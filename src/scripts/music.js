@@ -75,7 +75,7 @@
         if (!p) { $('musicPlayer').innerHTML = '<p class="music-placeholder">No playlists yet.</p>'; return; }
         const picks = p.videos || [];
         const yt = picks.length
-            ? `https://www.youtube-nocookie.com/embed/${picks[0]}?playlist=${picks.slice(1).join(',')}`
+            ? `https://www.youtube-nocookie.com/embed/${picks[0]}?playlist=${picks.join(',')}`
             : youtubeUrl(p.youtube);
         const src = yt || embedUrl(p.spotify);
         const head = `

@@ -31,7 +31,8 @@ window.MUSIC = {
     ],
 
     playlists: [
-        { name: 'Ahhhh!',     blurb: '30 Bengali and Hindi songs, from YouTube Music', youtube: 'https://music.youtube.com/playlist?list=PLpn-KqKQAr4OxhsSWBSLLjoebDrLKZafY', cover: '' },
+        { name: 'Ahhhh!',     blurb: 'Bengali and Hindi songs from my playlist', youtube: 'https://music.youtube.com/playlist?list=PLpn-KqKQAr4OxhsSWBSLLjoebDrLKZafY', cover: '',
+          videos: ['rJpp0EwcRzM', 'Y1z069Ci5aE', 'KUA08V_QWmc', 'nl059sVt18I', 'Mj_TWqFJD8c', 'O3SyEDO0K9U', 'O21du1O7BcQ', '_9MvKIQNVaU', '9Q9YSl1TUss', 'TD8opc2l8Ko', '9_24VakOCNY', 'cNQruJlqypk', '9DjeWYS52kY', 'r3iHywmM8Ao', 'e52Ysc_bl_s', 'fUcSXCikQYo', 'tdXU9ZhVmq8'] },
         { name: 'Travel songs', blurb: 'From my playlist Chalo Chal Chalein', youtube: 'https://music.youtube.com/playlist?list=PLpn-KqKQAr4OlrfZEEKtXLwIkTgLTW617', cover: '',
           videos: ['MKk1u5RMTn4', 'Jw4wLVnFJ-E', '-GRqHkV9Bls', 'cmMiyZaSELo', 'yUu26tcUri0', 'JbDktrsnH40', 'mYSOyDXJ6uM', 'NgEQL8UOAG4', 'LZ_YUOr-tYw', 'iopw1-Rh_YI', 'bw7bVpI5VcM', 'cAu4H8olnrs', 'CtrYZKP7Wdk', 'jsuY96Ca4R0', 'YHd3rYyP9Yk', '6MoZcTcERB8', 'd7kztMCbaB8', 'lbCRtrrMvSw', 'ewvddSUEONQ', 'Qwm6BSGrOq0', 'Je-at465MXA', 'dPuvXj71KLo', 'ltYjI3oN6zc', 'YALvuUpY_b0', 'yUDlxXTAun4', '2NKkqG623IQ', 'Nxt4G_JPi5Y', '5pnYFEdsqKc'] },
         { name: 'Indie',      blurb: 'From my playlist Unwritten Letters to Self', youtube: 'https://music.youtube.com/playlist?list=PLpn-KqKQAr4OIf3oC1S50PR9cj4oqtY9q', cover: '',
