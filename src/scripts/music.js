@@ -1,7 +1,7 @@
 /**
  * Music app. Reads window.MUSIC (src/data/music.js) and renders the mood chips,
- * rotating notes, a Spotify player for the chosen playlist and the playlist shelf.
- * The Spotify embed only loads once the Music app is actually opened.
+ * rotating notes, a Spotify or YouTube player for the chosen playlist and the playlist shelf.
+ * The embed only loads once the Music app is actually opened.
  */
 (function initMusic() {
     const cfg = window.MUSIC;
@@ -19,6 +19,12 @@
         if (!link) return null;
         const m = String(link).match(/(?:open\.spotify\.com\/(?:intl-[a-z]+\/)?|spotify:)(playlist|album|track|artist|show|episode)[/:]([A-Za-z0-9]+)/);
         return m ? `https://open.spotify.com/embed/${m[1]}/${m[2]}?utm_source=generator&theme=0` : null;
+    }
+
+    // "https://music.youtube.com/playlist?list=ID" (or youtube.com) -> embed URL
+    function youtubeUrl(link) {
+        const m = String(link || '').match(/(?:youtube\.com|youtu\.be)\/.*[?&]list=([A-Za-z0-9_-]+)/);
+        return m ? `https://www.youtube-nocookie.com/embed/videoseries?list=${m[1]}` : null;
     }
 
     const coverStyle = p => p.cover ? ` style="background-image:url('${esc(p.cover)}')"` : '';
@@ -67,7 +73,8 @@
     function renderPlayer() {
         const p = lists[current];
         if (!p) { $('musicPlayer').innerHTML = '<p class="music-placeholder">No playlists yet.</p>'; return; }
-        const src = embedUrl(p.spotify);
+        const yt = youtubeUrl(p.youtube);
+        const src = yt || embedUrl(p.spotify);
         const head = `
             <div class="music-player-head">
                 <span class="music-cover"${coverStyle(p)}>${coverIcon(p)}</span>
@@ -75,13 +82,13 @@
             </div>`;
         const body = src
             ? (opened
-                ? `<iframe class="music-embed" title="${esc(p.name)} on Spotify" src="${src}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
+                ? `<iframe class="music-embed" title="${esc(p.name)} on ${yt ? 'YouTube' : 'Spotify'}" src="${src}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>`
                 : '<div class="music-embed"></div>')
             : `<div class="music-placeholder">
                    <div class="music-fake-track"><span></span></div>
                    <div class="music-fake-time"><span>0:00</span><span>0:00</span></div>
                    <div class="music-controls" aria-hidden="true"><i class="fas fa-random"></i><i class="fas fa-step-backward"></i><span class="play"><i class="fas fa-play"></i></span><i class="fas fa-step-forward"></i><i class="fas fa-list"></i></div>
-                   <p>Spotify link coming soon. Add it in <code>src/data/music.js</code></p>
+                   <p>Playlist coming soon.</p>
                </div>`;
         $('musicPlayer').innerHTML = head + body;
     }
@@ -93,7 +100,7 @@
         renderPlayer();
     }
 
-    // Load Spotify only when the app is first opened
+    // Load the player only when the app is first opened
     new MutationObserver(() => {
         if (!opened && panel.classList.contains('app-open')) { opened = true; renderPlayer(); }
     }).observe(panel, { attributes: true, attributeFilter: ['class'] });
