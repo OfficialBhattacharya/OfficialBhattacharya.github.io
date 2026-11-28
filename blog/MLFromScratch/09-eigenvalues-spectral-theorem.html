@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra IV: Eigenvalues and the Spectral Theorem | ML from Scratch · Diganta Bhattacharya</title>
+<meta name="description" content="Directions a matrix only stretches, why covariance matrices are so well behaved, and the road to PCA.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../series/series.css">
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
+<article class="lecture">
+<p class="kicker">ML from Scratch · Lecture 9 of 11</p>
+<h1>Linear Algebra IV: Eigenvalues and the Spectral Theorem</h1>
+<p class="dek">Directions a matrix only stretches, why covariance matrices are so well behaved, and the road to PCA.</p>
+<div class="meta"><span>November 28, 2026</span><span>By Diganta Bhattacharya</span><span>4 min read</span></div>
+<h2>Invariant directions</h2>
+<p>A nonzero $v$ with $Av=\lambda v$ is an <strong>eigenvector</strong> and $\lambda$ its <strong>eigenvalue</strong>. A nonzero solution of $(A-\lambda I)v=0$ needs a singular matrix, so eigenvalues are the roots of</p><div class="math">$$\det(A-\lambda I)=0.$$</div><p>Two checks come free: $\operatorname{tr}A=\sum\lambda_i$ and $\det A=\prod\lambda_i$. And for any polynomial $p$, the eigenvalues of $p(A)$ are $p(\lambda_i)$.</p>
+<h2>Two kinds of multiplicity</h2>
+<p>The <strong>algebraic</strong> multiplicity counts how often $\lambda$ is a root; the <strong>geometric</strong> multiplicity is $\dim N(A-\lambda I)$, never larger. $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has $\lambda=1$ twice but only one eigendirection: it is <em>defective</em>.</p>
+<h2>Diagonalisation</h2>
+<p>With $n$ independent eigenvectors in $P$, $A=PDP^{-1}$ and</p><div class="math">$$A^k=PD^kP^{-1}.$$</div><p>Matrix powers become scalar powers, which is how discrete-time models and Markov chains are analysed.</p>
+<h2>The spectral theorem</h2><div class="box def"><strong class="tag">Theorem</strong>A real symmetric $S$ has real eigenvalues and an orthonormal basis of eigenvectors: $S=Q\Lambda Q^\top=\sum_i\lambda_i q_iq_i^\top$.</div><p><strong>Real eigenvalues.</strong> Let $Sx=\lambda x$ with $x$ possibly complex. Compare $\bar x^\top Sx=\lambda\,\bar x^\top x$ with its conjugate transpose, which equals $\bar\lambda\,\bar x^\top x$. Since $\bar x^\top x>0$, $\lambda=\bar\lambda$.</p>
+<p><strong>Orthogonality.</strong> For $\lambda_1\ne\lambda_2$: $\lambda_1x_2^\top x_1=x_2^\top Sx_1=(Sx_2)^\top x_1=\lambda_2x_2^\top x_1$, so $x_2^\top x_1=0$. Repeated eigenvalues can still be given an orthonormal basis.</p><div class="widget" data-la="eigen" data-title="A symmetric matrix turns a circle into an ellipse"></div><p>The ellipse axes are the eigenvectors and their half-lengths are $|\lambda|$.</p>
+<h2>Quadratic forms</h2>
+<p>For unit $x$, $x^\top Sx$ ranges exactly from $\lambda_{\min}$ to $\lambda_{\max}$ (Rayleigh–Ritz). $S$ is <strong>positive definite</strong> when $x^\top Sx>0$ for all $x\ne0$, which means all eigenvalues are positive.</p>
+<h2>Principal component analysis</h2>
+<p>Centre the data matrix $X$ ($m$ observations). The covariance $C=\frac{1}{m-1}X^\top X$ is symmetric positive semi-definite. The variance along a unit direction $w$ is $w^\top Cw$, maximised by the top eigenvector. The next component is the best direction orthogonal to it, and so on. In portfolio terms, the first components are the dominant common risk factors.</p>
+<pre><code>Xc = X - X.mean(axis=0)
+C = Xc.T @ Xc / (len(X) - 1)
+vals, vecs = np.linalg.eigh(C)          # ascending order
+order = vals.argsort()[::-1]
+scores = Xc @ vecs[:, order[:2]]        # first two components
+print(vals[order] / vals.sum())         # variance explained</code></pre>
+<section class="takeaways"><h2>Key takeaways</h2><ul><li>Eigenvalues solve $\det(A-\lambda I)=0$; trace and determinant check them.</li><li>Symmetric matrices have real eigenvalues and orthonormal eigenvectors.</li><li>PCA is the spectral theorem applied to a covariance matrix.</li></ul></section>
+<section class="exercises"><h2>Exercises</h2><ol><li>Compute $A^{50}$ for $A=\begin{pmatrix}1&1\\0&1\end{pmatrix}$.</li><li>Find the eigenvalues of the $10\times10$ matrix with 1 on the diagonal and 2 elsewhere.</li><li>Show that an orthogonal projector has eigenvalues 0 and 1 only.</li></ol></section>
+<nav class="series-nav"><a href="08-four-subspaces-rank.html"><small>← Lecture 8</small>Linear Algebra III: The Four Fundamental Subspaces</a><a class="next" href="10-qr-cholesky-svd.html"><small>Lecture 10 →</small>Linear Algebra V: QR, Cholesky and the SVD</a></nav>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredTags:["script","noscript","style","textarea","pre","code"]}));</script>
+<script src="../series/la-widgets.js"></script>
+</body></html>

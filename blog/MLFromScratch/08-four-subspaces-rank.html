@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra III: The Four Fundamental Subspaces | ML from Scratch · Diganta Bhattacharya</title>
+<meta name="description" content="The anatomy of any matrix, the conservation law of rank, and what multicollinearity really is.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../series/series.css">
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
+<article class="lecture">
+<p class="kicker">ML from Scratch · Lecture 8 of 11</p>
+<h1>Linear Algebra III: The Four Fundamental Subspaces</h1>
+<p class="dek">The anatomy of any matrix, the conservation law of rank, and what multicollinearity really is.</p>
+<div class="meta"><span>November 28, 2026</span><span>By Diganta Bhattacharya</span><span>4 min read</span></div>
+<h2>Four spaces from one matrix</h2>
+<p>For $A\in\mathbb R^{m\times n}$ of rank $r$:</p>
+<ul>
+<li>column space $C(A)\subseteq\mathbb R^m$, dimension $r$: everything $Ax$ can produce;</li>
+<li>null space $N(A)\subseteq\mathbb R^n$, dimension $n-r$: everything $A$ sends to zero;</li>
+<li>row space $C(A^\top)\subseteq\mathbb R^n$, dimension $r$;</li>
+<li>left null space $N(A^\top)\subseteq\mathbb R^m$, dimension $m-r$.</li>
+</ul>
+<h2>They meet at right angles</h2>
+<p>Take $x\in N(A)$ and a row-space vector $A^\top z$. Then</p><div class="math">$$(A^\top z)^\top x=z^\top(Ax)=0.$$</div><p>So $N(A)\perp C(A^\top)$, and the same argument on $A^\top$ gives $N(A^\top)\perp C(A)$. The dimensions add up to the whole space, so these are <em>orthogonal complements</em>:</p><div class="math">$$\mathbb R^n=C(A^\top)\oplus N(A),\qquad \mathbb R^m=C(A)\oplus N(A^\top).$$</div><div class="box "><strong class="tag">Why it matters</strong>Split any $x=x_r+x_n$. Then $Ax=Ax_r$: the null part is destroyed, and $A$ maps the row space one-to-one onto the column space. Even a non-invertible matrix is invertible "where it counts".</div><h2>Rank–nullity</h2><div class="math">$$\operatorname{rank}(X)+\operatorname{nullity}(X)=n\quad(n=\text{number of columns}).$$</div><p>Each column either gets a pivot (counts towards rank) or is free (counts towards nullity). Nothing is lost.</p>
+<h2>Multicollinearity is a non-trivial null space</h2>
+<p>If $Xv=0$ for some $v\neq0$, then $X(\beta+cv)=X\beta$ for every $c$. Infinitely many coefficient vectors fit equally well, $X^\top X$ is singular, and the usual regression formula fails. In practice you rarely get exact dependence, but near dependence makes coefficients swing wildly.</p>
+<h2>The pseudoinverse</h2>
+<p>When rank is deficient we still want one sensible answer. The <strong>Moore–Penrose pseudoinverse</strong> $X^+$ gives it: $\hat\beta=X^+y$ is the least-squares solution of <em>smallest norm</em>, the one with no null-space component. It is the unique matrix satisfying</p><div class="math">$$XX^+X=X,\quad X^+XX^+=X^+,\quad (XX^+)^\top=XX^+,\quad (X^+X)^\top=X^+X.$$</div><p>$XX^+$ projects onto $C(X)$ and $X^+X$ onto the row space. With full column rank it reduces to $(X^\top X)^{-1}X^\top$. Lecture 10 computes it from the SVD.</p>
+<pre><code>X = np.array([[1, 1], [1, 1], [1, 1]], float)   # two identical features
+y = np.array([2, 2, 5], float)
+print(np.linalg.matrix_rank(X))     # 1
+print(np.linalg.pinv(X) @ y)        # [1.5, 1.5]: shares the weight</code></pre>
+<section class="takeaways"><h2>Key takeaways</h2><ul><li>Row space ⟂ null space, column space ⟂ left null space.</li><li>rank + nullity = number of columns.</li><li>A non-trivial null space means coefficients are not identifiable.</li><li>The pseudoinverse picks the minimum-norm least-squares solution.</li></ul></section>
+<section class="exercises"><h2>Exercises</h2><ol><li>Find bases for all four subspaces of $\begin{pmatrix}1&2\\2&4\end{pmatrix}$.</li><li>Prove $\operatorname{rank}(A+B)\le\operatorname{rank}A+\operatorname{rank}B$.</li><li>What is the pseudoinverse of a nonzero column vector $x$?</li></ol></section>
+<nav class="series-nav"><a href="07-vector-spaces-gram-schmidt.html"><small>← Lecture 7</small>Linear Algebra II: Spaces, Bases and Gram–Schmidt</a><a class="next" href="09-eigenvalues-spectral-theorem.html"><small>Lecture 9 →</small>Linear Algebra IV: Eigenvalues and the Spectral Theorem</a></nav>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredTags:["script","noscript","style","textarea","pre","code"]}));</script>
+<script src="../series/la-widgets.js"></script>
+</body></html>

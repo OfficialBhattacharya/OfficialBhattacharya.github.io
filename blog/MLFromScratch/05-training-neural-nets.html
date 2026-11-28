@@ -12,7 +12,7 @@
 <body>
 <nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
 <article class="lecture">
-<p class="kicker">ML from Scratch · Lecture 5 of 5</p>
+<p class="kicker">ML from Scratch · Lecture 5 of 11</p>
 <h1>Neural Networks III: Training That Actually Works</h1>
 <p class="dek">Losses, mini-batches, momentum and Adam, sensible initialisation, normalisation and regularisation. The practical toolkit that turns backprop into a model that generalises.</p>
 <div class="meta"><span>November 15, 2026</span><span>By Diganta Bhattacharya</span><span>5 min read</span></div>
@@ -73,7 +73,7 @@
 
 <section class="takeaways"><h2>Key takeaways</h2><ul><li>Cross-entropy = maximum likelihood; mini-batch SGD gives cheap, unbiased, helpful-noise gradients.</li><li>Momentum smooths oscillation; Adam/AdamW adapt per-parameter step sizes and are strong defaults.</li><li>He/Xavier init, normalisation, residuals, weight decay, dropout and early stopping make deep nets train and generalise.</li></ul></section>
 <section class="exercises"><h2>Exercises</h2><ol><li>Show that dropout with rescaling 1/(1−p) keeps the expected activation unchanged.</li><li>Implement Adam for the XOR network from Lecture 4 and compare epochs-to-converge with plain GD.</li><li>Derive He initialisation by requiring Var(z_{l+1}) = Var(z_l) for ReLU layers.</li></ol></section>
-<nav class="series-nav"><a class="prev" href="04-backpropagation.html"><small>← Lecture 4</small>Neural Networks II: Backpropagation from Scratch</a><a class="next" href="index.html"><small>Finished →</small>Back to the syllabus</a></nav>
+<nav class="series-nav"><a class="prev" href="04-backpropagation.html"><small>← Lecture 4</small>Neural Networks II: Backpropagation from Scratch</a><a class="next" href="06-least-squares-projections.html"><small>Lecture 6 →</small>Linear Algebra I: Least Squares as a Shadow</a></nav>
 </article>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>

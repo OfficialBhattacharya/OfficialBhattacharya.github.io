@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra VI: Graphs, Random Walks and PageRank | ML from Scratch · Diganta Bhattacharya</title>
+<meta name="description" content="Turn a network into matrices, then let eigenvalues find its communities and its most important nodes.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../series/series.css">
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
+<article class="lecture">
+<p class="kicker">ML from Scratch · Lecture 11 of 11</p>
+<h1>Linear Algebra VI: Graphs, Random Walks and PageRank</h1>
+<p class="dek">Turn a network into matrices, then let eigenvalues find its communities and its most important nodes.</p>
+<div class="meta"><span>November 28, 2026</span><span>By Diganta Bhattacharya</span><span>4 min read</span></div>
+<h2>Graphs as matrices</h2>
+<p>Transaction networks and communication graphs are not tables, but they become linear algebra at once. The <strong>adjacency matrix</strong> $A$ has $A_{ij}=1$ when $i$ and $j$ are joined; the <strong>degree matrix</strong> $D$ is diagonal with $d_i=\sum_jA_{ij}$.</p>
+<h2>The Laplacian</h2><div class="math">$$L=D-A,\qquad x^\top Lx=\sum_{(i,j)\in E}(x_i-x_j)^2.$$</div><p>The identity says $L$ is symmetric positive semi-definite, and measures how much a signal $x$ varies across edges. Since $L\mathbf 1=0$, the smallest eigenvalue is $0$, and its multiplicity equals the number of connected components.</p>
+<h2>The Fiedler value</h2>
+<p>$\lambda_2>0$ exactly when the graph is connected; it is called the <em>algebraic connectivity</em>. The signs of its eigenvector split the graph into two weakly linked groups. This is spectral clustering.</p><div class="box "><strong class="tag">Worked example</strong>For the path $1 - 2 - 3$, $L=\begin{pmatrix}1&-1&0\\-1&2&-1\\0&-1&1\end{pmatrix}$, with characteristic polynomial $-\lambda(\lambda-1)(\lambda-3)$. The Fiedler vector for $\lambda_2=1$ is $(1,0,-1)$: the two ends fall on opposite sides and the middle node is the bridge.</div><h2>Random walks</h2>
+<p>$P=D^{-1}A$ has rows summing to 1, so $P\mathbf1=\mathbf1$. A stationary distribution is a left eigenvector, $\pi^\top P=\pi^\top$. For an undirected graph it is simply proportional to degree:</p><div class="math">$$\pi_i=\frac{d_i}{2|E|}.$$</div><p>$P$ is not symmetric, yet it is similar to $D^{-1/2}AD^{-1/2}$, so all its eigenvalues are real.</p>
+<h2>PageRank</h2>
+<p>On directed graphs, "important" means "linked to by important nodes". Add a small chance of jumping anywhere:</p><div class="math">$$G=\alpha P+(1-\alpha)\tfrac1n\mathbf1\mathbf1^\top,\qquad\alpha\approx0.85.$$</div><p>$G$ is strictly positive, so by Perron–Frobenius it has a simple largest eigenvalue 1 with a positive eigenvector. That vector is the PageRank, and repeated multiplication finds it.</p><div class="widget" data-la="pagerank" data-title="Power iteration on a five-page web"></div><pre><code>def pagerank(A, alpha=0.85, iters=100):
+    P = A / A.sum(axis=1, keepdims=True)   # assumes no dangling nodes
+    r = np.full(len(A), 1 / len(A))
+    for _ in range(iters):
+        r = alpha * r @ P + (1 - alpha) / len(A)
+    return r</code></pre>
+<section class="takeaways"><h2>Key takeaways</h2><ul><li>$L=D-A$ is positive semi-definite; $x^\top Lx$ sums squared differences over edges.</li><li>The Fiedler value measures connectivity and its vector suggests a cut.</li><li>Stationary distributions and PageRank are eigenvectors for eigenvalue 1.</li></ul></section>
+<section class="exercises"><h2>Exercises</h2><ol><li>Find the Laplacian spectrum of the complete graph $K_n$.</li><li>Show that the number of zero eigenvalues of $L$ equals the number of components.</li><li>What happens to power iteration when $\alpha=1$ on a directed cycle?</li></ol></section>
+<nav class="series-nav"><a href="10-qr-cholesky-svd.html"><small>← Lecture 10</small>Linear Algebra V: QR, Cholesky and the SVD</a><a class="next" href="../Problems/index.html"><small>Practise →</small>Problem set with solutions</a></nav>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredTags:["script","noscript","style","textarea","pre","code"]}));</script>
+<script src="../series/la-widgets.js"></script>
+</body></html>

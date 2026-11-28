@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra II: Spaces, Bases and Gram–Schmidt | ML from Scratch · Diganta Bhattacharya</title>
+<meta name="description" content="What makes a column of data &quot;new information&quot;, when the normal equations have one answer, and how to straighten a skewed basis.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../series/series.css">
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
+<article class="lecture">
+<p class="kicker">ML from Scratch · Lecture 7 of 11</p>
+<h1>Linear Algebra II: Spaces, Bases and Gram–Schmidt</h1>
+<p class="dek">What makes a column of data "new information", when the normal equations have one answer, and how to straighten a skewed basis.</p>
+<div class="meta"><span>November 28, 2026</span><span>By Diganta Bhattacharya</span><span>4 min read</span></div>
+<h2>Subspaces must contain the origin</h2><div class="box def"><strong class="tag">Definition</strong>A <strong>subspace</strong> of $\mathbb R^n$ is a set closed under addition and scalar multiplication: if $v,w$ are in it, so is $cv+dw$.</div><p>A plane through the origin in $\mathbb R^3$ qualifies. A line that misses the origin does not, because multiplying by 0 leaves it. The first quadrant is a classic trap: closed under addition, broken by multiplying by $-1$.</p>
+<p>The <strong>span</strong> of $v_1,\dots,v_k$ is every combination $\sum c_iv_i$. The vectors are <strong>independent</strong> if $\sum c_iv_i=0$ forces all $c_i=0$: none is redundant. A <strong>basis</strong> is an independent spanning set, and every basis of a space has the same size, its <strong>dimension</strong>.</p>
+<p>A basis need not be neat. $(2,1)$ and $(1,2)$ span $\mathbb R^2$ just as well as the standard basis; their grid is simply a slanted one.</p>
+<h2>Finding the real columns: row reduction</h2>
+<p>In a data matrix, dependent columns add nothing. Reduce $X$ to row echelon form and note which columns hold pivots. Those columns <em>of the original matrix</em> form a basis for $\operatorname{Col}(X)$.</p><div class="box "><strong class="tag">Worked example</strong>$X=\begin{pmatrix}1&2&3\\2&4&7\\1&2&4\end{pmatrix}\to\begin{pmatrix}1&2&0\\0&0&1\\0&0&0\end{pmatrix}$. Pivots sit in columns 1 and 3, so $\{(1,2,1),(3,7,4)\}$ is a basis of $\operatorname{Col}(X)$; column 2 is twice column 1.</div><h2>When is $X^\top X$ invertible?</h2>
+<p><strong>Claim:</strong> exactly when $X$ has full column rank. The whole proof is one line. If $X^\top Xv=0$ then $0=v^\top X^\top Xv=\|Xv\|^2$, so $Xv=0$. The reverse inclusion is obvious, hence</p><div class="math">$$\operatorname{null}(X^\top X)=\operatorname{null}(X).$$</div><p>So $X^\top X$ is invertible iff $Xv=0$ only for $v=0$, which is independence of the columns.</p>
+<h2>Gram–Schmidt</h2>
+<p>Orthonormal columns make life easy: $Q^\top Q=I$, and least squares becomes $\hat\beta=Q^\top y$. Gram–Schmidt builds them by repeatedly subtracting the part you already have:</p><div class="math">$$u_k=a_k-\sum_{j<k}(q_j^\top a_k)\,q_j,\qquad q_k=\frac{u_k}{\|u_k\|}.$$</div><div class="widget" data-la="gramschmidt" data-title="Subtract the shadow, keep what is new"></div><p>Drag $a_2$ towards the line of $a_1$. The leftover shrinks to nothing: that is what near-collinearity looks like, and why it is numerically dangerous.</p>
+<pre><code>def gram_schmidt(A):
+    Q, R = np.zeros_like(A, float), np.zeros((A.shape[1],) * 2)
+    for k in range(A.shape[1]):
+        u = A[:, k].astype(float)
+        for j in range(k):              # "modified" GS: more stable
+            R[j, k] = Q[:, j] @ u
+            u -= R[j, k] * Q[:, j]
+        R[k, k] = np.linalg.norm(u)
+        Q[:, k] = u / R[k, k]
+    return Q, R                          # A = QR</code></pre>
+<h2>Inner product facts worth memorising</h2>
+<ul>
+<li><strong>Cauchy–Schwarz:</strong> $|\langle u,v\rangle|\le\|u\|\,\|v\|$, with equality iff dependent.</li>
+<li><strong>Triangle inequality:</strong> $\|u+v\|\le\|u\|+\|v\|$.</li>
+<li><strong>Parallelogram law:</strong> $\|u+v\|^2+\|u-v\|^2=2\|u\|^2+2\|v\|^2$.</li>
+<li><strong>Bessel:</strong> for orthonormal $e_i$, $\sum_i\langle v,e_i\rangle^2\le\|v\|^2$; with a full basis it becomes <strong>Parseval's</strong> equality.</li>
+</ul>
+<section class="takeaways"><h2>Key takeaways</h2><ul><li>Subspaces are flat and contain the origin.</li><li>Pivot columns of the original matrix form a basis of its column space.</li><li>$X^\top X$ is invertible exactly when the columns of $X$ are independent.</li><li>Gram–Schmidt turns any basis into an orthonormal one, and records the work as $A=QR$.</li></ul></section>
+<section class="exercises"><h2>Exercises</h2><ol><li>Apply Gram–Schmidt to $(1,1,0)$, $(1,0,1)$, $(0,1,1)$.</li><li>Show that nonzero mutually orthogonal vectors are independent.</li><li>Give a set closed under scalar multiplication that is not a subspace.</li></ol></section>
+<nav class="series-nav"><a href="06-least-squares-projections.html"><small>← Lecture 6</small>Linear Algebra I: Least Squares as a Shadow</a><a class="next" href="08-four-subspaces-rank.html"><small>Lecture 8 →</small>Linear Algebra III: The Four Fundamental Subspaces</a></nav>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredTags:["script","noscript","style","textarea","pre","code"]}));</script>
+<script src="../series/la-widgets.js"></script>
+</body></html>

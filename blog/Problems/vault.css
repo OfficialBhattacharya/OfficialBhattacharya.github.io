@@ -1,0 +1,50 @@
+:root { --bg:#0a0a0a; --panel:#121514; --line:#22302a; --text:#e8efec; --soft:#8fa39a; --green:#00ff9d; --amber:#ffc857; --red:#ff6b6b; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg) radial-gradient(900px 400px at 50% -120px, rgba(0,255,157,.14), transparent 70%) no-repeat; color:var(--text); font-family:Inter,system-ui,sans-serif; line-height:1.65; }
+a { color:var(--green); }
+.top, main { max-width:860px; margin:0 auto; padding:0 16px; }
+.top { display:flex; justify-content:space-between; align-items:center; gap:12px; padding-top:18px; padding-bottom:6px; font-size:.9rem; }
+.top a { text-decoration:none; font-weight:600; }
+#progress, .num { font-family:'JetBrains Mono',monospace; color:var(--soft); font-size:.85rem; }
+.hero { text-align:center; padding:28px 0 18px; }
+.hero p { color:var(--soft); margin:6px 0; }
+.kicker { text-transform:uppercase; letter-spacing:.18em; font-size:.75rem; color:var(--green)!important; }
+h1 { font-family:Orbitron,sans-serif; font-size:clamp(1.5rem,4.5vw,2.3rem); margin:6px 0 10px; line-height:1.25; }
+input, select, button { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:9px 12px; min-height:42px; }
+button { cursor:pointer; }
+button:hover, select:hover { border-color:var(--green); }
+:focus-visible { outline:2px solid var(--green); outline-offset:2px; }
+.filters { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+.filters input[type=search] { flex:1 1 220px; }
+.filters label { font-size:.9rem; color:var(--soft); display:flex; gap:6px; align-items:center; }
+.filters label input { min-height:0; }
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 16px; }
+.chips button { border-radius:999px; min-height:34px; padding:4px 14px; font-size:.88rem; }
+.chips button[aria-pressed=true] { background:var(--green); color:#04130c; border-color:var(--green); font-weight:600; }
+.rows { list-style:none; margin:0 0 48px; padding:0; }
+.rows a { display:grid; grid-template-columns:44px 1fr auto 20px; gap:12px; align-items:center; padding:12px 14px; margin-bottom:8px; background:var(--panel); border:1px solid var(--line); border-radius:12px; color:var(--text); text-decoration:none; }
+.rows a:hover { border-color:var(--green); }
+.rows a.done { opacity:.62; }
+.rows small { display:block; color:var(--soft); font-size:.78rem; }
+.rows .name { font-weight:600; min-width:0; }
+.tick { color:var(--green); font-weight:700; }
+.empty { color:var(--soft); text-align:center; padding:30px; }
+.tag { display:inline-block; font-size:.74rem; padding:2px 9px; border:1px solid var(--line); border-radius:999px; color:var(--soft); margin-right:6px; white-space:nowrap; }
+.tag.l1 { color:var(--green); } .tag.l2 { color:var(--amber); } .tag.l3 { color:var(--red); }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:16px; padding:clamp(18px,5vw,40px); margin:18px 0 48px; overflow-wrap:break-word; }
+.meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.q { font-size:1.1rem; }
+.options { display:grid; gap:10px; margin-top:18px; }
+.options button { display:flex; gap:14px; align-items:center; text-align:left; background:#0e1110; }
+.options b { font-family:'JetBrains Mono',monospace; color:var(--soft); }
+.options button.right { border-color:var(--green); background:rgba(0,255,157,.12); }
+.options button.wrong { border-color:var(--red); background:rgba(255,107,107,.12); }
+#verdict { min-height:1.5em; color:var(--soft); margin:10px 0 0; }
+.actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+.primary { display:inline-flex; align-items:center; background:var(--green); color:#04130c; font-weight:700; text-decoration:none; border-radius:10px; padding:9px 18px; min-height:42px; }
+.solution { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); }
+.solution h2 { font-size:1rem; letter-spacing:.12em; text-transform:uppercase; color:var(--green); }
+.katex-display, .katex { max-width:100%; }
+.pager { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; margin-top:28px; font-size:.9rem; }
+.pager a { text-decoration:none; }
+@media (max-width:600px) { .rows a { grid-template-columns:38px 1fr 18px; } .rows .tags { grid-column:2; grid-row:2; } .rows .tick { grid-column:3; grid-row:1; } }

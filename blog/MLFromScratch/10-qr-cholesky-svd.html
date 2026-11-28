@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Algebra V: QR, Cholesky and the SVD | ML from Scratch · Diganta Bhattacharya</title>
+<meta name="description" content="Factorisations that make computation stable, and the one that works for every matrix.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Inter:wght@400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<link rel="stylesheet" href="../series/series.css">
+</head>
+<body>
+<nav class="topbar"><a href="index.html">← ML from Scratch: all lectures</a><a href="../../index.html#blog">Portfolio blog</a></nav>
+<article class="lecture">
+<p class="kicker">ML from Scratch · Lecture 10 of 11</p>
+<h1>Linear Algebra V: QR, Cholesky and the SVD</h1>
+<p class="dek">Factorisations that make computation stable, and the one that works for every matrix.</p>
+<div class="meta"><span>November 28, 2026</span><span>By Diganta Bhattacharya</span><span>4 min read</span></div>
+<h2>Where eigendecomposition stops</h2>
+<p>$A=Q\Lambda Q^{-1}$ needs a square matrix with enough eigenvectors. Data matrices are usually rectangular, and some square ones are defective.</p>
+<h2>QR</h2>
+<p>$A=QR$ with $Q$ orthonormal and $R$ upper triangular: Gram–Schmidt written as a product. Least squares becomes</p><div class="math">$$R\hat\beta=Q^\top y,$$</div><p>solved by back-substitution without ever forming $X^\top X$, which would square the condition number. Iterating "factorise, then multiply in reverse order" is also the basis of the QR algorithm for eigenvalues.</p>
+<h2>Cholesky</h2>
+<p>A symmetric positive definite matrix factors uniquely as $A=LL^\top$ with $L$ lower triangular and positive diagonal. It is about twice as fast as LU, and it simulates correlated randomness: if $z$ has identity covariance, $Lz$ has covariance $A$.</p>
+<pre><code>cov = np.array([[1.0, 0.8], [0.8, 1.0]])
+L = np.linalg.cholesky(cov)
+z = np.random.standard_normal((2, 100_000))
+print(np.cov(L @ z))        # close to cov</code></pre>
+<h2>The singular value decomposition</h2><div class="box def"><strong class="tag">Theorem</strong>Every $X\in\mathbb R^{m\times n}$ can be written $X=U\Sigma V^\top$ with $U,V$ orthogonal and $\Sigma$ diagonal with $\sigma_1\ge\sigma_2\ge\dots\ge0$.</div><p>Rotate, scale along the axes, rotate. Since $X^\top X=V(\Sigma^\top\Sigma)V^\top$, the columns of $V$ are eigenvectors of $X^\top X$ and $\sigma_i=\sqrt{\lambda_i}$. Likewise $U$ diagonalises $XX^\top$, and</p><div class="math">$$Xv_i=\sigma_iu_i.$$</div><p>The SVD hands you all four subspaces: with rank $r$, the first $r$ columns of $U$ span $C(X)$ and the rest span $N(X^\top)$; the first $r$ columns of $V$ span the row space and the rest span $N(X)$.</p><div class="box "><strong class="tag">Worked example</strong>$A=\begin{pmatrix}0&1\\1&1\\-1&1\end{pmatrix}$ has $A^\top A=\operatorname{diag}(2,3)$. So $\sigma_1=\sqrt3$, $\sigma_2=\sqrt2$, $v_1=(0,1)$, $v_2=(1,0)$, $u_1=(1,1,1)/\sqrt3$, $u_2=(0,1,-1)/\sqrt2$.</div><h2>Pseudoinverse</h2><div class="math">$$X^+=V\Sigma^+U^\top,$$</div><p>where $\Sigma^+$ inverts the nonzero singular values and transposes the shape.</p>
+<h2>Low-rank approximation</h2><div class="math">$$X_k=\sum_{i=1}^k\sigma_iu_iv_i^\top$$</div><p>is the best rank-$k$ approximation of $X$ (Eckart–Young), with squared Frobenius error $\sum_{i>k}\sigma_i^2$.</p><div class="widget" data-la="lowrank" data-title="Compressing an image with the SVD"></div><h2>Conditioning</h2>
+<p>$\kappa(X)=\sigma_{\max}/\sigma_{\min}$ measures how much relative errors can be amplified. $\kappa(X^\top X)=\kappa(X)^2$, so the normal equations lose precision fast on nearly collinear data. Use QR or SVD. For very large problems, iterate with gradient descent on $\|Ax-b\|^2$; a large condition number makes that zig-zag and crawl too.</p>
+<section class="takeaways"><h2>Key takeaways</h2><ul><li>QR solves least squares stably.</li><li>Cholesky factors positive definite matrices and simulates correlation.</li><li>The SVD exists for every matrix and reveals rank, subspaces, pseudoinverse and best low-rank approximation.</li><li>Forming $X^\top X$ squares the condition number.</li></ul></section>
+<section class="exercises"><h2>Exercises</h2><ol><li>Find the Cholesky factor of $\begin{pmatrix}4&2\\2&3\end{pmatrix}$.</li><li>Prove that the number of nonzero singular values equals the rank.</li><li>Verify the four Penrose conditions for $V\Sigma^+U^\top$.</li></ol></section>
+<nav class="series-nav"><a href="09-eigenvalues-spectral-theorem.html"><small>← Lecture 9</small>Linear Algebra IV: Eigenvalues and the Spectral Theorem</a><a class="next" href="11-linear-algebra-of-graphs.html"><small>Lecture 11 →</small>Linear Algebra VI: Graphs, Random Walks and PageRank</a></nav>
+</article>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+<script>document.addEventListener("DOMContentLoaded",()=>renderMathInElement(document.body,{delimiters:[{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],ignoredTags:["script","noscript","style","textarea","pre","code"]}));</script>
+<script src="../series/la-widgets.js"></script>
+</body></html>
