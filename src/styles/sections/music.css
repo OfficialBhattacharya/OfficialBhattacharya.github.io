@@ -101,6 +101,9 @@ body.apps-on .music.app-panel {
 .music-player-head small { color: rgba(251, 243, 230, 0.65); font-size: 0.88rem; }
 .music-embed { width: 100%; height: 352px; border: 0; border-radius: 12px; display: block; background: rgba(0, 0, 0, 0.25); }
 
+.music-more { margin: 0.7rem 0 0; text-align: center; font-size: 0.88rem; }
+.music-more a { color: #ffd6a8; }
+
 /* Shown until a Spotify link is added for this playlist */
 .music-placeholder { text-align: center; padding: 0.4rem 0 0.2rem; }
 .music-fake-track { height: 4px; border-radius: 4px; background: rgba(255, 255, 255, 0.18); margin: 0.4rem 0 0.4rem; overflow: hidden; }

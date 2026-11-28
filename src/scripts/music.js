@@ -73,7 +73,10 @@
     function renderPlayer() {
         const p = lists[current];
         if (!p) { $('musicPlayer').innerHTML = '<p class="music-placeholder">No playlists yet.</p>'; return; }
-        const yt = youtubeUrl(p.youtube);
+        const picks = p.videos || [];
+        const yt = picks.length
+            ? `https://www.youtube-nocookie.com/embed/${picks[0]}?playlist=${picks.slice(1).join(',')}`
+            : youtubeUrl(p.youtube);
         const src = yt || embedUrl(p.spotify);
         const head = `
             <div class="music-player-head">
@@ -90,7 +93,10 @@
                    <div class="music-controls" aria-hidden="true"><i class="fas fa-random"></i><i class="fas fa-step-backward"></i><span class="play"><i class="fas fa-play"></i></span><i class="fas fa-step-forward"></i><i class="fas fa-list"></i></div>
                    <p>Playlist coming soon.</p>
                </div>`;
-        $('musicPlayer').innerHTML = head + body;
+        const more = picks.length && p.youtube
+            ? `<p class="music-more"><a href="${esc(p.youtube)}" target="_blank" rel="noopener">Full playlist on YouTube Music</a></p>`
+            : '';
+        $('musicPlayer').innerHTML = head + body + more;
     }
 
     function select(i) {
